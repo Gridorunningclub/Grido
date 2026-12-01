@@ -28,3 +28,20 @@ tabs:
             label: Etichetta personalizzata
             type: text
             help: Opzionale. Se lasciato vuoto verrà usato il titolo della pagina selezionata.
+
+  settings:
+    label: Impostazioni
+    icon: cog
+    fields:
+      logo:
+        label: Logo del sito
+        type: filepicker
+        multiple: false
+        max: 1
+        uploads:
+          blueprint: logo
+        layout: cards
+        image:
+          back: pattern
+          cover: false
+        help: Carica il logo del sito da mostrare nell'header (SVG, PNG, JPG o WebP).
