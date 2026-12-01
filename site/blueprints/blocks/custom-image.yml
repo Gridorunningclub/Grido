@@ -1,0 +1,28 @@
+name: Immagine
+icon: image
+fields:
+  image:
+    label: File immagine
+    type: filepicker
+    query: model.images
+    multiple: false
+    max: 1
+    layout: cards
+  alt:
+    label: Testo alternativo (alt)
+    type: text
+    width: 1/2
+  ratio:
+    label: Proporzioni
+    type: select
+    width: 1/2
+    placeholder: Automatico
+    options:
+      "1/1": "1:1"
+      "4/3": "4:3"
+      "3/4": "3:4"
+      "16/9": "16:9"
+      "3/2": "3:2"
+  caption:
+    label: Didascalia
+    type: text

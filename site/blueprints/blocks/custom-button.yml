@@ -1,0 +1,46 @@
+name: Pulsante
+icon: url
+fields:
+  label:
+    label: Testo pulsante
+    type: text
+    required: true
+    width: 1/2
+  style:
+    label: Stile
+    type: select
+    default: green
+    width: 1/2
+    options:
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+  linkType:
+    label: Tipo di link
+    type: toggles
+    default: page
+    width: 1/2
+    options:
+      - value: page
+        text: Pagina interna
+      - value: url
+        text: URL esterno
+  page:
+    label: Pagina di destinazione
+    type: pagepicker
+    multiple: false
+    max: 1
+    when:
+      linkType: page
+  url:
+    label: URL esterno
+    type: url
+    placeholder: https://...
+    when:
+      linkType: url
+  newTab:
+    label: Apri in una nuova scheda
+    type: toggle
+    default: false
+    when:
+      linkType: url

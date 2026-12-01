@@ -1,1 +1,26 @@
-Title: Site Title
+Title: Grido
+
+----
+
+Menu:
+
+-
+  page:
+    - 'page://y014waxozpifetqr'
+  label: ''
+-
+  page:
+    - 'page://n7nvrjpgqxf6powc'
+  label: ''
+-
+  page:
+    - 'page://eg1agyrbvrwanvwr'
+  label: ''
+-
+  page:
+    - 'page://prlh05bxclemw47d'
+  label: ''
+
+----
+
+Logo: 

@@ -1,11 +1,9 @@
 <header class="site-header grid">
-  <a class="site-logo" href="<?= $site->url() ?>">
-    <?php if ($logo = $site->logo()->toFile()): ?>
+  <?php if ($logo = $site->logo()->toFile()): ?>
+    <a class="site-logo" href="<?= $site->url() ?>">
       <img src="<?= $logo->url() ?>" alt="<?= $site->title()->html() ?>">
-    <?php else: ?>
-      <span><?= $site->title()->html() ?></span>
-    <?php endif ?>
-  </a>
+    </a>
+  <?php endif ?>
 
   <?php snippet('menu') ?>
 </header>

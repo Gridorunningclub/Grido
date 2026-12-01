@@ -1,0 +1,14 @@
+name: Spaziatore
+icon: expand
+fields:
+  size:
+    label: Altezza spazio
+    type: toggles
+    default: md
+    options:
+      - value: sm
+        text: Piccolo (24px)
+      - value: md
+        text: Medio (48px)
+      - value: lg
+        text: Grande (96px)

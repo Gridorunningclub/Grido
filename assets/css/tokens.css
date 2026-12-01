@@ -1,0 +1,23 @@
+@font-face {
+  font-family: 'GT Planar';
+  src: url('../fonts/GTPlanarVF.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand colors */
+  --color-white: #FFFFFF;
+  --color-green: #00FF80;
+  --color-black: #000000;
+
+  /* Typography */
+  --font-sans: 'GT Planar', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Layout metrics */
+  --header-height: 56px;
+}

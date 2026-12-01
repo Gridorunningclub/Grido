@@ -1,20 +1,24 @@
-title: Default Page
+title: Pagina
 
-fields:
-  text:
-    type: textarea
-    size: huge
-  pages:
-    type: pagelist
-    templates: default
-  files:
-    type: filelist
+tabs:
+  content:
+    label: Contenuto
+    icon: layout
+    fields:
+      layout: fields/layout
 
-columns:
-  - width: 2/3
-    fields:
-      - text
-  - width: 1/3
-    fields:
-      - pages
-      - files
+  media:
+    label: Media e Sottopagine
+    icon: image
+    columns:
+      - width: 1/2
+        fields:
+          files:
+            label: File della pagina
+            type: filelist
+      - width: 1/2
+        fields:
+          pages:
+            label: Sottopagine
+            type: pagelist
+            templates: default

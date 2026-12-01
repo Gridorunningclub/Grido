@@ -1,0 +1,22 @@
+name: Testo
+icon: text
+fields:
+  text:
+    label: Contenuto
+    type: writer
+    nodes:
+      - paragraph
+      - bulletList
+      - orderedList
+    marks:
+      - link
+      - italic
+  weight:
+    label: Peso font
+    type: toggles
+    default: regular
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium

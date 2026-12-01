@@ -11,6 +11,14 @@
 - Definita in `assets/css/grid.css` (`.grid`, `.subgrid`, `.col-span-1..6`, `.col-start-1..6`, `.col-full`).
 - La griglia è **solo strutturale per lo sviluppo**: non deve mai essere resa visibile (nessun overlay, linea o guida visiva sul sito).
 
+## Design System (Font e Colori)
+- **Font:** `GT Planar` (`assets/fonts/GTPlanarVF.ttf`, definita in `assets/css/tokens.css`). Sul sito usare solo i pesi **Regular (`400`)** e **Medium (`500`)** (eccezione: le voci del menu nell'header in **Bold (`700`)**, `24px`, `lowercase`).
+- **Palette colori obbligatoria** (in `assets/css/tokens.css`):
+  - Bianco: `--color-white: #FFFFFF`
+  - Verde: `--color-green: #00FF80`
+  - Nero: `--color-black: #000000`
+- **Contenuto pagine:** ogni pagina gestisce i propri contenuti tramite campo `layout` e blocchi custom (`site/blueprints/fields/layout.yml` e `site/blueprints/blocks/`).
+
 ## Workflow Git obbligatorio
 - **Dopo ogni modifica al sito**, eseguire sempre:
   1. `git status` / `git diff` per verificare i file modificati.
