@@ -1,4 +1,4 @@
-<header class="site-header">
+<header class="site-header grid">
   <a class="site-logo" href="<?= $site->url() ?>">
     <?php if ($logo = $site->logo()->toFile()): ?>
       <img src="<?= $logo->url() ?>" alt="<?= $site->title()->html() ?>">
