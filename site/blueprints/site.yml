@@ -1,5 +1,30 @@
 title: Site
 
-fields:
+tabs:
   pages:
-    type: pagelist
+    label: Pagine
+    icon: page
+    fields:
+      pages:
+        label: Pagine del sito
+        type: pagelist
+
+  menu:
+    label: Menu
+    icon: bars
+    fields:
+      menu:
+        label: Menu di navigazione
+        type: structure
+        help: Seleziona e ordina le pagine da mostrare nel menu principale del sito.
+        fields:
+          page:
+            label: Pagina
+            type: pagepicker
+            multiple: false
+            max: 1
+            required: true
+          label:
+            label: Etichetta personalizzata
+            type: text
+            help: Opzionale. Se lasciato vuoto verrà usato il titolo della pagina selezionata.
