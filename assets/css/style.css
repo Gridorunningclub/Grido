@@ -57,14 +57,13 @@ a {
   grid-column: 1 / span 2;
   display: inline-flex;
   align-items: center;
-  min-height: var(--header-height);
-  padding-block: 12px;
+  height: var(--header-height);
   text-decoration: none;
   pointer-events: auto;
 }
 
 .site-logo img {
-  max-height: 32px;
+  max-height: var(--header-height);
   width: auto;
 }
 
@@ -73,7 +72,7 @@ a {
   display: grid;
   grid-template-columns: subgrid;
   align-items: stretch;
-  min-height: var(--header-height);
+  height: var(--header-height);
   background-color: var(--color-green);
   color: var(--color-black);
   pointer-events: auto;
@@ -98,14 +97,13 @@ a {
   align-items: center;
   justify-content: flex-start;
   width: 100%;
-  min-height: var(--header-height);
-  padding-block: 12px;
+  height: var(--header-height);
   font-family: var(--font-sans);
   font-size: 24px;
   font-style: normal;
   font-weight: var(--font-weight-bold);
   font-variation-settings: 'wght' 700, 'slnt' 0;
-  line-height: 1.2;
+  line-height: 1;
   text-align: left;
   text-transform: lowercase;
   text-decoration: none;
