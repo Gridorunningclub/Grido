@@ -6,7 +6,7 @@
 
 ## Griglia di layout (invisibile)
 - Per tutto lo sviluppo del frontend utilizzare una **griglia CSS a 6 colonne** (`--grid-columns: 6`) con:
-  - **Distanza dai margini laterali:** `12px` (`--grid-margin: 12px`)
+  - **Margini esterni (superiore, inferiore, sinistro e destro):** `12px` (`--grid-margin: 12px`)
   - **Distanza tra le colonne (gutter):** `12px` (`--grid-gutter: 12px`)
 - Definita in `assets/css/grid.css` (`.grid`, `.subgrid`, `.col-span-1..6`, `.col-start-1..6`, `.col-full`).
 - La griglia è **solo strutturale per lo sviluppo**: non deve mai essere resa visibile (nessun overlay, linea o guida visiva sul sito).
