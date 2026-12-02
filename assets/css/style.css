@@ -6,7 +6,10 @@
 
 html {
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: var(--font-weight-regular);
+  font-synthesis: none;
+  font-variation-settings: 'slnt' 0;
   color: var(--color-black);
   background-color: var(--color-white);
   -webkit-font-smoothing: antialiased;
@@ -16,7 +19,9 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
+  font-style: normal;
   font-weight: var(--font-weight-regular);
+  font-variation-settings: 'slnt' 0;
   color: var(--color-black);
   background-color: var(--color-white);
 }
@@ -102,7 +107,9 @@ a {
   display: inline-block;
   font-family: var(--font-sans);
   font-size: 24px;
+  font-style: normal;
   font-weight: var(--font-weight-bold);
+  font-variation-settings: 'wght' 700, 'slnt' 0;
   line-height: 1.2;
   text-transform: lowercase;
   text-decoration: none;
@@ -161,8 +168,8 @@ a {
   line-height: 1.1;
 }
 
-.block-heading--regular { font-weight: var(--font-weight-regular); }
-.block-heading--medium  { font-weight: var(--font-weight-medium); }
+.block-heading--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
+.block-heading--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
 
 .block-heading--xl { font-size: clamp(2.5rem, 5vw, 4rem); }
 .block-heading--lg { font-size: clamp(1.75rem, 3vw, 2.5rem); }
@@ -174,8 +181,8 @@ a {
   line-height: 1.5;
 }
 
-.block-text--regular { font-weight: var(--font-weight-regular); }
-.block-text--medium  { font-weight: var(--font-weight-medium); }
+.block-text--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
+.block-text--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
 
 .block-text > :first-child { margin-top: 0; }
 .block-text > :last-child  { margin-bottom: 0; }
@@ -203,7 +210,9 @@ a {
   padding: 12px 20px;
   font-family: var(--font-sans);
   font-size: 1rem;
+  font-style: normal;
   font-weight: var(--font-weight-medium);
+  font-variation-settings: 'wght' 500, 'slnt' 0;
   text-decoration: none;
   border: 1px solid var(--color-black);
   transition: opacity 0.15s ease;
