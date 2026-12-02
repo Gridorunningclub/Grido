@@ -68,6 +68,7 @@ a {
 }
 
 .site-menu {
+  position: relative;
   grid-column: 3 / 7;
   display: grid;
   grid-template-columns: subgrid;
@@ -76,6 +77,17 @@ a {
   background-color: var(--color-green);
   color: var(--color-black);
   pointer-events: auto;
+}
+
+/* Extend green header across the 12px gutter between column 2 and column 3 */
+.site-menu::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: var(--grid-gutter);
+  background-color: var(--color-green);
 }
 
 .site-menu ul {
