@@ -15,6 +15,9 @@ $alt = $block->alt()->or($image?->alt())->or($site->title())->value();
       <?php if ($image): ?>
         <img src="<?= $image->url() ?>" alt="<?= esc($alt, 'attr') ?>">
       <?php endif ?>
+      <div class="hero-media-bar-grid">
+        <div class="hero-media-bar"></div>
+      </div>
     </div>
   </div>
 </div>

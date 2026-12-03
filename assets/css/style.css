@@ -253,6 +253,37 @@ body.is-hero-complete .hero-logo {
   display: block;
 }
 
+.hero-media-bar-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  pointer-events: none;
+}
+
+.hero-media-bar {
+  position: relative;
+  grid-column: 3 / 7;
+  height: 32px;
+  background-color: var(--color-white);
+  pointer-events: auto;
+}
+
+/* Extend white bar across the 12px gutter between column 4 and column 5 from the right (col 2 & col 3) */
+.hero-media-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: var(--grid-gutter);
+  background-color: var(--color-white);
+}
+
 .page-layout {
   row-gap: var(--grid-gutter);
   padding-block: 24px;
