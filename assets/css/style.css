@@ -258,6 +258,14 @@ body.is-hero-complete .hero-logo {
   padding-block: 24px;
 }
 
+.page-layout--flush-top {
+  padding-top: 0;
+}
+
+.page-layout--flush-bottom {
+  padding-bottom: 0;
+}
+
 .page-layout--bg-white {
   background-color: var(--color-white);
   color: var(--color-black);
@@ -308,6 +316,27 @@ body.is-hero-complete .hero-logo {
 
 .block-text--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
 .block-text--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
+
+.block-text--box {
+  width: 100%;
+  padding: 6px 12px;
+  line-height: 1.2;
+}
+
+.block-text--box-black-green {
+  background-color: var(--color-black);
+  color: var(--color-green);
+}
+
+.block-text--box-green-black {
+  background-color: var(--color-green);
+  color: var(--color-black);
+}
+
+.block-text--box-black-white {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
 
 .block-text > :first-child { margin-top: 0; }
 .block-text > :last-child  { margin-bottom: 0; }

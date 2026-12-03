@@ -23,6 +23,16 @@ settings:
       label: ID sezione (ancora opzionale)
       type: text
       placeholder: es. chi-siamo
+    flushTop:
+      label: Rimuovi spazio superiore
+      type: toggle
+      default: false
+      width: 1/2
+    flushBottom:
+      label: Rimuovi spazio inferiore
+      type: toggle
+      default: false
+      width: 1/2
 fieldsets:
   - custom-hero
   - custom-heading

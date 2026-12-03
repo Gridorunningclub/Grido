@@ -12,13 +12,27 @@
   $isHeroOnly = $columns->count() === 1
     && $columns->first()->blocks()->count() === 1
     && $columns->first()->blocks()->first()->type() === 'custom-hero';
+
+  $layoutClasses = [
+    'page-layout',
+    'page-layout--bg-' . $bg,
+    'grid',
+  ];
+
+  if ($layout->attrs()->flushTop()->toBool()) {
+    $layoutClasses[] = 'page-layout--flush-top';
+  }
+
+  if ($layout->attrs()->flushBottom()->toBool()) {
+    $layoutClasses[] = 'page-layout--flush-bottom';
+  }
   ?>
   <?php if ($isHeroOnly): ?>
     <section<?= $sectionId ?> class="page-layout-hero">
       <?= $columns->first()->blocks() ?>
     </section>
   <?php else: ?>
-    <section<?= $sectionId ?> class="page-layout page-layout--bg-<?= esc($bg, 'attr') ?> grid">
+    <section<?= $sectionId ?> class="<?= implode(' ', array_map(fn ($c) => esc($c, 'attr'), $layoutClasses)) ?>">
       <?php foreach ($columns as $column): ?>
         <div class="layout-column col-span-<?= $column->span(6) ?>">
           <?= $column->blocks() ?>

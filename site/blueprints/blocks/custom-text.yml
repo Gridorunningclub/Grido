@@ -15,7 +15,7 @@ fields:
     label: Peso font
     type: toggles
     default: regular
-    width: 1/2
+    width: 1/3
     options:
       - value: regular
         text: Regular
@@ -28,4 +28,14 @@ fields:
     min: 12
     max: 120
     after: px
-    width: 1/2
+    width: 1/3
+  boxStyle:
+    label: Stile riquadro
+    type: select
+    default: none
+    width: 1/3
+    options:
+      none: Nessuno
+      black-green: Sfondo nero / Testo verde
+      green-black: Sfondo verde / Testo nero
+      black-white: Sfondo nero / Testo bianco
