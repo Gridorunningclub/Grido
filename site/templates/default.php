@@ -18,7 +18,7 @@ $hasHero = $firstLayout
   <?php endif ?>
 </head>
 <body<?= $hasHero ? ' class="has-hero"' : '' ?>>
-  <?php snippet('header') ?>
+  <?php snippet('header', ['hasHero' => $hasHero]) ?>
 
   <main class="site-main">
     <?php snippet('layouts', ['layouts' => $layouts]) ?>
