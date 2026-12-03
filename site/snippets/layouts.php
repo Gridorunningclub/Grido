@@ -33,6 +33,8 @@ $renderSection = function ($layout, array $extraClasses = []) {
 
   if ($layout->attrs()->flushBottom()->toBool()) {
     $layoutClasses[] = 'page-layout--flush-bottom';
+  } elseif ($layout->attrs()->gapBottom()->toBool()) {
+    $layoutClasses[] = 'page-layout--gap-bottom';
   }
 
   $classAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $layoutClasses));

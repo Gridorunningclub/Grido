@@ -297,6 +297,10 @@ body.is-hero-complete .hero-logo {
   padding-bottom: 0;
 }
 
+.page-layout--gap-bottom {
+  padding-bottom: var(--grid-gutter);
+}
+
 .page-layout-overlay-group {
   position: relative;
   margin-bottom: 24px;

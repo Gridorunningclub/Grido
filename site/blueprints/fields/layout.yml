@@ -29,7 +29,12 @@ settings:
       default: false
       width: 1/2
     flushBottom:
-      label: Rimuovi spazio inferiore
+      label: Rimuovi spazio inferiore (0px)
+      type: toggle
+      default: false
+      width: 1/2
+    gapBottom:
+      label: Spazio inferiore ridotto (12px)
       type: toggle
       default: false
       width: 1/2
@@ -37,6 +42,7 @@ settings:
       label: Sovrapponi al centro della sezione precedente
       type: toggle
       default: false
+      width: 1/2
 fieldsets:
   - custom-hero
   - custom-heading
