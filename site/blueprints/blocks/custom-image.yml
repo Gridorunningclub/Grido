@@ -26,3 +26,13 @@ fields:
   caption:
     label: Didascalia
     type: text
+    width: 1/2
+  bottomBar:
+    label: Barra bianca inferiore (32px)
+    type: select
+    default: none
+    width: 1/2
+    options:
+      none: Nessuna
+      bottom-left: In basso a sinistra (2 colonne + gap)
+      bottom-right: In basso a destra (4 colonne + gap)
