@@ -301,6 +301,17 @@ body.is-hero-complete .hero-logo {
   padding-bottom: var(--grid-gutter);
 }
 
+/* Trim invisible font leading/ascent/descent so visual spacing matches exact 12px */
+.page-layout--gap-bottom .block-text:not(.block-text--box) > :last-child {
+  text-box-trim: trim-end;
+  text-box-edge: cap alphabetic;
+}
+
+.page-layout--flush-top .block-text:not(.block-text--box) > :first-child {
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+}
+
 .page-layout-overlay-group {
   position: relative;
   margin-bottom: 24px;
