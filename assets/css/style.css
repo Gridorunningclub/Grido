@@ -170,6 +170,7 @@ body.has-hero .site-main {
 
 .hero {
   position: relative;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -195,11 +196,12 @@ body.has-hero .site-main {
 
 .hero-media {
   position: relative;
-  z-index: 1;
+  z-index: 99;
   flex: 1 1 auto;
-  min-height: 36dvh;
+  min-height: 50dvh;
   width: 100%;
-  margin-top: var(--grid-gutter);
+  /* Start 12px below the bottom of "GR" (y=268/1021 of logo width), overlapping behind "IDO" */
+  margin-top: calc(-15.573cqw + var(--grid-gutter));
   background-color: #D9D9D9;
   overflow: hidden;
 }
