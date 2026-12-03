@@ -1,3 +1,11 @@
+<?php
+$layouts = $page->layout()->toLayouts();
+$firstLayout = $layouts->first();
+$hasHero = $firstLayout
+  && $firstLayout->columns()->count() === 1
+  && $firstLayout->columns()->first()->blocks()->count() === 1
+  && $firstLayout->columns()->first()->blocks()->first()->type() === 'custom-hero';
+?>
 <!doctype html>
 <html lang="it">
 <head>
@@ -6,11 +14,11 @@
   <title><?= $page->title()->html() ?> | <?= $site->title()->html() ?></title>
   <?= css(['assets/css/tokens.css', 'assets/css/grid.css', 'assets/css/style.css']) ?>
 </head>
-<body>
+<body<?= $hasHero ? ' class="has-hero"' : '' ?>>
   <?php snippet('header') ?>
 
   <main class="site-main">
-    <?php snippet('layouts', ['layouts' => $page->layout()->toLayouts()]) ?>
+    <?php snippet('layouts', ['layouts' => $layouts]) ?>
   </main>
 </body>
 </html>

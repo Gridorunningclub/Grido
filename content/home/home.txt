@@ -2,4 +2,8 @@ Title: Home
 
 ----
 
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"alt":""},"id":"5042b028-be11-4684-82a6-1e96e84aff5a","isHidden":false,"type":"custom-hero"}],"id":"82a4c3c7-9dfc-45bb-ab40-d970d4dafa48","width":"1/1"}],"id":"ff178572-81d0-4ae3-917d-bcb16c669ae0"}]
+
+----
+
 Uuid: nmr3oz1rok707lxb

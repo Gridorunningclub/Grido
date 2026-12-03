@@ -1,0 +1,14 @@
+name: Hero
+icon: image
+fields:
+  image:
+    label: Immagine Hero (riquadro inferiore)
+    type: filepicker
+    query: model.images
+    multiple: false
+    max: 1
+    layout: cards
+    help: Opzionale. Se vuoto, viene mostrato il riquadro grigio temporaneo.
+  alt:
+    label: Testo alternativo immagine (alt)
+    type: text

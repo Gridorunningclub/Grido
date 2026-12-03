@@ -1,5 +1,5 @@
 <header class="site-header grid">
-  <?php if ($logo = $site->logo()->toFile()): ?>
+  <?php if (!$page->isHomePage() && ($logo = $site->logo()->toFile())): ?>
     <a class="site-logo" href="<?= $site->url() ?>">
       <img src="<?= $logo->url() ?>" alt="<?= $site->title()->html() ?>">
     </a>

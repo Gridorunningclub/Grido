@@ -24,6 +24,7 @@ settings:
       type: text
       placeholder: es. chi-siamo
 fieldsets:
+  - custom-hero
   - custom-heading
   - custom-text
   - custom-image
