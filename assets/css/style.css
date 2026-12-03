@@ -230,8 +230,9 @@ body.is-hero-complete .hero-logo {
   position: absolute;
   top: var(--grid-margin);
   left: var(--grid-margin);
-  right: var(--grid-margin);
-  height: calc(100dvh - (var(--grid-margin) * 2));
+  width: calc(100% - (var(--grid-margin) * 2));
+  aspect-ratio: 1416 / 715;
+  max-height: calc(100dvh - (var(--grid-margin) * 2));
   z-index: 99;
   background-color: #D9D9D9;
   overflow: hidden;
