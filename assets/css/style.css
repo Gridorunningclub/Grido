@@ -51,6 +51,26 @@ a {
   z-index: 200;
   align-items: start;
   pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* On pages with the Hero, keep the header hidden until the scroll animation completes */
+body.has-hero .site-header {
+  opacity: 0;
+  transform: translateY(calc(-100% - var(--grid-margin)));
+}
+
+body.has-hero .site-menu {
+  pointer-events: none;
+}
+
+body.has-hero.is-hero-complete .site-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.has-hero.is-hero-complete .site-menu {
+  pointer-events: auto;
 }
 
 .site-logo {
@@ -170,22 +190,34 @@ body.has-hero .site-main {
 
 .hero {
   position: relative;
-  container-type: inline-size;
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
+  height: 200dvh;
   margin: 0;
-  padding-top: var(--grid-margin);
-  padding-inline: var(--grid-margin);
-  padding-bottom: 0;
+  padding: 0;
+}
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
 }
 
 .hero-logo {
-  position: relative;
+  position: fixed;
+  top: var(--grid-margin);
+  left: var(--grid-margin);
+  width: calc(100% - (var(--grid-margin) * 2));
   z-index: 100;
-  width: 100%;
-  flex-shrink: 0;
+  display: block;
+  transform-origin: 0 0;
+  will-change: transform;
   pointer-events: none;
+}
+
+body.is-hero-complete .hero-logo {
+  pointer-events: auto;
 }
 
 .hero-logo img {
@@ -195,15 +227,17 @@ body.has-hero .site-main {
 }
 
 .hero-media {
-  position: relative;
+  position: absolute;
+  top: var(--grid-margin);
+  left: var(--grid-margin);
+  right: var(--grid-margin);
+  height: calc(100dvh - (var(--grid-margin) * 2));
   z-index: 99;
-  flex: 1 1 auto;
-  min-height: 50dvh;
-  width: 100%;
-  /* Start 12px below the bottom of "GR" (y=268/1021 of logo width), overlapping behind "IDO" */
-  margin-top: calc(-15.573cqw + var(--grid-gutter));
   background-color: #D9D9D9;
   overflow: hidden;
+  will-change: transform;
+  /* Initial position before JS runs: 12px below the bottom of "GR" */
+  transform: translate3d(0, calc(26.276cqw + var(--grid-gutter)), 0);
 }
 
 .hero-media img {

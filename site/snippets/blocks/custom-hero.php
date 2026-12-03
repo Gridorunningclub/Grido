@@ -3,16 +3,18 @@ $logo = $site->logo()->toFile();
 $image = $block->image()->toFile();
 $alt = $block->alt()->or($image?->alt())->or($site->title())->value();
 ?>
-<div class="hero">
+<div class="hero" data-hero>
   <?php if ($logo): ?>
-    <div class="hero-logo">
+    <a class="hero-logo" href="<?= $site->url() ?>" data-hero-logo aria-label="<?= $site->title()->html() ?>">
       <img src="<?= $logo->url() ?>" alt="<?= $site->title()->html() ?>">
-    </div>
+    </a>
   <?php endif ?>
 
-  <div class="hero-media">
-    <?php if ($image): ?>
-      <img src="<?= $image->url() ?>" alt="<?= esc($alt, 'attr') ?>">
-    <?php endif ?>
+  <div class="hero-sticky" data-hero-stage>
+    <div class="hero-media" data-hero-media>
+      <?php if ($image): ?>
+        <img src="<?= $image->url() ?>" alt="<?= esc($alt, 'attr') ?>">
+      <?php endif ?>
+    </div>
   </div>
 </div>
