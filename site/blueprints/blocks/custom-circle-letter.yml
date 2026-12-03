@@ -1,0 +1,9 @@
+name: Cerchio con lettera
+icon: circle
+fields:
+  letter:
+    label: Lettera
+    type: text
+    maxlength: 2
+    required: true
+    placeholder: es. S

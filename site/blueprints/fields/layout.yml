@@ -42,5 +42,6 @@ fieldsets:
   - custom-heading
   - custom-text
   - custom-image
+  - custom-circle-letter
   - custom-button
   - custom-spacer

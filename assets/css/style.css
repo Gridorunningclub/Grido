@@ -508,3 +508,37 @@ body.is-hero-complete .hero-logo {
 .block-spacer--sm { height: 24px; }
 .block-spacer--md { height: 48px; }
 .block-spacer--lg { height: 96px; }
+
+.block-circle-letter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.circle-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 256px;
+  height: 256px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 12px solid var(--color-black);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+.circle-letter-glyph {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 160px;
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  font-variation-settings: 'wght' 500, 'slnt' 0;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-black);
+  user-select: none;
+}
