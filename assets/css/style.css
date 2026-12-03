@@ -302,6 +302,10 @@ body.is-hero-complete .hero-logo {
   line-height: 1.5;
 }
 
+.block-text--large {
+  line-height: 1.2;
+}
+
 .block-text--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
 .block-text--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
 

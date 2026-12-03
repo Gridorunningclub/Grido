@@ -2,7 +2,7 @@ Title: Home
 
 ----
 
-Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"alt":""},"id":"5042b028-be11-4684-82a6-1e96e84aff5a","isHidden":false,"type":"custom-hero"}],"id":"82a4c3c7-9dfc-45bb-ab40-d970d4dafa48","width":"1/1"}],"id":"ff178572-81d0-4ae3-917d-bcb16c669ae0"}]
+Layout: [{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":[],"alt":""},"id":"5042b028-be11-4684-82a6-1e96e84aff5a","isHidden":false,"type":"custom-hero"}],"id":"82a4c3c7-9dfc-45bb-ab40-d970d4dafa48","width":"1/1"}],"id":"ff178572-81d0-4ae3-917d-bcb16c669ae0"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"text":"<p>Siamo GRIDO, una community di corsa che vive sul monte titano<br>Nasciamo per accomunare chi corre da sempre e chi non l’ha mai fatto prima d’ora. l’importante è partire insieme.<br></p>","weight":"medium","size":40},"id":"58373483-fb15-4997-9ecb-6cd31b95ee08","isHidden":false,"type":"custom-text"}],"id":"d4dbeb18-a58a-4c91-b029-2d32d7c2d0a1","width":"1/1"}],"id":"b2594557-d26b-4a67-8fef-59825ae5eeb8"},{"attrs":{"background":"white","id":""},"columns":[{"blocks":[{"content":{"image":["file://xxlhz3b5kf2y1mdv"],"alt":"","ratio":"","caption":""},"id":"0a769a82-e9c6-4446-aaa0-d018ca7896d5","isHidden":false,"type":"custom-image"}],"id":"1a04ce9d-fe8c-46cc-87aa-3e1848261204","width":"1/1"}],"id":"9cbc5827-4227-4613-bac9-d7c11690af20"}]
 
 ----
 
