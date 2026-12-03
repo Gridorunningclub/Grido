@@ -33,6 +33,10 @@ settings:
       type: toggle
       default: false
       width: 1/2
+    overlayPrev:
+      label: Sovrapponi al centro della sezione precedente
+      type: toggle
+      default: false
 fieldsets:
   - custom-hero
   - custom-heading

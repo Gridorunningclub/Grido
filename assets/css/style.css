@@ -297,6 +297,25 @@ body.is-hero-complete .hero-logo {
   padding-bottom: 0;
 }
 
+.page-layout-overlay-group {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.page-layout.page-layout--overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  align-items: center;
+  padding-block: 0;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.page-layout--overlay .layout-column {
+  pointer-events: auto;
+}
+
 .page-layout--bg-white {
   background-color: var(--color-white);
   color: var(--color-black);
@@ -370,6 +389,11 @@ body.is-hero-complete .hero-logo {
 .block-text--box-black-white {
   background-color: var(--color-black);
   color: var(--color-white);
+}
+
+.block-text--box-white-black {
+  background-color: var(--color-white);
+  color: var(--color-black);
 }
 
 .block-text > :first-child { margin-top: 0; }
