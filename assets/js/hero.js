@@ -12,9 +12,8 @@
   const TARGET_LOGO_WIDTH = 303;
   const TARGET_LOGO_HEIGHT = 125;
 
-  // SVG proportions (viewBox 1020.72 x 426.51; bottom of "GR" at y = 268.2)
+  // SVG proportions (viewBox 1020.72 x 426.51)
   const DEFAULT_LOGO_RATIO = 426.51 / 1020.72;
-  const GR_BOTTOM_RATIO = 268.2 / 1020.72;
 
   let metrics = null;
   let rafId = null;
@@ -36,6 +35,7 @@
       : DEFAULT_LOGO_RATIO;
 
     const startHeight = innerWidth * ratio;
+    const mediaHeight = media.getBoundingClientRect().height || (innerWidth * 715 / 1416);
 
     // Fit cleanly into 303 x 125 px while maintaining exact vector aspect ratio
     const endWidth = Math.min(TARGET_LOGO_WIDTH, innerWidth);
@@ -44,10 +44,10 @@
     const endScale = Math.min(scaleX, scaleY);
     const endHeight = startHeight * endScale;
 
-    // Media starts 12px below "GR" and rises until its top edge touches the 12px top margin
-    const mediaStartOffset = innerWidth * GR_BOTTOM_RATIO + margin;
+    // Logo starts vertically centered over the Hero image (relative to top: margin)
+    const logoStartTranslateY = Math.max(0, (mediaHeight - startHeight) / 2);
 
-    // Logo travels from top-left (margin, margin) to bottom-left (margin, vh - margin - endHeight)
+    // Logo docks at bottom-left corner (margin from left, margin from bottom)
     const logoEndTranslateY = Math.max(0, vh - margin * 2 - endHeight);
 
     const scrollRange = Math.max(1, hero.offsetHeight - vh);
@@ -56,9 +56,9 @@
     logo.style.width = `${innerWidth}px`;
 
     metrics = {
-      mediaStartOffset,
-      endScale,
+      logoStartTranslateY,
       logoEndTranslateY,
+      endScale,
       scrollRange,
     };
   }
@@ -71,18 +71,13 @@
     const rawProgress = -rect.top / metrics.scrollRange;
     const p = Math.min(1, Math.max(0, rawProgress));
 
-    // 1. Gray image box rises until top touches the 12px top margin
-    const mediaY = metrics.mediaStartOffset * (1 - p);
-    media.style.transform = `translate3d(0, ${mediaY.toFixed(2)}px, 0)`;
-
-    // 2. Logo shrinks gradually to 303x125 and moves to bottom-left corner, then stops
+    // Shrink logo from full-width center of hero image down to 303x125 at bottom-left, then stay docked
     const currentScale = 1 + (metrics.endScale - 1) * p;
-    const currentY = metrics.logoEndTranslateY * p;
+    const currentY = metrics.logoStartTranslateY + (metrics.logoEndTranslateY - metrics.logoStartTranslateY) * p;
     logo.style.transform = `translate3d(0, ${currentY.toFixed(2)}px, 0) scale(${currentScale.toFixed(5)})`;
 
-    // 3. Reveal header only once the scroll animation completes
-    const isComplete = p >= 0.99;
-    document.body.classList.toggle('is-hero-complete', isComplete);
+    // Enable click-to-top once docked (header is already visible from the start)
+    document.body.classList.toggle('is-hero-complete', p >= 0.99);
   }
 
   function scheduleRender() {

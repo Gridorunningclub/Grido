@@ -51,26 +51,6 @@ a {
   z-index: 200;
   align-items: start;
   pointer-events: none;
-  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* On pages with the Hero, keep the header hidden until the scroll animation completes */
-body.has-hero .site-header {
-  opacity: 0;
-  transform: translateY(calc(-100% - var(--grid-margin)));
-}
-
-body.has-hero .site-menu {
-  pointer-events: none;
-}
-
-body.has-hero.is-hero-complete .site-header {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-body.has-hero.is-hero-complete .site-menu {
-  pointer-events: auto;
 }
 
 .site-logo-docked {
@@ -195,7 +175,7 @@ body.has-hero .site-main {
 
 .hero {
   position: relative;
-  height: 200dvh;
+  height: 170dvh;
   margin: 0;
   padding: 0;
 }
@@ -241,9 +221,6 @@ body.is-hero-complete .hero-logo {
   z-index: 99;
   background-color: #D9D9D9;
   overflow: hidden;
-  will-change: transform;
-  /* Initial position before JS runs: 12px below the bottom of "GR" */
-  transform: translate3d(0, calc(26.276cqw + var(--grid-gutter)), 0);
 }
 
 .hero-media img {
