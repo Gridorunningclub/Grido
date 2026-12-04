@@ -220,10 +220,21 @@ body.is-hero-complete .hero-logo {
 
 .page-layout-hero + .page-layout {
   padding-top: 30px;
+  padding-bottom: 30px;
 }
 
 .page-layout-hero + .page-layout .block-text:not(.block-text--box) > :first-child {
   text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+}
+
+.page-layout-hero + .page-layout .block-text:not(.block-text--box) > :last-child {
+  text-box-trim: trim-end;
+  text-box-edge: cap alphabetic;
+}
+
+.page-layout-hero + .page-layout .block-text:not(.block-text--box) > :only-child {
+  text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
 
