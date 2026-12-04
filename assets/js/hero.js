@@ -26,9 +26,8 @@
 
   function measure() {
     const margin = getMargin();
-    const stageWidth = stage.clientWidth;
-    const vh = stage.clientHeight || window.innerHeight;
-    const innerWidth = Math.max(0, stageWidth - margin * 2);
+    const innerWidth = stage.clientWidth;
+    const vh = window.innerHeight;
 
     const ratio = (logoImg && logoImg.naturalWidth > 0 && logoImg.naturalHeight > 0)
       ? logoImg.naturalHeight / logoImg.naturalWidth
@@ -50,7 +49,8 @@
     // Logo docks at bottom-left corner (margin from left, margin from bottom)
     const logoEndTranslateY = Math.max(0, vh - margin * 2 - endHeight);
 
-    const scrollRange = Math.max(1, hero.offsetHeight - vh);
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    const scrollRange = Math.max(1, Math.min(mediaHeight * 0.65, maxScroll));
 
     // Keep fixed logo width matched exactly to stage inner width (scrollbar-safe)
     logo.style.width = `${innerWidth}px`;
@@ -67,8 +67,7 @@
     rafId = null;
     if (!metrics) measure();
 
-    const rect = hero.getBoundingClientRect();
-    const rawProgress = -rect.top / metrics.scrollRange;
+    const rawProgress = window.scrollY / metrics.scrollRange;
     const p = Math.min(1, Math.max(0, rawProgress));
 
     // Shrink logo from full-width center of hero image down to 303x125 at bottom-left, then stay docked

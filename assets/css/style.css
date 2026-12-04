@@ -175,18 +175,15 @@ body.has-hero .site-main {
 
 .hero {
   position: relative;
-  height: 170dvh;
   margin: 0;
-  padding: 0;
+  padding-top: var(--grid-margin);
+  padding-inline: var(--grid-margin);
+  padding-bottom: 0;
 }
 
 .hero-sticky {
-  position: sticky;
-  top: 0;
-  height: 100dvh;
+  position: relative;
   width: 100%;
-  overflow: hidden;
-  container-type: inline-size;
 }
 
 .hero-logo {
@@ -212,15 +209,22 @@ body.is-hero-complete .hero-logo {
 }
 
 .hero-media {
-  position: absolute;
-  top: var(--grid-margin);
-  left: var(--grid-margin);
-  width: calc(100% - (var(--grid-margin) * 2));
+  position: relative;
+  width: 100%;
   aspect-ratio: 1416 / 715;
   max-height: calc(100dvh - (var(--grid-margin) * 2));
   z-index: 99;
   background-color: #D9D9D9;
   overflow: hidden;
+}
+
+.page-layout-hero + .page-layout {
+  padding-top: 30px;
+}
+
+.page-layout-hero + .page-layout .block-text:not(.block-text--box) > :first-child {
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
 }
 
 .hero-media img {
