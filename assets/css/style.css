@@ -211,7 +211,7 @@ body.is-hero-complete .hero-logo {
 .hero-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1416 / 715;
+  aspect-ratio: 1416 / 655;
   max-height: calc(100dvh - (var(--grid-margin) * 2));
   z-index: 99;
   background-color: #D9D9D9;

@@ -34,7 +34,7 @@
       : DEFAULT_LOGO_RATIO;
 
     const startHeight = innerWidth * ratio;
-    const mediaHeight = media.getBoundingClientRect().height || (innerWidth * 715 / 1416);
+    const mediaHeight = media.getBoundingClientRect().height || (innerWidth * 655 / 1416);
 
     // Fit cleanly into 303 x 125 px while maintaining exact vector aspect ratio
     const endWidth = Math.min(TARGET_LOGO_WIDTH, innerWidth);
