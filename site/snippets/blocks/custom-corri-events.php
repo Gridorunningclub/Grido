@@ -69,7 +69,7 @@ if ($limit > 0) {
       <?php if ($isSingle): ?>
         <?php $corriPage = $site->find('corri'); ?>
         <a class="corri-event-accent-bar" href="<?= $corriPage ? $corriPage->url() : '/corri' ?>">
-          <span>scopri gli eventi</span>
+          <span>iscriviti</span>
           <span class="cta-arrow" aria-hidden="true"></span>
         </a>
       <?php endif ?>
