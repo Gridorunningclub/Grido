@@ -368,7 +368,7 @@ body.is-hero-complete .hero-logo {
   pointer-events: auto;
 }
 
-.page-layout--overlay .layout-column:last-child > .block-text--box {
+.page-layout.page-layout--overlay .layout-column:last-child > .block-text--box {
   position: absolute;
   bottom: 100%;
   left: calc(
@@ -456,7 +456,7 @@ body.is-hero-complete .hero-logo {
   margin-right: calc(var(--grid-margin) * -1);
 }
 
-.layout-column:last-child:not(:first-child) > .block-text--box {
+.page-layout:not(.page-layout--overlay) .layout-column:last-child:not(:first-child) > .block-text--box {
   width: calc(100% + var(--grid-gutter) + var(--grid-margin));
   margin-left: calc(var(--grid-gutter) * -1);
 }
