@@ -412,6 +412,23 @@ body.is-hero-complete .hero-logo {
   color: var(--color-black);
 }
 
+.block-text--link {
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.block-text--link.block-text--box-green-black:hover,
+.block-text--link.block-text--box-green-black:focus-visible {
+  background-color: var(--color-black);
+  color: var(--color-green);
+}
+
+.block-text--link.block-text--box-black-green:hover,
+.block-text--link.block-text--box-black-green:focus-visible {
+  background-color: var(--color-green);
+  color: var(--color-black);
+}
+
 .block-text > :first-child,
 .block-text-content > :first-child { margin-top: 0; }
 .block-text > :last-child,

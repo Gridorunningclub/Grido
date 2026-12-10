@@ -46,3 +46,10 @@ fields:
     label: Mostra freccia a destra
     type: toggle
     default: false
+    width: 1/2
+  linkPage:
+    label: Collega a una pagina (opzionale)
+    type: pagepicker
+    multiple: false
+    max: 1
+    width: 1/2
