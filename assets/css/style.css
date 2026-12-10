@@ -663,6 +663,95 @@ body.is-hero-complete .hero-logo {
 }
 
 /* ==========================================================================
+   Level Bar Block (40px green strip across 2 columns + 40px circle + hover card)
+   ========================================================================== */
+
+.block-level-bar {
+  width: 100%;
+}
+
+.level-bar-wrapper {
+  position: relative;
+  width: 100%;
+  height: 40px;
+}
+
+.level-bar-wrapper.has-overlay {
+  cursor: pointer;
+}
+
+.level-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 40px;
+  background-color: var(--color-green);
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.level-bar-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-black);
+  border-radius: 50%;
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+.level-bar-glyph {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: var(--font-weight-bold);
+  font-variation-settings: 'wght' 700, 'slnt' 0;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-black);
+  user-select: none;
+}
+
+.level-bar-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  width: 226px;
+  height: 226px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  background-color: var(--color-black);
+  color: var(--color-green);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+}
+
+.level-bar-wrapper.has-overlay:hover .level-bar,
+.level-bar-wrapper.has-overlay:focus-visible .level-bar {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.level-bar-wrapper.has-overlay:hover .level-bar-card,
+.level-bar-wrapper.has-overlay:focus-visible .level-bar-card {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ==========================================================================
    Corri Events Collection Block (Cards — 2 of 6 columns each)
    ========================================================================== */
 
