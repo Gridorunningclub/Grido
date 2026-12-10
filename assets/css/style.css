@@ -767,7 +767,7 @@ body.is-hero-complete .hero-logo {
 }
 
 .corri-events-grid--single {
-  padding-top: 32px;
+  padding-top: calc(32px + var(--grid-gutter));
 }
 
 .corri-events-grid--single .corri-event-card {
@@ -795,7 +795,7 @@ body.is-hero-complete .hero-logo {
   text-decoration: none;
   color: var(--color-black);
   background-color: var(--color-green);
-  transform: translateY(-100%);
+  transform: translateY(calc(-100% - var(--grid-gutter)));
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
