@@ -67,7 +67,8 @@ if ($limit > 0) {
         </article>
       <?php endforeach ?>
       <?php if ($isSingle): ?>
-        <div class="corri-event-accent-bar" aria-hidden="true"></div>
+        <?php $corriPage = $site->find('corri'); ?>
+        <a class="corri-event-accent-bar" href="<?= $corriPage ? $corriPage->url() : '/corri' ?>">scopri gli eventi</a>
       <?php endif ?>
     </div>
   <?php else: ?>
