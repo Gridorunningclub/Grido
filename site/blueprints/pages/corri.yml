@@ -1,0 +1,28 @@
+title: Corri
+
+tabs:
+  events:
+    label: Eventi
+    icon: calendar
+    fields:
+      events:
+        label: Eventi Corri
+        type: pagelist
+        template: corri-event
+        info: "{{ page.date.toDate('d/m/Y') }} · {{ page.time }} · Livello {{ page.difficulty.upper }} · {{ page.location }}"
+        sortBy: date asc time asc
+        empty: Nessun evento ancora creato. Clicca "+" per aggiungere il primo evento.
+
+  content:
+    label: Contenuto
+    icon: layout
+    fields:
+      layout: fields/layout
+
+  media:
+    label: Media
+    icon: image
+    fields:
+      files:
+        label: File della pagina
+        type: filelist
