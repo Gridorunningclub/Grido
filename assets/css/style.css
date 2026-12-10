@@ -501,7 +501,7 @@ body.is-hero-complete .hero-logo {
   position: relative;
   flex: 1 1 auto;
   min-width: 16px;
-  height: 1.5px;
+  height: 3px;
   background-color: currentColor;
   display: block;
 }
@@ -509,12 +509,12 @@ body.is-hero-complete .hero-logo {
 .cta-arrow::after {
   content: '';
   position: absolute;
-  right: 1px;
+  right: 2px;
   top: 50%;
-  width: 9px;
-  height: 9px;
-  border-top: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid currentColor;
+  border-right: 3px solid currentColor;
   transform: translateY(-50%) rotate(45deg);
   transform-origin: center;
 }
