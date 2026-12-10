@@ -12,7 +12,7 @@
 - La griglia è **solo strutturale per lo sviluppo**: non deve mai essere resa visibile (nessun overlay, linea o guida visiva sul sito).
 
 ## Design System (Font e Colori)
-- **Font:** `GT Planar` (`assets/fonts/GTPlanarVF.ttf`, definita in `assets/css/tokens.css`). Sul sito usare solo i pesi **Regular (`400`)** e **Medium (`500`)** (eccezione: le voci del menu nell'header in **Bold (`700`)**, `24px`, `lowercase`).
+- **Font:** `GT Planar` (`assets/fonts/GTPlanarVF.ttf`, definita in `assets/css/tokens.css`). Pesi supportati nei blocchi: **Regular (`400`)**, **Medium (`500`)** e **Bold (`700`)** (sempre dritti con `slnt: 0`; voci del menu nell'header in **Bold (`700`)**, `24px`, `lowercase`).
 - **Palette colori obbligatoria** (in `assets/css/tokens.css`):
   - Bianco: `--color-white: #FFFFFF`
   - Verde: `--color-green: #00FF80`

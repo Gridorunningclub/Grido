@@ -21,6 +21,8 @@ fields:
         text: Regular
       - value: medium
         text: Medium
+      - value: bold
+        text: Bold
   size:
     label: Corpo testo
     type: number

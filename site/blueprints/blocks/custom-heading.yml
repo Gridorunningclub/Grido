@@ -39,3 +39,5 @@ fields:
         text: Regular
       - value: medium
         text: Medium
+      - value: bold
+        text: Bold

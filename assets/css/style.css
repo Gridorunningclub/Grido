@@ -356,6 +356,7 @@ body.is-hero-complete .hero-logo {
 
 .block-heading--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
 .block-heading--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
+.block-heading--bold    { font-weight: var(--font-weight-bold); font-variation-settings: 'wght' 700, 'slnt' 0; }
 
 .block-heading--xl { font-size: clamp(2.5rem, 5vw, 4rem); }
 .block-heading--lg { font-size: clamp(1.75rem, 3vw, 2.5rem); }
@@ -373,6 +374,7 @@ body.is-hero-complete .hero-logo {
 
 .block-text--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
 .block-text--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
+.block-text--bold    { font-weight: var(--font-weight-bold); font-variation-settings: 'wght' 700, 'slnt' 0; }
 
 .block-text--box {
   display: flex;
