@@ -495,8 +495,21 @@ body.is-hero-complete .hero-logo {
 
 .image-bar {
   position: relative;
+  display: flex;
+  align-items: center;
   height: 32px;
   background-color: var(--color-white);
+}
+
+.image-bar-text {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  font-variation-settings: 'wght' 400, 'slnt' 0;
+  line-height: 1;
+  color: var(--color-black);
+  white-space: nowrap;
 }
 
 /* Bottom-left: 2 leftmost columns (1..2) + 12px gutter between col 2 and col 3 */

@@ -44,3 +44,7 @@ fields:
       none: Nessuna
       bottom-left: In basso a sinistra (2 colonne + gap)
       bottom-right: In basso a destra (4 colonne + gap)
+  bottomBarText:
+    label: Testo nella barra bianca
+    type: text
+    placeholder: es. I livelli che ci rappresentano

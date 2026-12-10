@@ -18,7 +18,11 @@
       <img src="<?= $image->url() ?>" alt="<?= esc($alt, 'attr') ?>"<?= $imgStyle ?>>
       <?php if ($bottomBar !== 'none'): ?>
         <div class="image-bar-grid">
-          <div class="image-bar image-bar--<?= esc($bottomBar, 'attr') ?>"></div>
+          <div class="image-bar image-bar--<?= esc($bottomBar, 'attr') ?>">
+            <?php if ($block->bottomBarText()->isNotEmpty()): ?>
+              <span class="image-bar-text"><?= $block->bottomBarText()->html() ?></span>
+            <?php endif ?>
+          </div>
         </div>
       <?php endif ?>
     </div>
