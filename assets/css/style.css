@@ -245,7 +245,7 @@ body.is-hero-complete .hero-logo {
 }
 
 .page-layout-hero + .page-layout {
-  padding-top: 32px;
+  padding-top: 64px;
   padding-bottom: 32px;
 }
 
@@ -350,7 +350,7 @@ body.is-hero-complete .hero-logo {
 
 .page-layout-overlay-group {
   position: relative;
-  margin-bottom: var(--block-gap);
+  margin-bottom: 32px;
 }
 
 .page-layout.page-layout--overlay {
@@ -704,8 +704,16 @@ body.is-hero-complete .hero-logo {
 .block-spacer--md { height: 48px; }
 .block-spacer--lg { height: 96px; }
 
+.page-layout:has(+ .page-layout .block-circle-letter) {
+  padding-bottom: 64px;
+}
+
 .page-layout:has(.block-circle-letter) {
   position: relative;
+}
+
+.page-layout:has(.block-circle-letter):has(+ .page-layout-overlay-group) {
+  padding-bottom: 64px;
 }
 
 .layout-column:has(> .block-circle-letter) {
