@@ -565,6 +565,18 @@ body.is-hero-complete .hero-logo {
   row-gap: var(--grid-gutter);
 }
 
+.corri-event-card:only-child {
+  grid-column: 3 / span 2;
+}
+
+.layout-column:not(.col-span-6) .corri-events-grid {
+  grid-template-columns: 1fr;
+}
+
+.layout-column:not(.col-span-6) .corri-event-card {
+  grid-column: 1 / -1;
+}
+
 .corri-event-card {
   position: relative;
   aspect-ratio: 4 / 5;
