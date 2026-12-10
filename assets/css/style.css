@@ -368,6 +368,21 @@ body.is-hero-complete .hero-logo {
   pointer-events: auto;
 }
 
+.page-layout--overlay .layout-column:last-child > .block-text--box {
+  position: absolute;
+  bottom: 100%;
+  left: calc(
+    var(--grid-margin) +
+    ((100% - (var(--grid-margin) * 2) - (var(--grid-gutter) * 5)) / 6) * 4 +
+    (var(--grid-gutter) * 3)
+  );
+  right: 0;
+  width: auto;
+  margin: 0;
+  padding-left: var(--grid-gutter);
+  padding-right: var(--grid-margin);
+}
+
 .page-layout--bg-white {
   background-color: var(--color-white);
   color: var(--color-black);
