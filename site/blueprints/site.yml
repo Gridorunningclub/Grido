@@ -93,6 +93,57 @@ tabs:
             layout: cards
             help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
 
+  footer:
+    label: Footer
+    icon: box
+    fields:
+      footerCol3Top:
+        label: Colonna 3 — Testo superiore
+        type: writer
+        nodes:
+          - paragraph
+        marks:
+          - link
+          - bold
+        width: 1/2
+      footerCol3Bottom:
+        label: Colonna 3 — Testo inferiore
+        type: writer
+        nodes:
+          - paragraph
+        marks:
+          - link
+          - bold
+        width: 1/2
+      footerCol4Bottom:
+        label: Colonna 4 — Testo (allineato in basso)
+        type: writer
+        nodes:
+          - paragraph
+        marks:
+          - link
+          - bold
+        width: 1/2
+      footerNewsletterText:
+        label: Colonne 5–6 — Testo sopra newsletter
+        type: writer
+        nodes:
+          - paragraph
+        marks:
+          - link
+          - bold
+        width: 1/2
+      footerNewsletterLabel:
+        label: Testo rettangolo verde
+        type: text
+        default: iscriviti alla newsletter
+        width: 1/2
+      footerNewsletterUrl:
+        label: Link newsletter (opzionale)
+        type: url
+        placeholder: https://...
+        width: 1/2
+
   settings:
     label: Impostazioni
     icon: cog

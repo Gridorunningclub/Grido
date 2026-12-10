@@ -23,6 +23,7 @@ $hasHero = $firstLayout
 
   <main class="site-main">
     <?php snippet('layouts', ['layouts' => $layouts]) ?>
+    <?php snippet('footer') ?>
   </main>
 
   <div class="newsletter-drawer grid" data-newsletter-drawer aria-hidden="true">

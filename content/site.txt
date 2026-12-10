@@ -23,4 +23,39 @@ Menu:
 
 ----
 
+Corrievents:
+
+-
+  title: 'CACCIA AL TESORO'
+  date: '2027-02-11'
+  time: '18:30:00'
+  difficulty: s
+  location: RISMA
+
+----
+
 Logo: - 'file://hchqhv4daroeiull'
+
+----
+
+Footercol3top: <p>GRIDO <br>collettivogrido@gmail.com<br>TEL. <a href="tel:+390423910076" target="_blank">+39 0423 91 00 76</a></p>
+
+----
+
+Footercol3bottom: <p>Contrada Omerelli 20<br>47890 San Marino Città<br>Repubblica di San Marino</p>
+
+----
+
+Footercol4bottom: <p>Instagram<br>Tik Tok</p>
+
+----
+
+Footernewslettertext: <p>rimani aggiornato per i prossimi eventi</p>
+
+----
+
+Footernewsletterlabel: iscriviti alla newsletter
+
+----
+
+Footernewsletterurl: 
