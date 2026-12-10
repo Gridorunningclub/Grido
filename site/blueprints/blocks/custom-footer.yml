@@ -1,0 +1,49 @@
+name: Footer
+icon: box
+fields:
+  col3Top:
+    label: Colonna 3 — Testo superiore
+    type: writer
+    nodes:
+      - paragraph
+    marks:
+      - link
+      - bold
+    width: 1/2
+  col3Bottom:
+    label: Colonna 3 — Testo inferiore
+    type: writer
+    nodes:
+      - paragraph
+    marks:
+      - link
+      - bold
+    width: 1/2
+  col4Bottom:
+    label: Colonna 4 — Testo (allineato in basso)
+    type: writer
+    nodes:
+      - paragraph
+    marks:
+      - link
+      - bold
+    width: 1/2
+  newsletterText:
+    label: Colonne 5–6 — Testo sopra newsletter
+    type: writer
+    nodes:
+      - paragraph
+    marks:
+      - link
+      - bold
+    width: 1/2
+  newsletterLabel:
+    label: Testo rettangolo verde
+    type: text
+    default: iscriviti alla news letter
+    width: 1/2
+  newsletterUrl:
+    label: Link newsletter (opzionale)
+    type: url
+    placeholder: https://...
+    width: 1/2

@@ -947,3 +947,84 @@ body.is-hero-complete .hero-logo {
   font-weight: var(--font-weight-regular);
   font-variation-settings: 'wght' 400, 'slnt' 0;
 }
+
+/* ==========================================================================
+   Custom Footer Block (6-column grid; cols 1-2 white, bottom-aligned)
+   ========================================================================== */
+
+.block-footer {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: end;
+  width: 100%;
+  background-color: var(--color-white);
+  color: var(--color-black);
+}
+
+.footer-col-empty {
+  background-color: var(--color-white);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--grid-gutter);
+  min-width: 0;
+}
+
+.footer-text {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  font-variation-settings: 'wght' 400, 'slnt' 0;
+  line-height: 1.35;
+  color: var(--color-black);
+}
+
+.footer-text > :first-child { margin-top: 0; }
+.footer-text > :last-child  { margin-bottom: 0; }
+
+.footer-text--bottom > :last-child,
+.footer-text--newsletter > :last-child {
+  text-box-trim: trim-end;
+  text-box-edge: cap alphabetic;
+}
+
+.footer-text a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-text a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-newsletter-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--grid-gutter);
+  width: 100%;
+  height: 32px;
+  padding-inline: var(--grid-margin);
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: var(--font-weight-bold);
+  font-variation-settings: 'wght' 700, 'slnt' 0;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--color-black);
+  background-color: var(--color-green);
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.footer-newsletter-bar--link:hover,
+.footer-newsletter-bar--link:focus-visible {
+  background-color: var(--color-black);
+  color: var(--color-green);
+}
