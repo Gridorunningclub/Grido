@@ -565,8 +565,29 @@ body.is-hero-complete .hero-logo {
   row-gap: var(--grid-gutter);
 }
 
-.corri-event-card:only-child {
+.corri-events-grid--single .corri-event-card {
   grid-column: 3 / span 2;
+  grid-row: 1;
+}
+
+.corri-event-accent-bar {
+  position: relative;
+  grid-column: 5 / 7;
+  grid-row: 1;
+  align-self: start;
+  height: 32px;
+  background-color: var(--color-green);
+}
+
+/* Connect flush to the top-right corner of the card across the 12px gutter (col 4 -> col 5) */
+.corri-event-accent-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: var(--grid-gutter);
+  background-color: var(--color-green);
 }
 
 .layout-column:not(.col-span-6) .corri-events-grid {
@@ -575,6 +596,10 @@ body.is-hero-complete .hero-logo {
 
 .layout-column:not(.col-span-6) .corri-event-card {
   grid-column: 1 / -1;
+}
+
+.layout-column:not(.col-span-6) .corri-event-accent-bar {
+  display: none;
 }
 
 .corri-event-card {

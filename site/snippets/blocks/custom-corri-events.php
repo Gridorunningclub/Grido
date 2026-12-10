@@ -21,7 +21,8 @@ if ($limit > 0) {
 ?>
 <div class="block-corri-events">
   <?php if ($events->isNotEmpty()): ?>
-    <div class="corri-events-grid">
+    <?php $isSingle = $events->count() === 1; ?>
+    <div class="corri-events-grid<?= $isSingle ? ' corri-events-grid--single' : '' ?>">
       <?php foreach ($events as $event): ?>
         <?php
         $dateFormatted = $event->date()->isNotEmpty() ? $event->date()->toDate('d/m/Y') : '';
@@ -65,6 +66,9 @@ if ($limit > 0) {
           </div>
         </article>
       <?php endforeach ?>
+      <?php if ($isSingle): ?>
+        <div class="corri-event-accent-bar" aria-hidden="true"></div>
+      <?php endif ?>
     </div>
   <?php else: ?>
     <p class="corri-events-empty">Nessun evento in programma al momento.</p>
