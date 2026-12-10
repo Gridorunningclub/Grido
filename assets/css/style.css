@@ -601,6 +601,10 @@ body.is-hero-complete .hero-logo {
 .block-spacer--md { height: 48px; }
 .block-spacer--lg { height: 96px; }
 
+.page-layout:has(.block-circle-letter) {
+  position: relative;
+}
+
 .layout-column:has(> .block-circle-letter) {
   flex-direction: row;
   justify-content: space-between;
@@ -653,6 +657,42 @@ body.is-hero-complete .hero-logo {
 .circle-letter:hover .circle-letter-glyph,
 .circle-letter:focus-visible .circle-letter-glyph {
   color: var(--color-green);
+}
+
+.circle-letter-panel {
+  position: absolute;
+  top: 0;
+  left: calc(
+    var(--grid-margin) +
+    ((100% - (var(--grid-margin) * 2) - (var(--grid-gutter) * 5)) / 6) * 2 +
+    (var(--grid-gutter) * 2)
+  );
+  right: var(--grid-margin);
+  min-height: 141px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 40px;
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  font-variation-settings: 'wght' 500, 'slnt' 0;
+  line-height: 1.15;
+  color: var(--color-black);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 2;
+}
+
+.circle-letter-panel-title,
+.circle-letter-panel-text {
+  margin: 0;
+}
+
+.circle-letter:hover + .circle-letter-panel,
+.circle-letter:focus-visible + .circle-letter-panel {
+  opacity: 1;
 }
 
 /* ==========================================================================
