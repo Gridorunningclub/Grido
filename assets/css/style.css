@@ -230,8 +230,8 @@ body.is-hero-complete .hero-logo {
 }
 
 .page-layout-hero + .page-layout {
-  padding-top: 30px;
-  padding-bottom: 30px;
+  padding-top: var(--block-gap);
+  padding-bottom: var(--block-gap);
 }
 
 .page-layout-hero + .page-layout .block-text:not(.block-text--box) > :first-child {
