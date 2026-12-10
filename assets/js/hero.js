@@ -26,7 +26,7 @@
 
   function measure() {
     const margin = getMargin();
-    const innerWidth = stage.clientWidth;
+    const innerWidth = Math.max(0, stage.clientWidth - margin * 2);
     const vh = window.innerHeight;
 
     const ratio = (logoImg && logoImg.naturalWidth > 0 && logoImg.naturalHeight > 0)
@@ -34,7 +34,7 @@
       : DEFAULT_LOGO_RATIO;
 
     const startHeight = innerWidth * ratio;
-    const mediaHeight = media.getBoundingClientRect().height || (innerWidth * 655 / 1416);
+    const mediaHeight = media.getBoundingClientRect().height || (stage.clientWidth * 655 / 1416);
 
     // Fit cleanly into 303 x 125 px while maintaining exact vector aspect ratio
     const endWidth = Math.min(TARGET_LOGO_WIDTH, innerWidth);
@@ -43,16 +43,16 @@
     const endScale = Math.min(scaleX, scaleY);
     const endHeight = startHeight * endScale;
 
-    // Logo starts vertically centered over the Hero image (relative to top: margin)
+    // Logo starts vertically centered over the Hero image (relative to top: 0)
     const logoStartTranslateY = Math.max(0, (mediaHeight - startHeight) / 2);
 
     // Logo docks at bottom-left corner (margin from left, margin from bottom)
-    const logoEndTranslateY = Math.max(0, vh - margin * 2 - endHeight);
+    const logoEndTranslateY = Math.max(0, vh - margin - endHeight);
 
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     const scrollRange = Math.max(1, Math.min(mediaHeight * 0.65, maxScroll));
 
-    // Keep fixed logo width matched exactly to stage inner width (scrollbar-safe)
+    // Keep fixed logo width matched cleanly to the 12px grid margins
     logo.style.width = `${innerWidth}px`;
 
     metrics = {
