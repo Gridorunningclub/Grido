@@ -21,40 +21,51 @@ if ($limit > 0) {
 ?>
 <div class="block-corri-events">
   <?php if ($events->isNotEmpty()): ?>
-    <ul class="corri-events-list">
+    <div class="corri-events-grid">
       <?php foreach ($events as $event): ?>
         <?php
         $dateFormatted = $event->date()->isNotEmpty() ? $event->date()->toDate('d/m/Y') : '';
         $timeFormatted = $event->time()->isNotEmpty() ? substr($event->time()->value(), 0, 5) : '';
         $difficulty = strtoupper($event->difficulty()->or('')->value());
         $location = $event->location()->html();
+        $bgImage = $event->image()->toFile();
         ?>
-        <li class="corri-event-item">
-          <div class="corri-event-datetime col-span-2">
-            <?php if ($dateFormatted !== ''): ?>
-              <time class="corri-event-date" datetime="<?= esc($event->date()->value(), 'attr') ?>"><?= esc($dateFormatted) ?></time>
-            <?php endif ?>
-            <?php if ($timeFormatted !== ''): ?>
-              <span class="corri-event-time"><?= esc($timeFormatted) ?></span>
-            <?php endif ?>
-          </div>
+        <article class="corri-event-card col-span-2">
+          <?php if ($bgImage): ?>
+            <img class="corri-event-card-bg" src="<?= $bgImage->url() ?>" alt="<?= $event->title()->html() ?>">
+          <?php endif ?>
 
-          <div class="corri-event-title col-span-2">
-            <?= $event->title()->html() ?>
-          </div>
+          <div class="corri-event-card-content">
+            <div class="corri-event-card-top">
+              <div class="corri-event-datetime">
+                <?php if ($dateFormatted !== ''): ?>
+                  <time class="corri-tag corri-event-date" datetime="<?= esc($event->date()->value(), 'attr') ?>"><?= esc($dateFormatted) ?></time>
+                <?php endif ?>
+                <?php if ($timeFormatted !== ''): ?>
+                  <span class="corri-tag corri-event-time"><?= esc($timeFormatted) ?></span>
+                <?php endif ?>
+              </div>
 
-          <div class="corri-event-location col-span-1">
-            <?= $location ?>
-          </div>
+              <?php if ($difficulty !== ''): ?>
+                <span class="corri-tag corri-event-difficulty" aria-label="Livello <?= esc($difficulty, 'attr') ?>"><?= esc($difficulty) ?></span>
+              <?php endif ?>
+            </div>
 
-          <div class="corri-event-difficulty col-span-1">
-            <?php if ($difficulty !== ''): ?>
-              <span class="corri-difficulty-badge" aria-label="Livello <?= esc($difficulty, 'attr') ?>"><?= esc($difficulty) ?></span>
-            <?php endif ?>
+            <div class="corri-event-card-bottom">
+              <h3 class="corri-event-title">
+                <span class="corri-tag"><?= $event->title()->html() ?></span>
+              </h3>
+
+              <?php if ($event->location()->isNotEmpty()): ?>
+                <p class="corri-event-location">
+                  <span class="corri-tag"><?= $location ?></span>
+                </p>
+              <?php endif ?>
+            </div>
           </div>
-        </li>
+        </article>
       <?php endforeach ?>
-    </ul>
+    </div>
   <?php else: ?>
     <p class="corri-events-empty">Nessun evento in programma al momento.</p>
   <?php endif ?>

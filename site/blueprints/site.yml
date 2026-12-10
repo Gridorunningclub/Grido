@@ -84,6 +84,14 @@ tabs:
             type: text
             required: true
             placeholder: es. Piazza della Libertà, San Marino
+          image:
+            label: Immagine di sfondo
+            type: filepicker
+            query: site.images
+            multiple: false
+            max: 1
+            layout: cards
+            help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
 
   settings:
     label: Impostazioni
