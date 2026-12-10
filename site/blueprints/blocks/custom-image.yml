@@ -15,7 +15,7 @@ fields:
   ratio:
     label: Proporzioni
     type: select
-    width: 1/2
+    width: 1/3
     placeholder: Automatico
     options:
       "1/1": "1:1"
@@ -23,6 +23,14 @@ fields:
       "3/4": "3:4"
       "16/9": "16:9"
       "3/2": "3:2"
+  height:
+    label: Altezza fissa
+    type: number
+    min: 50
+    max: 2000
+    after: px
+    width: 1/3
+    placeholder: Auto
   caption:
     label: Didascalia
     type: text

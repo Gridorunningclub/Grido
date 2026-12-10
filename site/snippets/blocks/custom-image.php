@@ -2,7 +2,15 @@
   <?php
   $alt = $block->alt()->or($image->alt())->or($image->filename())->value();
   $ratio = $block->ratio()->value();
-  $imgStyle = $ratio ? ' style="aspect-ratio: ' . esc($ratio, 'attr') . ';"' : '';
+  $height = $block->height()->isNotEmpty() ? (int) $block->height()->value() : 0;
+
+  $styles = [];
+  if ($height > 0) {
+    $styles[] = 'height: ' . $height . 'px';
+  } elseif ($ratio) {
+    $styles[] = 'aspect-ratio: ' . esc($ratio, 'attr');
+  }
+  $imgStyle = !empty($styles) ? ' style="' . implode('; ', $styles) . ';"' : '';
   $bottomBar = $block->bottomBar()->or('none')->value();
   ?>
   <figure class="block-image">
