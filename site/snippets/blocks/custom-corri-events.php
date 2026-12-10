@@ -68,7 +68,10 @@ if ($limit > 0) {
       <?php endforeach ?>
       <?php if ($isSingle): ?>
         <?php $corriPage = $site->find('corri'); ?>
-        <a class="corri-event-accent-bar" href="<?= $corriPage ? $corriPage->url() : '/corri' ?>">scopri gli eventi</a>
+        <a class="corri-event-accent-bar" href="<?= $corriPage ? $corriPage->url() : '/corri' ?>">
+          <span>scopri gli eventi</span>
+          <span class="cta-arrow" aria-hidden="true"></span>
+        </a>
       <?php endif ?>
     </div>
   <?php else: ?>

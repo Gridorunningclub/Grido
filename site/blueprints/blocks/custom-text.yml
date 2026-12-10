@@ -40,3 +40,7 @@ fields:
       green-black: Sfondo verde / Testo nero
       black-white: Sfondo nero / Testo bianco
       white-black: Sfondo bianco / Testo nero
+  showArrow:
+    label: Mostra freccia a destra
+    type: toggle
+    default: false

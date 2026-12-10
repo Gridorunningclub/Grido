@@ -2,6 +2,7 @@
 $weight = $block->weight()->or('regular')->value();
 $size = $block->size()->isNotEmpty() ? (int) $block->size()->value() : 16;
 $boxStyle = $block->boxStyle()->or('none')->value();
+$showArrow = $block->showArrow()->toBool();
 
 $classes = [
   'block-text',
@@ -16,7 +17,16 @@ if ($boxStyle !== 'none') {
   $classes[] = 'block-text--box';
   $classes[] = 'block-text--box-' . $boxStyle;
 }
+
+if ($showArrow) {
+  $classes[] = 'block-text--has-arrow';
+}
 ?>
 <div class="<?= implode(' ', array_map(fn ($c) => esc($c, 'attr'), $classes)) ?>" style="font-size: <?= $size ?>px;">
-  <?= $block->text() ?>
+  <?php if ($showArrow): ?>
+    <div class="block-text-content"><?= $block->text() ?></div>
+    <span class="cta-arrow" aria-hidden="true"></span>
+  <?php else: ?>
+    <?= $block->text() ?>
+  <?php endif ?>
 </div>
