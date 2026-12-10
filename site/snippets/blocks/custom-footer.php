@@ -1,10 +1,5 @@
 <?php
 $newsletterLabel = $block->newsletterLabel()->or('iscriviti alla news letter')->html();
-$newsletterUrl = trim($block->newsletterUrl()->value() ?? '');
-$ctaTag = $newsletterUrl !== '' ? 'a' : 'div';
-$ctaAttrs = $newsletterUrl !== ''
-  ? ' href="' . esc($newsletterUrl, 'attr') . '" target="_blank" rel="noopener noreferrer"'
-  : '';
 ?>
 <footer class="block-footer">
   <div class="footer-col-empty col-span-2" aria-hidden="true"></div>
@@ -38,9 +33,16 @@ $ctaAttrs = $newsletterUrl !== ''
       </div>
     <?php endif ?>
 
-    <<?= $ctaTag ?><?= $ctaAttrs ?> class="footer-newsletter-bar<?= $newsletterUrl !== '' ? ' footer-newsletter-bar--link' : '' ?>">
+    <button type="button" class="footer-newsletter-bar footer-newsletter-bar--link" data-newsletter-open>
       <span><?= $newsletterLabel ?></span>
       <span class="cta-arrow" aria-hidden="true"></span>
-    </<?= $ctaTag ?>>
+    </button>
+  </div>
+
+  <div class="newsletter-modal" data-newsletter-modal hidden role="dialog" aria-modal="true" aria-label="Newsletter">
+    <div class="newsletter-modal-backdrop" data-newsletter-close></div>
+    <div class="newsletter-modal-panel">
+      <button type="button" class="newsletter-modal-close" data-newsletter-close aria-label="Chiudi">&times;</button>
+    </div>
   </div>
 </footer>

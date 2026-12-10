@@ -16,6 +16,7 @@ $hasHero = $firstLayout
   <?php if ($hasHero): ?>
     <?= js('assets/js/hero.js', ['defer' => true]) ?>
   <?php endif ?>
+  <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
 </head>
 <body<?= $hasHero ? ' class="has-hero"' : '' ?>>
   <?php snippet('header', ['hasHero' => $hasHero]) ?>
