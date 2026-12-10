@@ -577,6 +577,7 @@ body.is-hero-complete .hero-logo {
   align-self: start;
   height: 32px;
   background-color: var(--color-green);
+  transform: translateY(-100%);
 }
 
 /* Connect flush to the top-right corner of the card across the 12px gutter (col 4 -> col 5) */
