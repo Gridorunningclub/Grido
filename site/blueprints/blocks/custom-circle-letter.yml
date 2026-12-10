@@ -7,3 +7,13 @@ fields:
     maxlength: 2
     required: true
     placeholder: es. S
+  title:
+    label: Titolo (hover)
+    type: text
+    placeholder: es. Soft
+  text:
+    label: Testo (hover)
+    type: textarea
+    buttons: false
+    size: small
+    placeholder: Descrizione del livello che appare al passaggio del mouse
