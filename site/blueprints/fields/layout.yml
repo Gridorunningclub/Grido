@@ -49,7 +49,6 @@ fieldsets:
   - custom-text
   - custom-image
   - custom-circle-letter
-  - custom-level-bar
   - custom-corri-events
   - custom-button
   - custom-spacer
