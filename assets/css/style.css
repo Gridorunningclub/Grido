@@ -579,7 +579,7 @@ body.is-hero-complete .hero-logo {
 
 .corri-event-card {
   position: relative;
-  aspect-ratio: 4 / 5;
+  height: 660px;
   background-color: #D9D9D9;
   overflow: hidden;
   display: flex;
