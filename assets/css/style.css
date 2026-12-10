@@ -278,7 +278,14 @@ body.is-hero-complete .hero-logo {
 
 .page-layout {
   row-gap: var(--grid-gutter);
-  padding-block: 24px;
+  padding-top: 0;
+  padding-bottom: var(--block-gap);
+}
+
+.site-main > .page-layout:last-child,
+.site-main > .page-layout-overlay-group:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 .page-layout--flush-top {
@@ -306,7 +313,7 @@ body.is-hero-complete .hero-logo {
 
 .page-layout-overlay-group {
   position: relative;
-  margin-bottom: 24px;
+  margin-bottom: var(--block-gap);
 }
 
 .page-layout.page-layout--overlay {
@@ -341,7 +348,7 @@ body.is-hero-complete .hero-logo {
 .layout-column {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--block-gap);
   min-width: 0;
 }
 

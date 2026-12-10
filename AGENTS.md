@@ -18,6 +18,7 @@
   - Verde: `--color-green: #00FF80`
   - Nero: `--color-black: #000000`
 - **Contenuto pagine:** ogni pagina gestisce i propri contenuti tramite campo `layout` e blocchi custom (`site/blueprints/fields/layout.yml` e `site/blueprints/blocks/`).
+- **Spaziatura verticale tra blocchi (default):** tra un blocco/sezione e l'altro deve esserci sempre una distanza di default di **`30px`** (`--block-gap: 30px`, salvo eccezioni esplicite come `flushTop`/`flushBottom` = `0px` o `gapBottom` = `12px`).
 
 ## Workflow Git obbligatorio
 - **Dopo ogni modifica al sito**, eseguire sempre:
