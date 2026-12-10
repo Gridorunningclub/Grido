@@ -777,13 +777,14 @@ body.is-hero-complete .hero-logo {
 
 .corri-event-accent-bar {
   position: relative;
-  grid-column: 5 / 7;
+  grid-column: 3 / 7;
   grid-row: 1;
   align-self: start;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: var(--grid-gutter);
-  padding-right: var(--grid-margin);
+  padding-inline: var(--grid-margin);
   height: 32px;
   font-family: var(--font-sans);
   font-size: 24px;
@@ -799,27 +800,10 @@ body.is-hero-complete .hero-logo {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* Connect flush to the top-right corner of the card across the 12px gutter (col 4 -> col 5) */
-.corri-event-accent-bar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 100%;
-  width: var(--grid-gutter);
-  background-color: var(--color-green);
-  transition: background-color 0.15s ease;
-}
-
 .corri-event-accent-bar:hover,
 .corri-event-accent-bar:focus-visible {
   background-color: var(--color-black);
   color: var(--color-green);
-}
-
-.corri-event-accent-bar:hover::before,
-.corri-event-accent-bar:focus-visible::before {
-  background-color: var(--color-black);
 }
 
 .layout-column:not(.col-span-6) .corri-events-grid {
