@@ -607,9 +607,9 @@ body.is-hero-complete .hero-logo {
 
 .layout-column:has(> .block-circle-letter) {
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 0;
+  gap: var(--grid-gutter);
 }
 
 .block-circle-letter {
