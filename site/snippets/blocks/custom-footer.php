@@ -33,16 +33,9 @@ $newsletterLabel = $block->newsletterLabel()->or('iscriviti alla news letter')->
       </div>
     <?php endif ?>
 
-    <button type="button" class="footer-newsletter-bar footer-newsletter-bar--link" data-newsletter-open>
+    <button type="button" class="footer-newsletter-bar footer-newsletter-bar--link" data-newsletter-open aria-expanded="false">
       <span><?= $newsletterLabel ?></span>
       <span class="cta-arrow" aria-hidden="true"></span>
     </button>
-  </div>
-
-  <div class="newsletter-modal" data-newsletter-modal hidden role="dialog" aria-modal="true" aria-label="Newsletter">
-    <div class="newsletter-modal-backdrop" data-newsletter-close></div>
-    <div class="newsletter-modal-panel">
-      <button type="button" class="newsletter-modal-close" data-newsletter-close aria-label="Chiudi">&times;</button>
-    </div>
   </div>
 </footer>

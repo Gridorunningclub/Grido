@@ -1,31 +1,57 @@
 (() => {
   const openButtons = document.querySelectorAll('[data-newsletter-open]');
-  const modal = document.querySelector('[data-newsletter-modal]');
-  if (!openButtons.length || !modal) return;
+  const drawer = document.querySelector('[data-newsletter-drawer]');
+  if (!openButtons.length || !drawer) return;
 
-  const closeTriggers = modal.querySelectorAll('[data-newsletter-close]');
+  const form = drawer.querySelector('[data-newsletter-form]');
+  const input = drawer.querySelector('[data-newsletter-input]');
+  const closeBtn = drawer.querySelector('[data-newsletter-close]');
+  const submitBtn = drawer.querySelector('.newsletter-bar-submit');
 
-  function openModal() {
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-  }
+  function setOpen(isOpen) {
+    document.body.classList.toggle('is-newsletter-open', isOpen);
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+    openButtons.forEach((btn) => btn.setAttribute('aria-expanded', String(isOpen)));
 
-  function closeModal() {
-    modal.hidden = true;
-    document.body.style.overflow = '';
+    if (isOpen && input) {
+      window.setTimeout(() => input.focus(), 180);
+    }
   }
 
   openButtons.forEach((btn) => {
-    btn.addEventListener('click', openModal);
+    btn.addEventListener('click', () => {
+      const currentlyOpen = document.body.classList.contains('is-newsletter-open');
+      setOpen(!currentlyOpen);
+    });
   });
 
-  closeTriggers.forEach((el) => {
-    el.addEventListener('click', closeModal);
-  });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => setOpen(false));
+  }
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !modal.hidden) {
-      closeModal();
+    if (event.key === 'Escape' && document.body.classList.contains('is-newsletter-open')) {
+      setOpen(false);
     }
   });
+
+  if (form && input && submitBtn) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const email = input.value.trim();
+
+      if (!email || !input.checkValidity()) {
+        input.focus();
+        return;
+      }
+
+      input.value = '';
+      input.placeholder = 'grazie! iscrizione registrata';
+      submitBtn.textContent = 'ok';
+      window.setTimeout(() => {
+        submitBtn.textContent = 'invia';
+        input.placeholder = 'inserisci la tua email';
+      }, 3000);
+    });
+  }
 })();

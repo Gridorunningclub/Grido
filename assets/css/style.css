@@ -17,6 +17,7 @@ html {
 }
 
 body {
+  --ui-shift: 0px;
   margin: 0;
   min-height: 100dvh;
   padding-block: var(--grid-margin);
@@ -26,6 +27,10 @@ body {
   font-variation-settings: 'slnt' 0;
   color: var(--color-black);
   background-color: var(--color-white);
+}
+
+body.is-newsletter-open {
+  --ui-shift: 44px;
 }
 
 img,
@@ -45,22 +50,24 @@ a {
 
 .site-header {
   position: fixed;
-  top: var(--grid-margin);
+  top: calc(var(--grid-margin) - var(--ui-shift));
   left: 0;
   right: 0;
   z-index: 200;
   align-items: start;
   pointer-events: none;
+  transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-logo-docked {
   position: fixed;
   left: var(--grid-margin);
-  bottom: var(--grid-margin);
+  bottom: calc(var(--grid-margin) + var(--ui-shift));
   z-index: 100;
   display: block;
   width: min(303px, calc(100vw - (var(--grid-margin) * 2)));
   text-decoration: none;
+  transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-logo-docked img {
@@ -161,6 +168,8 @@ body.has-hero .site-main {
 
 .site-main {
   padding-top: calc(var(--header-height) + var(--grid-gutter));
+  transform: translateY(calc(var(--ui-shift) * -1));
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .page-layout-hero {
@@ -188,7 +197,7 @@ body.has-hero .site-main {
 
 .hero-logo {
   position: fixed;
-  top: var(--grid-margin);
+  top: calc(var(--grid-margin) - var(--ui-shift));
   left: var(--grid-margin);
   width: calc(100% - (var(--grid-margin) * 2));
   z-index: 100;
@@ -196,6 +205,7 @@ body.has-hero .site-main {
   transform-origin: 0 0;
   will-change: transform;
   pointer-events: none;
+  transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.is-hero-complete .hero-logo {
@@ -1033,59 +1043,83 @@ body.is-hero-complete .hero-logo {
 }
 
 /* ==========================================================================
-   Newsletter Modal Pop-up (temporary vertical gray rectangle)
+   Newsletter Bottom Pop-up Bar (32px black rectangle across 2 leftmost columns)
    ========================================================================== */
 
-.newsletter-modal {
+.newsletter-drawer {
   position: fixed;
-  inset: 0;
-  z-index: 500;
+  left: 0;
+  right: 0;
+  bottom: var(--grid-margin);
+  z-index: 300;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-newsletter-open .newsletter-drawer {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.newsletter-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: var(--grid-margin);
-}
-
-.newsletter-modal[hidden] {
-  display: none;
-}
-
-.newsletter-modal-backdrop {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-}
-
-.newsletter-modal-panel {
-  position: relative;
-  z-index: 1;
-  width: min(460px, 100%);
-  height: min(640px, calc(100dvh - (var(--grid-margin) * 2)));
-  background-color: #D9D9D9;
-}
-
-.newsletter-modal-close {
-  position: absolute;
-  top: var(--grid-margin);
-  right: var(--grid-margin);
-  width: 32px;
+  gap: 8px;
   height: 32px;
-  border: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-sans);
-  font-size: 24px;
-  line-height: 1;
+  padding-inline: var(--grid-margin);
   background-color: var(--color-black);
   color: var(--color-green);
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  pointer-events: none;
 }
 
-.newsletter-modal-close:hover,
-.newsletter-modal-close:focus-visible {
-  background-color: var(--color-green);
-  color: var(--color-black);
+body.is-newsletter-open .newsletter-bar {
+  pointer-events: auto;
+}
+
+.newsletter-bar-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: var(--font-weight-regular);
+  font-variation-settings: 'wght' 400, 'slnt' 0;
+  color: var(--color-green);
+  outline: none;
+}
+
+.newsletter-bar-input::placeholder {
+  color: rgba(0, 255, 128, 0.65);
+}
+
+.newsletter-bar-submit,
+.newsletter-bar-close {
+  flex: 0 0 auto;
+  border: 0;
+  padding: 0 4px;
+  height: 100%;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: var(--font-weight-bold);
+  font-variation-settings: 'wght' 700, 'slnt' 0;
+  line-height: 1;
+  color: var(--color-green);
+  cursor: pointer;
+}
+
+.newsletter-bar-submit:hover,
+.newsletter-bar-close:hover {
+  color: var(--color-white);
+}
+
+.newsletter-bar-close {
+  font-size: 20px;
 }
