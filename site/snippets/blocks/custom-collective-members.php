@@ -6,20 +6,22 @@ $total = $members->count();
 ?>
 <?php if ($total > 0): ?>
   <div class="block-collective-members block-collective-members--<?= esc($weight, 'attr') ?>" style="font-size: <?= $size ?>px;">
-    <p class="collective-members-list">
-      <?php $i = 0; ?>
-      <?php foreach ($members as $member): ?>
-        <?php $img = $member->image()->toFile(); ?>
-        <span class="collective-member" tabindex="0">
-          <span class="collective-member-name"><?= $member->name()->html() ?></span>
-          <span class="collective-member-preview" aria-hidden="true">
-            <?php if ($img): ?>
-              <img src="<?= $img->url() ?>" alt="<?= $member->name()->html() ?>">
-            <?php endif ?>
-          </span>
-        </span><?php if ($i < $total - 1): ?><span class="collective-member-sep">, </span><?php endif ?>
-        <?php $i++; ?>
-      <?php endforeach ?>
-    </p>
+    <p class="collective-members-list"><?php
+      $i = 0;
+      foreach ($members as $member):
+        $img = $member->image()->toFile();
+        echo '<span class="collective-member" tabindex="0">';
+        echo '<span class="collective-member-name">' . $member->name()->html() . '</span>';
+        echo '<span class="collective-member-preview" aria-hidden="true">';
+        if ($img) {
+          echo '<img src="' . $img->url() . '" alt="' . $member->name()->html() . '">';
+        }
+        echo '</span></span>';
+        if ($i < $total - 1) {
+          echo '<span class="collective-member-sep">, </span>';
+        }
+        $i++;
+      endforeach;
+    ?></p>
   </div>
 <?php endif ?>
