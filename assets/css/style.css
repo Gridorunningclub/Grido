@@ -33,7 +33,7 @@ body {
 }
 
 body.is-newsletter-open {
-  --ui-shift: 44px;
+  --ui-shift: 32px;
 }
 
 img,
