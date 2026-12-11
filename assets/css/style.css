@@ -274,6 +274,15 @@ body.is-hero-complete .hero-logo {
   text-box-edge: cap alphabetic;
 }
 
+.site-main > .page-layout:first-child:has(> .layout-column > .block-image):has(+ .page-layout > .layout-column > .block-text) {
+  padding-bottom: 32px;
+}
+
+.site-main > .page-layout:first-child:has(> .layout-column > .block-image) + .page-layout .block-text:not(.block-text--box) > :first-child {
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+}
+
 .hero-media img {
   width: 100%;
   height: 100%;
