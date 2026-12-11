@@ -1583,17 +1583,15 @@ body.is-newsletter-open .newsletter-bar {
 .corri-detail-item--title {
   grid-column: 1 / -1;
   grid-row: 1;
+  line-height: 1.05;
   margin-bottom: 64px;
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
 }
 
 .corri-detail-item--date {
   grid-column: 1 / -1;
   grid-row: 2;
+  line-height: 1.1;
   margin-bottom: 64px;
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
 }
 
 .corri-detail-item--description {
