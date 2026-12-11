@@ -1470,6 +1470,15 @@ body.is-newsletter-open .newsletter-bar {
   text-box-edge: cap alphabetic;
 }
 
+.page-layout:has(.block-collective-members) {
+  padding-bottom: 64px;
+}
+
+.page-layout:has(.block-collective-members) + .page-layout .block-text:not(.block-text--box) > :first-child {
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+}
+
 .collective-member-preview {
   position: absolute;
   top: 50%;
