@@ -1136,7 +1136,7 @@ body.is-hero-complete .hero-logo {
 }
 
 /* ==========================================================================
-   Newsletter Bottom Pop-up Bar (32px black rectangle across 2 leftmost columns)
+   Newsletter Bottom Pop-up Bar (32px black rectangle directly under CTA)
    ========================================================================== */
 
 .newsletter-drawer {
@@ -1157,10 +1157,13 @@ body.is-newsletter-open .newsletter-drawer {
 }
 
 .newsletter-bar {
+  grid-column: 5 / 7;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: calc(var(--grid-margin) * -1);
+  width: calc(100% + var(--grid-margin));
+  margin-left: 0;
+  margin-right: calc(var(--grid-margin) * -1);
   height: 32px;
   padding-inline: var(--grid-margin);
   background-color: var(--color-black);
