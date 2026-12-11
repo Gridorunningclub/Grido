@@ -50,3 +50,33 @@ fields:
     max: 140
     after: px
     width: 1/2
+  buttonHeading:
+    label: Pulsante CTA (opzionale)
+    type: headline
+    numbered: false
+  buttonText:
+    label: Testo pulsante
+    type: text
+    placeholder: es. SCOPRI IL COLLETTIVO
+    width: 1/2
+  buttonStyle:
+    label: Stile pulsante
+    type: select
+    default: green-black
+    width: 1/2
+    options:
+      green-black: Sfondo verde / Testo nero
+      black-green: Sfondo nero / Testo verde
+      black-white: Sfondo nero / Testo bianco
+      white-black: Sfondo bianco / Testo nero
+  buttonShowArrow:
+    label: Mostra freccia a destra
+    type: toggle
+    default: true
+    width: 1/2
+  buttonLink:
+    label: Collega a una pagina (opzionale)
+    type: pagepicker
+    multiple: false
+    max: 1
+    width: 1/2

@@ -4,6 +4,11 @@ $label = $block->label();
 $weight = $block->weight()->or('medium')->value();
 $size = $block->size()->isNotEmpty() ? (int) $block->size()->value() : 85;
 $total = $members->count();
+
+$buttonText = $block->buttonText();
+$buttonStyle = $block->buttonStyle()->or('green-black')->value();
+$buttonShowArrow = $block->buttonShowArrow()->isNotEmpty() ? $block->buttonShowArrow()->toBool() : true;
+$buttonLinkedPage = $block->buttonLink()->toPage();
 ?>
 <?php if ($total > 0): ?>
   <div class="block-collective-members block-collective-members--<?= esc($weight, 'attr') ?>" style="font-size: <?= $size ?>px;">
@@ -28,6 +33,40 @@ $total = $members->count();
           $i++;
         endforeach;
       ?></p>
+
+      <?php if ($buttonText->isNotEmpty()): ?>
+        <?php
+        $btnClasses = [
+          'collective-members-cta',
+          'block-text',
+          'block-text--bold',
+          'block-text--box',
+          'block-text--box-' . $buttonStyle,
+        ];
+        if ($buttonShowArrow) {
+          $btnClasses[] = 'block-text--has-arrow';
+        }
+        if ($buttonLinkedPage) {
+          $btnClasses[] = 'block-text--link';
+        }
+        $btnClassAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $btnClasses));
+        ?>
+        <?php if ($buttonLinkedPage): ?>
+          <a href="<?= $buttonLinkedPage->url() ?>" class="<?= $btnClassAttr ?>" style="font-size: 24px;">
+            <span class="block-text-content"><?= $buttonText->html() ?></span>
+            <?php if ($buttonShowArrow): ?>
+              <span class="cta-arrow" aria-hidden="true"></span>
+            <?php endif ?>
+          </a>
+        <?php else: ?>
+          <div class="<?= $btnClassAttr ?>" style="font-size: 24px;">
+            <span class="block-text-content"><?= $buttonText->html() ?></span>
+            <?php if ($buttonShowArrow): ?>
+              <span class="cta-arrow" aria-hidden="true"></span>
+            <?php endif ?>
+          </div>
+        <?php endif ?>
+      <?php endif ?>
     </div>
   </div>
 <?php endif ?>
