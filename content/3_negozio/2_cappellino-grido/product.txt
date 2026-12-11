@@ -1,0 +1,25 @@
+Title: Cappellino Grido
+
+----
+
+Price: 28,00 €
+
+----
+
+Size: Taglia unica
+
+----
+
+Quantity: 15
+
+----
+
+Details: <p>Visiera morbida ripiegabile, pannelli laterali traspiranti.</p>
+
+----
+
+Description: <p>Cappellino leggero da corsa progettato dal collettivo Grido.</p>
+
+----
+
+Cardimage:

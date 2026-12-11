@@ -1,0 +1,64 @@
+title: Prodotto
+
+tabs:
+  product:
+    label: Dettagli prodotto
+    icon: cart
+    columns:
+      - width: 2/3
+        fields:
+          price:
+            label: Prezzo
+            type: text
+            placeholder: es. 45,00 €
+            width: 1/3
+          size:
+            label: Taglia
+            type: text
+            placeholder: es. S, M, L, XL
+            width: 1/3
+          quantity:
+            label: Quantità
+            type: number
+            min: 0
+            default: 1
+            width: 1/3
+          details:
+            label: Dettagli
+            type: writer
+            nodes:
+              - paragraph
+              - bulletList
+            marks:
+              - bold
+              - italic
+            placeholder: Materiali, vestibilità, specifiche tecniche...
+          description:
+            label: Descrizione
+            type: writer
+            nodes:
+              - paragraph
+              - bulletList
+            marks:
+              - bold
+              - italic
+              - link
+            placeholder: Descrizione completa del prodotto...
+      - width: 1/3
+        fields:
+          cardImage:
+            label: Immagine card
+            type: filepicker
+            query: model.images
+            multiple: false
+            max: 1
+            layout: cards
+            help: Immagine mostrata nella card della collection "negozio". Se vuota, viene mostrato uno sfondo grigio temporaneo.
+
+  media:
+    label: File
+    icon: image
+    fields:
+      files:
+        label: Immagini e file del prodotto
+        type: filelist

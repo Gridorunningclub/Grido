@@ -1,0 +1,28 @@
+name: Prodotti Negozio
+icon: cart
+fields:
+  backgroundImage:
+    label: Immagine di sfondo (intera larghezza)
+    type: filepicker
+    query: model.images
+    multiple: false
+    max: 1
+    layout: cards
+    width: 1/2
+    help: Immagine di sfondo a tutta larghezza dietro le 3 card. Se vuota, viene mostrato un ingombro grigio temporaneo.
+  limit:
+    label: Numero di card da mostrare
+    type: number
+    min: 1
+    max: 12
+    default: 3
+    width: 1/4
+    help: Di default mostra 3 card (2 colonne ciascuna) ordinate in modo casuale.
+  cardHeight:
+    label: Altezza card
+    type: number
+    min: 150
+    max: 1200
+    placeholder: "520"
+    after: px
+    width: 1/4

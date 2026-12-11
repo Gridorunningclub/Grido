@@ -50,5 +50,6 @@ fieldsets:
   - custom-image
   - custom-circle-letter
   - custom-corri-events
+  - custom-negozio-products
   - custom-button
   - custom-spacer

@@ -93,6 +93,19 @@ tabs:
             layout: cards
             help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
 
+  negozio:
+    label: Negozio
+    icon: cart
+    fields:
+      products:
+        label: Prodotti Negozio
+        type: pagelist
+        parent: site.find("negozio")
+        templates: product
+        create: product
+        info: "{{ page.price }}"
+        help: Aggiungi o modifica i prodotti della collection "negozio". Ogni prodotto ha una propria pagina dedicata con titolo, taglia, quantità, dettagli, prezzo e descrizione.
+
   footer:
     label: Footer
     icon: box
