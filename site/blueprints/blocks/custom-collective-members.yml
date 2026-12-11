@@ -1,5 +1,7 @@
 name: Membri Collettivo
 icon: users
+preview: fields
+wysiwyg: true
 fields:
   members:
     label: Membri del collettivo
