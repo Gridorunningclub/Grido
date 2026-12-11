@@ -863,6 +863,16 @@ body.is-hero-complete .hero-logo {
   opacity: 1;
 }
 
+.page-layout:has(.block-circle-letter) .layout-column:not(:has(> .block-circle-letter)) {
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.page-layout:has(.circle-letter:hover) .layout-column:not(:has(> .block-circle-letter)),
+.page-layout:has(.circle-letter:focus-visible) .layout-column:not(:has(> .block-circle-letter)) {
+  opacity: 0;
+}
+
 /* ==========================================================================
    Corri Events Collection Block (Cards — 2 of 6 columns each)
    ========================================================================== */
