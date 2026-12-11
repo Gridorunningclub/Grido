@@ -800,7 +800,7 @@ body.is-hero-complete .hero-logo--diff {
 
 .layout-column:has(> .block-circle-letter) {
   flex-direction: row;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: var(--grid-gutter);
 }
