@@ -1192,30 +1192,74 @@ body.is-newsletter-open .newsletter-bar {
 
 .negozio-showcase-overlay {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   z-index: 1;
   pointer-events: none;
 }
 
+.negozio-showcase-overlay--bottom-left,
+.negozio-showcase-overlay--bottom-right {
+  align-items: end;
+}
+
+.negozio-showcase-overlay--top-left,
+.negozio-showcase-overlay--top-right {
+  align-items: start;
+}
+
+.negozio-showcase-overlay--center {
+  align-items: center;
+}
+
 .negozio-showcase-title {
-  grid-column: 1 / span 2;
   display: inline-flex;
   align-items: center;
-  justify-self: start;
-  height: 32px;
-  padding-inline: var(--grid-margin);
-  background-color: var(--color-white);
-  color: var(--color-black);
+  gap: var(--grid-gutter);
+  min-height: 32px;
+  padding: 4px var(--grid-margin);
   font-family: var(--font-sans);
-  font-size: 24px;
   font-style: normal;
-  font-weight: var(--font-weight-medium);
-  font-variation-settings: 'wght' 500, 'slnt' 0;
   line-height: 1;
-  text-transform: uppercase;
   white-space: nowrap;
+}
+
+.negozio-showcase-title--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
+.negozio-showcase-title--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
+.negozio-showcase-title--bold    { font-weight: var(--font-weight-bold); font-variation-settings: 'wght' 700, 'slnt' 0; }
+
+.negozio-showcase-title--color-black { color: var(--color-black); }
+.negozio-showcase-title--color-white { color: var(--color-white); }
+.negozio-showcase-title--color-green { color: var(--color-green); }
+
+.negozio-showcase-title--bg-none  { background-color: transparent; padding-inline: 0; }
+.negozio-showcase-title--bg-white { background-color: var(--color-white); }
+.negozio-showcase-title--bg-green { background-color: var(--color-green); }
+.negozio-showcase-title--bg-black { background-color: var(--color-black); }
+
+.negozio-showcase-title--uppercase {
+  text-transform: uppercase;
+}
+
+.negozio-showcase-title--pos-bottom-left,
+.negozio-showcase-title--pos-top-left {
+  grid-column: 1 / span 2;
+  justify-self: start;
+}
+
+.negozio-showcase-title--pos-bottom-right,
+.negozio-showcase-title--pos-top-right {
+  grid-column: 5 / span 2;
+  justify-self: end;
+}
+
+.negozio-showcase-title--pos-center {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.negozio-showcase-title--has-arrow {
+  width: 100%;
+  justify-self: stretch;
 }
 
 /* ==========================================================================

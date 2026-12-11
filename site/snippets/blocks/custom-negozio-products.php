@@ -7,6 +7,34 @@ $height = $block->cardHeight()->isNotEmpty() ? (int) $block->cardHeight()->value
 $altText = $productTitle->isNotEmpty()
   ? $productTitle->value()
   : ($bgImage ? $bgImage->alt()->or('Negozio')->value() : 'Negozio');
+
+$titleWeight = $block->titleWeight()->or('medium')->value();
+$titleSize = $block->titleSize()->isNotEmpty() ? (int) $block->titleSize()->value() : 24;
+$titlePosition = $block->titlePosition()->or('bottom-left')->value();
+$titleColor = $block->titleColor()->or('black')->value();
+$titleBg = $block->titleBg()->or('white')->value();
+$titleUppercase = $block->titleUppercase()->isNotEmpty() ? $block->titleUppercase()->toBool() : true;
+$titleShowArrow = $block->titleShowArrow()->toBool();
+
+$overlayClasses = [
+  'negozio-showcase-overlay',
+  'grid',
+  'negozio-showcase-overlay--' . $titlePosition,
+];
+
+$titleClasses = [
+  'negozio-showcase-title',
+  'negozio-showcase-title--' . $titleWeight,
+  'negozio-showcase-title--color-' . $titleColor,
+  'negozio-showcase-title--bg-' . $titleBg,
+  'negozio-showcase-title--pos-' . $titlePosition,
+];
+if ($titleUppercase) {
+  $titleClasses[] = 'negozio-showcase-title--uppercase';
+}
+if ($titleShowArrow) {
+  $titleClasses[] = 'negozio-showcase-title--has-arrow';
+}
 ?>
 <div class="block-negozio-products">
   <?php if ($firstProduct): ?>
@@ -24,8 +52,13 @@ $altText = $productTitle->isNotEmpty()
         >
       <?php endif ?>
       <?php if ($productTitle->isNotEmpty()): ?>
-        <div class="negozio-showcase-overlay grid">
-          <span class="negozio-showcase-title"><?= $productTitle->html() ?></span>
+        <div class="<?= esc(implode(' ', $overlayClasses), 'attr') ?>">
+          <span class="<?= esc(implode(' ', $titleClasses), 'attr') ?>" style="font-size: <?= $titleSize ?>px;">
+            <span><?= $productTitle->html() ?></span>
+            <?php if ($titleShowArrow): ?>
+              <span class="cta-arrow" aria-hidden="true"></span>
+            <?php endif ?>
+          </span>
         </div>
       <?php endif ?>
     </a>
@@ -39,8 +72,13 @@ $altText = $productTitle->isNotEmpty()
         >
       <?php endif ?>
       <?php if ($productTitle->isNotEmpty()): ?>
-        <div class="negozio-showcase-overlay grid">
-          <span class="negozio-showcase-title"><?= $productTitle->html() ?></span>
+        <div class="<?= esc(implode(' ', $overlayClasses), 'attr') ?>">
+          <span class="<?= esc(implode(' ', $titleClasses), 'attr') ?>" style="font-size: <?= $titleSize ?>px;">
+            <span><?= $productTitle->html() ?></span>
+            <?php if ($titleShowArrow): ?>
+              <span class="cta-arrow" aria-hidden="true"></span>
+            <?php endif ?>
+          </span>
         </div>
       <?php endif ?>
     </div>
