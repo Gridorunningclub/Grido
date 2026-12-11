@@ -70,7 +70,6 @@ a {
   display: block;
   width: min(303px, calc(100vw - (var(--grid-margin) * 2)));
   text-decoration: none;
-  mix-blend-mode: difference;
   transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -81,7 +80,41 @@ a {
   object-fit: contain;
   object-position: left bottom;
   display: block;
-  filter: hue-rotate(-52deg) saturate(1.25);
+  opacity: 0;
+}
+
+.logo-duotone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--logo-url);
+  mask-image: var(--logo-url);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left bottom;
+  mask-position: left bottom;
+  -webkit-backdrop-filter: grayscale(100%) contrast(1.4);
+  backdrop-filter: grayscale(100%) contrast(1.4);
+}
+
+.logo-duotone::before,
+.logo-duotone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Shadows (dark areas behind logo) → rich purple, Highlights (light areas) → neon green */
+.logo-duotone::before {
+  background-color: #FF00FF;
+  mix-blend-mode: screen;
+}
+
+.logo-duotone::after {
+  background-color: #78FF91;
+  mix-blend-mode: multiply;
 }
 
 .site-menu {
@@ -259,18 +292,26 @@ body.has-hero .site-main {
 
 body.is-hero-complete .hero-logo {
   pointer-events: auto;
-  mix-blend-mode: difference;
 }
 
 .hero-logo img {
   width: 100%;
   height: auto;
   display: block;
-  transition: filter 0.25s ease;
+  transition: opacity 0.25s ease;
+}
+
+.hero-logo .logo-duotone {
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
 body.is-hero-complete .hero-logo img {
-  filter: hue-rotate(-52deg) saturate(1.25);
+  opacity: 0;
+}
+
+body.is-hero-complete .hero-logo .logo-duotone {
+  opacity: 1;
 }
 
 .hero-media {
