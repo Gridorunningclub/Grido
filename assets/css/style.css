@@ -1190,6 +1190,34 @@ body.is-newsletter-open .newsletter-bar {
   display: block;
 }
 
+.negozio-showcase-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.negozio-showcase-title {
+  grid-column: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  height: 32px;
+  padding-inline: var(--grid-margin);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+  font-variation-settings: 'wght' 500, 'slnt' 0;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 /* ==========================================================================
    Single Product Detail Page (Temporary layout — ready for redesign)
    ========================================================================== */
