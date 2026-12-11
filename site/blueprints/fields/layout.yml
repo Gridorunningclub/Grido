@@ -51,6 +51,7 @@ fieldsets:
   - custom-circle-letter
   - custom-collective-members
   - custom-corri-events
+  - custom-corri-details
   - custom-negozio-products
   - custom-button
   - custom-spacer

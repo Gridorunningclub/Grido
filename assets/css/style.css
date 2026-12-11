@@ -1552,3 +1552,42 @@ body.is-newsletter-open .newsletter-bar {
 .collective-member:focus-visible .collective-member-preview {
   opacity: 1;
 }
+
+/* ==========================================================================
+   Corri Event Details Block (2/3 column beside 1/3 event card)
+   ========================================================================== */
+
+.block-corri-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+}
+
+.corri-detail-item {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.corri-detail-item--description > :first-child { margin-top: 0; }
+.corri-detail-item--description > :last-child  { margin-bottom: 0; }
+
+.corri-detail-item--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
+.corri-detail-item--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
+.corri-detail-item--bold    { font-weight: var(--font-weight-bold); font-variation-settings: 'wght' 700, 'slnt' 0; }
+
+.corri-detail-item--color-black { color: var(--color-black); }
+.corri-detail-item--color-white { color: var(--color-white); }
+.corri-detail-item--color-green { color: var(--color-green); }
+
+.corri-detail-item--bg-none  { background-color: transparent; }
+.corri-detail-item--bg-white { background-color: var(--color-white); padding: 4px var(--grid-margin); }
+.corri-detail-item--bg-green { background-color: var(--color-green); padding: 4px var(--grid-margin); }
+.corri-detail-item--bg-black { background-color: var(--color-black); padding: 4px var(--grid-margin); }
+
+.corri-detail-item--uppercase {
+  text-transform: uppercase;
+}

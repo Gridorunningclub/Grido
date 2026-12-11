@@ -1,0 +1,278 @@
+name: Scheda Evento Corri
+icon: calendar
+fields:
+  titleHeading:
+    label: Titolo
+    type: headline
+    numbered: false
+  titleText:
+    label: Testo titolo
+    type: text
+    placeholder: es. CACCIA AL TESORO
+    width: 1/2
+  titleWeight:
+    label: Peso
+    type: toggles
+    default: bold
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  titleSize:
+    label: Corpo
+    type: number
+    default: 40
+    min: 12
+    max: 120
+    after: px
+    width: 1/4
+  titleColor:
+    label: Colore testo
+    type: select
+    default: black
+    width: 1/4
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  titleBg:
+    label: Sfondo
+    type: select
+    default: none
+    width: 1/4
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  titleUppercase:
+    label: Maiuscolo
+    type: toggle
+    default: true
+    width: 1/4
+
+  dateHeading:
+    label: Data
+    type: headline
+    numbered: false
+  dateText:
+    label: Testo data
+    type: text
+    placeholder: es. 11/02/2027
+    width: 1/2
+  dateWeight:
+    label: Peso
+    type: toggles
+    default: medium
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  dateSize:
+    label: Corpo
+    type: number
+    default: 24
+    min: 12
+    max: 120
+    after: px
+    width: 1/4
+  dateColor:
+    label: Colore testo
+    type: select
+    default: black
+    width: 1/4
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  dateBg:
+    label: Sfondo
+    type: select
+    default: none
+    width: 1/4
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  dateUppercase:
+    label: Maiuscolo
+    type: toggle
+    default: false
+    width: 1/4
+
+  descriptionHeading:
+    label: Descrizione
+    type: headline
+    numbered: false
+  descriptionText:
+    label: Testo descrizione
+    type: writer
+    nodes:
+      - paragraph
+      - bulletList
+    marks:
+      - bold
+      - italic
+      - link
+    width: 1/1
+  descriptionWeight:
+    label: Peso
+    type: toggles
+    default: regular
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  descriptionSize:
+    label: Corpo
+    type: number
+    default: 24
+    min: 12
+    max: 120
+    after: px
+    width: 1/4
+  descriptionColor:
+    label: Colore testo
+    type: select
+    default: black
+    width: 1/4
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  descriptionBg:
+    label: Sfondo
+    type: select
+    default: none
+    width: 1/2
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  descriptionUppercase:
+    label: Maiuscolo
+    type: toggle
+    default: false
+    width: 1/2
+
+  timeHeading:
+    label: Orario
+    type: headline
+    numbered: false
+  timeText:
+    label: Testo orario
+    type: text
+    placeholder: es. 18:30
+    width: 1/2
+  timeWeight:
+    label: Peso
+    type: toggles
+    default: medium
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  timeSize:
+    label: Corpo
+    type: number
+    default: 24
+    min: 12
+    max: 120
+    after: px
+    width: 1/4
+  timeColor:
+    label: Colore testo
+    type: select
+    default: black
+    width: 1/4
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  timeBg:
+    label: Sfondo
+    type: select
+    default: none
+    width: 1/4
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  timeUppercase:
+    label: Maiuscolo
+    type: toggle
+    default: false
+    width: 1/4
+
+  locationHeading:
+    label: Luogo
+    type: headline
+    numbered: false
+  locationText:
+    label: Testo luogo
+    type: text
+    placeholder: es. RISMA
+    width: 1/2
+  locationWeight:
+    label: Peso
+    type: toggles
+    default: medium
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  locationSize:
+    label: Corpo
+    type: number
+    default: 24
+    min: 12
+    max: 120
+    after: px
+    width: 1/4
+  locationColor:
+    label: Colore testo
+    type: select
+    default: black
+    width: 1/4
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  locationBg:
+    label: Sfondo
+    type: select
+    default: none
+    width: 1/4
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  locationUppercase:
+    label: Maiuscolo
+    type: toggle
+    default: false
+    width: 1/4
