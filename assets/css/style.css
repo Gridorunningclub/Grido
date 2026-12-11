@@ -369,7 +369,9 @@ body.is-hero-complete .hero-logo {
   padding-top: 0;
 }
 
-.page-layout--flush-bottom {
+.page-layout--flush-bottom,
+.page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout .block-image),
+.page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout .block-negozio-products) {
   padding-bottom: 0;
 }
 
