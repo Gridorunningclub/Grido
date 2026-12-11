@@ -70,7 +70,6 @@ a {
   display: block;
   width: min(303px, calc(100vw - (var(--grid-margin) * 2)));
   text-decoration: none;
-  mix-blend-mode: difference;
   transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -81,6 +80,31 @@ a {
   object-fit: contain;
   object-position: left bottom;
   display: block;
+  opacity: 0;
+}
+
+.logo-difference-green {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: var(--logo-url);
+  mask-image: var(--logo-url);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: left bottom;
+  mask-position: left bottom;
+  -webkit-backdrop-filter: grayscale(100%) invert(100%) contrast(1.2);
+  backdrop-filter: grayscale(100%) invert(100%) contrast(1.2);
+}
+
+.logo-difference-green::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-green);
+  mix-blend-mode: multiply;
 }
 
 .site-menu {
@@ -253,7 +277,6 @@ body.has-hero .site-main {
   transform-origin: 0 0;
   will-change: transform;
   pointer-events: none;
-  mix-blend-mode: difference;
   transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -265,6 +288,7 @@ body.is-hero-complete .hero-logo {
   width: 100%;
   height: auto;
   display: block;
+  opacity: 0;
 }
 
 .hero-media {
