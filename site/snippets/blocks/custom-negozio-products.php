@@ -2,39 +2,94 @@
 $products = collection('negozio');
 $firstProduct = $products->first();
 $bgImage = $block->backgroundImage()->toFile();
+$topTitle = $block->topTitle();
 $productTitle = $block->productTitle();
+$hasText = $topTitle->isNotEmpty() || $productTitle->isNotEmpty();
 $height = $block->cardHeight()->isNotEmpty() ? (int) $block->cardHeight()->value() : 520;
 $altText = $productTitle->isNotEmpty()
   ? $productTitle->value()
-  : ($bgImage ? $bgImage->alt()->or('Negozio')->value() : 'Negozio');
+  : ($topTitle->isNotEmpty()
+    ? $topTitle->value()
+    : ($bgImage ? $bgImage->alt()->or('Negozio')->value() : 'Negozio'));
 
-$titleWeight = $block->titleWeight()->or('medium')->value();
-$titleSize = $block->titleSize()->isNotEmpty() ? (int) $block->titleSize()->value() : 24;
 $titlePosition = $block->titlePosition()->or('bottom-left')->value();
-$titleColor = $block->titleColor()->or('black')->value();
-$titleBg = $block->titleBg()->or('white')->value();
-$titleUppercase = $block->titleUppercase()->isNotEmpty() ? $block->titleUppercase()->toBool() : true;
+
+$buildTitleClasses = function (string $weight, string $color, string $bg, bool $uppercase, bool $showArrow): string {
+  $classes = [
+    'negozio-showcase-title',
+    'negozio-showcase-title--' . $weight,
+    'negozio-showcase-title--color-' . $color,
+    'negozio-showcase-title--bg-' . $bg,
+  ];
+  if ($uppercase) {
+    $classes[] = 'negozio-showcase-title--uppercase';
+  }
+  if ($showArrow) {
+    $classes[] = 'negozio-showcase-title--has-arrow';
+  }
+  return implode(' ', $classes);
+};
+
+$topTitleSize = $block->topTitleSize()->isNotEmpty() ? (int) $block->topTitleSize()->value() : 24;
+$topTitleShowArrow = $block->topTitleShowArrow()->toBool();
+$topTitleClasses = $buildTitleClasses(
+  $block->topTitleWeight()->or('medium')->value(),
+  $block->topTitleColor()->or('black')->value(),
+  $block->topTitleBg()->or('white')->value(),
+  $block->topTitleUppercase()->isNotEmpty() ? $block->topTitleUppercase()->toBool() : true,
+  $topTitleShowArrow
+);
+
+$titleSize = $block->titleSize()->isNotEmpty() ? (int) $block->titleSize()->value() : 24;
 $titleShowArrow = $block->titleShowArrow()->toBool();
+$titleClasses = $buildTitleClasses(
+  $block->titleWeight()->or('medium')->value(),
+  $block->titleColor()->or('black')->value(),
+  $block->titleBg()->or('white')->value(),
+  $block->titleUppercase()->isNotEmpty() ? $block->titleUppercase()->toBool() : true,
+  $titleShowArrow
+);
 
-$overlayClasses = [
-  'negozio-showcase-overlay',
-  'grid',
-  'negozio-showcase-overlay--' . $titlePosition,
-];
+$overlayClasses = 'negozio-showcase-overlay grid negozio-showcase-overlay--' . $titlePosition;
+$stackClasses = 'negozio-showcase-stack negozio-showcase-stack--pos-' . $titlePosition;
 
-$titleClasses = [
-  'negozio-showcase-title',
-  'negozio-showcase-title--' . $titleWeight,
-  'negozio-showcase-title--color-' . $titleColor,
-  'negozio-showcase-title--bg-' . $titleBg,
-  'negozio-showcase-title--pos-' . $titlePosition,
-];
-if ($titleUppercase) {
-  $titleClasses[] = 'negozio-showcase-title--uppercase';
-}
-if ($titleShowArrow) {
-  $titleClasses[] = 'negozio-showcase-title--has-arrow';
-}
+$renderOverlay = function () use (
+  $hasText,
+  $overlayClasses,
+  $stackClasses,
+  $topTitle,
+  $topTitleClasses,
+  $topTitleSize,
+  $topTitleShowArrow,
+  $productTitle,
+  $titleClasses,
+  $titleSize,
+  $titleShowArrow
+) {
+  if (!$hasText) {
+    return;
+  }
+  echo '<div class="' . esc($overlayClasses, 'attr') . '">';
+  echo '<div class="' . esc($stackClasses, 'attr') . '">';
+  if ($topTitle->isNotEmpty()) {
+    echo '<span class="' . esc($topTitleClasses, 'attr') . '" style="font-size: ' . $topTitleSize . 'px;">';
+    echo '<span>' . $topTitle->html() . '</span>';
+    if ($topTitleShowArrow) {
+      echo '<span class="cta-arrow" aria-hidden="true"></span>';
+    }
+    echo '</span>';
+  }
+  if ($productTitle->isNotEmpty()) {
+    echo '<span class="' . esc($titleClasses, 'attr') . '" style="font-size: ' . $titleSize . 'px;">';
+    echo '<span>' . $productTitle->html() . '</span>';
+    if ($titleShowArrow) {
+      echo '<span class="cta-arrow" aria-hidden="true"></span>';
+    }
+    echo '</span>';
+  }
+  echo '</div>';
+  echo '</div>';
+};
 ?>
 <div class="block-negozio-products">
   <?php if ($firstProduct): ?>
@@ -51,16 +106,7 @@ if ($titleShowArrow) {
           alt="<?= esc($altText, 'attr') ?>"
         >
       <?php endif ?>
-      <?php if ($productTitle->isNotEmpty()): ?>
-        <div class="<?= esc(implode(' ', $overlayClasses), 'attr') ?>">
-          <span class="<?= esc(implode(' ', $titleClasses), 'attr') ?>" style="font-size: <?= $titleSize ?>px;">
-            <span><?= $productTitle->html() ?></span>
-            <?php if ($titleShowArrow): ?>
-              <span class="cta-arrow" aria-hidden="true"></span>
-            <?php endif ?>
-          </span>
-        </div>
-      <?php endif ?>
+      <?php $renderOverlay() ?>
     </a>
   <?php else: ?>
     <div class="negozio-showcase" style="height: <?= $height ?>px;">
@@ -71,16 +117,7 @@ if ($titleShowArrow) {
           alt="<?= esc($altText, 'attr') ?>"
         >
       <?php endif ?>
-      <?php if ($productTitle->isNotEmpty()): ?>
-        <div class="<?= esc(implode(' ', $overlayClasses), 'attr') ?>">
-          <span class="<?= esc(implode(' ', $titleClasses), 'attr') ?>" style="font-size: <?= $titleSize ?>px;">
-            <span><?= $productTitle->html() ?></span>
-            <?php if ($titleShowArrow): ?>
-              <span class="cta-arrow" aria-hidden="true"></span>
-            <?php endif ?>
-          </span>
-        </div>
-      <?php endif ?>
+      <?php $renderOverlay() ?>
     </div>
   <?php endif ?>
 </div>

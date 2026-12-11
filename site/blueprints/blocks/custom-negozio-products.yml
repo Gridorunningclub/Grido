@@ -1,11 +1,11 @@
 name: Prodotti Negozio
 icon: cart
 fields:
-  productTitle:
-    label: Titolo del prodotto
+  topTitle:
+    label: Testo superiore (12px sopra il titolo)
     type: text
     width: 1/2
-    placeholder: es. Maglia Trail Grido
+    placeholder: es. NUOVA COLLEZIONE
   cardHeight:
     label: Altezza immagine
     type: number
@@ -14,6 +14,71 @@ fields:
     placeholder: "520"
     after: px
     width: 1/2
+  topTitleWeight:
+    label: Peso testo superiore
+    type: toggles
+    default: medium
+    width: 1/3
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  topTitleSize:
+    label: Corpo testo superiore
+    type: number
+    default: 24
+    min: 12
+    max: 120
+    after: px
+    width: 1/3
+  topTitleColor:
+    label: Colore testo superiore
+    type: select
+    default: black
+    width: 1/3
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  topTitleBg:
+    label: Sfondo testo superiore
+    type: select
+    default: white
+    width: 1/2
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  topTitleUppercase:
+    label: Maiuscolo (superiore)
+    type: toggle
+    default: true
+    width: 1/4
+  topTitleShowArrow:
+    label: Freccia (superiore)
+    type: toggle
+    default: false
+    width: 1/4
+  productTitle:
+    label: Titolo del prodotto
+    type: text
+    width: 1/2
+    placeholder: es. Maglia Trail Grido
+  titlePosition:
+    label: Posizione testi sull'immagine
+    type: select
+    default: bottom-left
+    width: 1/2
+    options:
+      bottom-left: In basso a sinistra
+      bottom-right: In basso a destra
+      top-left: In alto a sinistra
+      top-right: In alto a destra
+      center: Al centro
   titleWeight:
     label: Peso titolo
     type: toggles
@@ -34,19 +99,8 @@ fields:
     max: 120
     after: px
     width: 1/3
-  titlePosition:
-    label: Posizione titolo
-    type: select
-    default: bottom-left
-    width: 1/3
-    options:
-      bottom-left: In basso a sinistra
-      bottom-right: In basso a destra
-      top-left: In alto a sinistra
-      top-right: In alto a destra
-      center: Al centro
   titleColor:
-    label: Colore testo
+    label: Colore testo titolo
     type: select
     default: black
     width: 1/3
@@ -58,22 +112,22 @@ fields:
     label: Sfondo titolo
     type: select
     default: white
-    width: 1/3
+    width: 1/2
     options:
       none: Trasparente
       white: Bianco (#FFFFFF)
       green: Verde (#00FF80)
       black: Nero (#000000)
   titleUppercase:
-    label: Maiuscolo
+    label: Maiuscolo (titolo)
     type: toggle
     default: true
-    width: 1/6
+    width: 1/4
   titleShowArrow:
-    label: Freccia
+    label: Freccia (titolo)
     type: toggle
     default: false
-    width: 1/6
+    width: 1/4
   backgroundImage:
     label: Immagine di sfondo (intera larghezza)
     type: filepicker
