@@ -1484,7 +1484,7 @@ body.is-newsletter-open .newsletter-bar {
   min-height: 465px;
   font-family: var(--font-sans);
   font-style: normal;
-  line-height: 1.2;
+  line-height: 1;
   color: var(--color-black);
 }
 
