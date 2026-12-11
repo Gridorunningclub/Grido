@@ -1403,6 +1403,9 @@ body.is-newsletter-open .newsletter-bar {
 
 .block-collective-members {
   position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 465px;
   font-family: var(--font-sans);
   font-style: normal;
   line-height: 1.2;
@@ -1440,7 +1443,7 @@ body.is-newsletter-open .newsletter-bar {
 }
 
 .page-layout:has(+ .page-layout + .page-layout .block-collective-members) {
-  padding-bottom: 64px;
+  padding-bottom: 40px;
 }
 
 .page-layout:has(+ .page-layout + .page-layout .block-collective-members) .block-text:not(.block-text--box) > :last-child {
@@ -1459,9 +1462,9 @@ body.is-newsletter-open .newsletter-bar {
 
 .collective-member-preview {
   position: absolute;
-  top: -24px;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   width: 465px;
   height: 465px;
   max-width: calc(100vw - (var(--grid-margin) * 2));
