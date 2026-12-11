@@ -1643,12 +1643,17 @@ body.is-newsletter-open .newsletter-bar {
   text-transform: uppercase;
 }
 
+.block-corri-details:has(.corri-detail-cta) {
+  margin-bottom: 32px;
+}
+
 .corri-detail-cta {
-  grid-column: 3 / span 2;
+  grid-column: 1 / -1;
   grid-row: 4;
   align-self: end;
   margin-top: 32px;
   width: calc(100% + var(--grid-gutter) + var(--grid-margin));
   margin-left: calc(var(--grid-gutter) * -1);
   margin-right: calc(var(--grid-margin) * -1);
+  transform: translateY(100%);
 }
