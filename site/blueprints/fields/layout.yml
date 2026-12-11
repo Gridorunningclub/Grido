@@ -49,6 +49,7 @@ fieldsets:
   - custom-text
   - custom-image
   - custom-circle-letter
+  - custom-collective-members
   - custom-corri-events
   - custom-negozio-products
   - custom-button

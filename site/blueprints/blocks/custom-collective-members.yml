@@ -1,0 +1,45 @@
+name: Membri Collettivo
+icon: users
+fields:
+  members:
+    label: Membri del collettivo
+    type: structure
+    help: Associa a ogni nome l'immagine che comparirà al centro (465×465 px) passando con il mouse sul nome.
+    columns:
+      name:
+        label: Nome
+      image:
+        label: Immagine
+    fields:
+      name:
+        label: Nome
+        type: text
+        required: true
+        placeholder: es. Michele Berardi
+      image:
+        label: Immagine (hover 465×465 px)
+        type: filepicker
+        query: model.images
+        multiple: false
+        max: 1
+        layout: cards
+  weight:
+    label: Peso font
+    type: toggles
+    default: medium
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  size:
+    label: Corpo testo
+    type: number
+    default: 85
+    min: 16
+    max: 140
+    after: px
+    width: 1/2
