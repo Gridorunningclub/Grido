@@ -78,4 +78,52 @@ $items = [
       </<?= $tag ?>>
     <?php endif ?>
   <?php endforeach ?>
+
+  <?php
+  $buttonText = $block->buttonText();
+  if ($buttonText->isNotEmpty()):
+    $buttonStyle = $block->buttonStyle()->or('green-black')->value();
+    $buttonShowArrow = $block->buttonShowArrow()->isNotEmpty() ? $block->buttonShowArrow()->toBool() : true;
+    $buttonLinkedPage = $block->buttonLink()->toPage();
+    $buttonHref = $buttonLinkedPage
+      ? $buttonLinkedPage->url()
+      : ($block->buttonUrl()->isNotEmpty() ? $block->buttonUrl()->value() : null);
+    $isExternal = !$buttonLinkedPage && $buttonHref !== null;
+
+    $btnClasses = [
+      'corri-detail-cta',
+      'block-text',
+      'block-text--bold',
+      'block-text--box',
+      'block-text--box-' . $buttonStyle,
+    ];
+    if ($buttonShowArrow) {
+      $btnClasses[] = 'block-text--has-arrow';
+    }
+    if ($buttonHref !== null) {
+      $btnClasses[] = 'block-text--link';
+    }
+    $btnClassAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $btnClasses));
+  ?>
+    <?php if ($buttonHref !== null): ?>
+      <a
+        href="<?= esc($buttonHref, 'attr') ?>"
+        class="<?= $btnClassAttr ?>"
+        style="font-size: 24px;"
+        <?= $isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' ?>
+      >
+        <span class="block-text-content"><?= $buttonText->html() ?></span>
+        <?php if ($buttonShowArrow): ?>
+          <span class="cta-arrow" aria-hidden="true"></span>
+        <?php endif ?>
+      </a>
+    <?php else: ?>
+      <div class="<?= $btnClassAttr ?>" style="font-size: 24px;">
+        <span class="block-text-content"><?= $buttonText->html() ?></span>
+        <?php if ($buttonShowArrow): ?>
+          <span class="cta-arrow" aria-hidden="true"></span>
+        <?php endif ?>
+      </div>
+    <?php endif ?>
+  <?php endif ?>
 </div>

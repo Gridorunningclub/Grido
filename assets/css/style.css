@@ -1560,10 +1560,12 @@ body.is-newsletter-open .newsletter-bar {
 .block-corri-details {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: auto auto auto 1fr;
   column-gap: var(--grid-gutter);
   row-gap: 0;
   align-items: start;
   width: 100%;
+  min-height: 660px;
 }
 
 .corri-detail-item {
@@ -1639,4 +1641,14 @@ body.is-newsletter-open .newsletter-bar {
 
 .corri-detail-item--uppercase {
   text-transform: uppercase;
+}
+
+.corri-detail-cta {
+  grid-column: 3 / span 2;
+  grid-row: 4;
+  align-self: end;
+  margin-top: 32px;
+  width: calc(100% + var(--grid-gutter) + var(--grid-margin));
+  margin-left: calc(var(--grid-gutter) * -1);
+  margin-right: calc(var(--grid-margin) * -1);
 }
