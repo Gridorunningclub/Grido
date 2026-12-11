@@ -253,12 +253,12 @@ body.has-hero .site-main {
   transform-origin: 0 0;
   will-change: transform;
   pointer-events: none;
+  mix-blend-mode: difference;
   transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.is-hero-complete .hero-logo {
   pointer-events: auto;
-  mix-blend-mode: difference;
 }
 
 .hero-logo img {
