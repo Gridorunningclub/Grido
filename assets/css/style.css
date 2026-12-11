@@ -1255,7 +1255,16 @@ body.is-newsletter-open .newsletter-bar {
 .negozio-showcase-title--color-white { color: var(--color-white); }
 .negozio-showcase-title--color-green { color: var(--color-green); }
 
-.negozio-showcase-title--bg-none  { background-color: transparent; padding-inline: 0; }
+.negozio-showcase-title--bg-none {
+  background-color: transparent;
+  min-height: 0;
+  padding: 0;
+}
+
+.negozio-showcase-title--bg-none > span:first-child {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
 .negozio-showcase-title--bg-white { background-color: var(--color-white); }
 .negozio-showcase-title--bg-green { background-color: var(--color-green); }
 .negozio-showcase-title--bg-black { background-color: var(--color-black); }
