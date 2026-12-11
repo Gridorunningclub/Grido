@@ -198,6 +198,27 @@ body.has-hero .site-main {
   margin-top: auto;
 }
 
+/* Ignore completely empty layout rows so they never add extra blank space */
+.page-layout:not(:has(.layout-column > *)) {
+  display: none;
+}
+
+/* Exact 64px spacing between the last content block and the global footer */
+.site-main > .page-layout:has(+ .site-footer-section),
+.site-main > .page-layout:has(+ .page-layout:not(:has(.layout-column > *)) + .site-footer-section) {
+  padding-bottom: 64px;
+}
+
+.site-main > .page-layout-overlay-group:has(+ .site-footer-section) {
+  margin-bottom: 64px;
+}
+
+.site-main > .page-layout:has(+ .site-footer-section) .block-text:not(.block-text--box) > :last-child,
+.site-main > .page-layout:has(+ .page-layout:not(:has(.layout-column > *)) + .site-footer-section) .block-text:not(.block-text--box) > :last-child {
+  text-box-trim: trim-end;
+  text-box-edge: cap alphabetic;
+}
+
 .page-layout-hero {
   width: 100%;
   margin: 0;
