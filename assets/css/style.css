@@ -156,7 +156,7 @@ a {
   padding-left: var(--grid-gutter);
   height: var(--header-height);
   font-family: var(--font-sans);
-  font-size: 24px;
+  font-size: 20px;
   font-style: normal;
   font-weight: var(--font-weight-bold);
   font-variation-settings: 'wght' 700, 'slnt' 0;
@@ -592,7 +592,7 @@ body.is-hero-complete .hero-logo--diff {
   position: relative;
   flex: 1 1 auto;
   min-width: 16px;
-  height: 3px;
+  height: 2.5px;
   background-color: currentColor;
   display: block;
 }
@@ -602,10 +602,10 @@ body.is-hero-complete .hero-logo--diff {
   position: absolute;
   right: 2px;
   top: 50%;
-  width: 12px;
-  height: 12px;
-  border-top: 3px solid currentColor;
-  border-right: 3px solid currentColor;
+  width: 10px;
+  height: 10px;
+  border-top: 2.5px solid currentColor;
+  border-right: 2.5px solid currentColor;
   transform: translateY(-50%) rotate(45deg);
   transform-origin: center;
 }
@@ -946,7 +946,7 @@ body.is-hero-complete .hero-logo--diff {
   padding-inline: var(--grid-margin);
   height: 32px;
   font-family: var(--font-sans);
-  font-size: 24px;
+  font-size: 20px;
   font-style: normal;
   font-weight: var(--font-weight-bold);
   font-variation-settings: 'wght' 700, 'slnt' 0;
@@ -1142,7 +1142,7 @@ body.is-hero-complete .hero-logo--diff {
   padding-inline: var(--grid-margin);
   border: 0;
   font-family: var(--font-sans);
-  font-size: 24px;
+  font-size: 20px;
   font-style: normal;
   font-weight: var(--font-weight-bold);
   font-variation-settings: 'wght' 700, 'slnt' 0;

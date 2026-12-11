@@ -109,7 +109,7 @@ $items = [
       <a
         href="<?= esc($buttonHref, 'attr') ?>"
         class="<?= $btnClassAttr ?>"
-        style="font-size: 24px;"
+        style="font-size: 20px;"
         <?= $isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' ?>
       >
         <span class="block-text-content"><?= $buttonText->html() ?></span>
@@ -118,7 +118,7 @@ $items = [
         <?php endif ?>
       </a>
     <?php else: ?>
-      <div class="<?= $btnClassAttr ?>" style="font-size: 24px;">
+      <div class="<?= $btnClassAttr ?>" style="font-size: 20px;">
         <span class="block-text-content"><?= $buttonText->html() ?></span>
         <?php if ($buttonShowArrow): ?>
           <span class="cta-arrow" aria-hidden="true"></span>
