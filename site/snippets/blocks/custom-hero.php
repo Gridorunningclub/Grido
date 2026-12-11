@@ -5,10 +5,12 @@ $alt = $block->alt()->or($image?->alt())->or($site->title())->value();
 ?>
 <div class="hero" data-hero>
   <?php if ($logo): ?>
-    <a class="hero-logo" href="<?= $site->url() ?>" data-hero-logo aria-label="<?= $site->title()->html() ?>" style="--logo-url: url('<?= esc($logo->url(), 'attr') ?>');">
+    <a class="hero-logo hero-logo--diff" href="<?= $site->url() ?>" data-hero-logo aria-label="<?= $site->title()->html() ?>">
       <img src="<?= $logo->url() ?>" alt="<?= $site->title()->html() ?>">
-      <span class="logo-difference-green" aria-hidden="true"></span>
     </a>
+    <div class="hero-logo hero-logo--tint" data-hero-logo aria-hidden="true">
+      <img src="<?= $logo->url() ?>" alt="">
+    </div>
   <?php endif ?>
 
   <div class="hero-sticky" data-hero-stage>

@@ -3,8 +3,10 @@
 </header>
 
 <?php if (empty($hasHero) && ($logo = $site->logo()->toFile())): ?>
-  <a class="site-logo-docked" href="<?= $site->url() ?>" aria-label="<?= $site->title()->html() ?>" style="--logo-url: url('<?= esc($logo->url(), 'attr') ?>');">
+  <a class="site-logo-docked site-logo-docked--diff" href="<?= $site->url() ?>" aria-label="<?= $site->title()->html() ?>">
     <img src="<?= $logo->url() ?>" alt="<?= $site->title()->html() ?>">
-    <span class="logo-difference-green" aria-hidden="true"></span>
   </a>
+  <div class="site-logo-docked site-logo-docked--tint" aria-hidden="true">
+    <img src="<?= $logo->url() ?>" alt="">
+  </div>
 <?php endif ?>

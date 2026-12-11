@@ -3,7 +3,8 @@
   if (!hero) return;
 
   const stage = hero.querySelector('[data-hero-stage]');
-  const logo = hero.querySelector('[data-hero-logo]');
+  const logos = Array.from(hero.querySelectorAll('[data-hero-logo]'));
+  const logo = logos[0] || null;
   const logoImg = logo ? logo.querySelector('img') : null;
   const media = hero.querySelector('[data-hero-media]');
   if (!stage || !logo || !media) return;
@@ -53,7 +54,9 @@
     const scrollRange = Math.max(1, Math.min(mediaHeight * 0.65, maxScroll));
 
     // Keep fixed logo width matched cleanly to the 12px grid margins
-    logo.style.width = `${innerWidth}px`;
+    logos.forEach((el) => {
+      el.style.width = `${innerWidth}px`;
+    });
 
     metrics = {
       logoStartTranslateY,
@@ -73,7 +76,10 @@
     // Shrink logo from full-width center of hero image down to 303x125 at bottom-left, then stay docked
     const currentScale = 1 + (metrics.endScale - 1) * p;
     const currentY = metrics.logoStartTranslateY + (metrics.logoEndTranslateY - metrics.logoStartTranslateY) * p;
-    logo.style.transform = `translate3d(0, ${currentY.toFixed(2)}px, 0) scale(${currentScale.toFixed(5)})`;
+    const transformValue = `translate3d(0, ${currentY.toFixed(2)}px, 0) scale(${currentScale.toFixed(5)})`;
+    logos.forEach((el) => {
+      el.style.transform = transformValue;
+    });
 
     // Enable click-to-top once docked (header is already visible from the start)
     document.body.classList.toggle('is-hero-complete', p >= 0.99);

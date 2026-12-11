@@ -80,31 +80,20 @@ a {
   object-fit: contain;
   object-position: left bottom;
   display: block;
-  opacity: 0;
 }
 
-.logo-difference-green {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  -webkit-mask-image: var(--logo-url);
-  mask-image: var(--logo-url);
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: left bottom;
-  mask-position: left bottom;
-  -webkit-backdrop-filter: grayscale(100%) invert(100%) contrast(1.2);
-  backdrop-filter: grayscale(100%) invert(100%) contrast(1.2);
+.site-logo-docked--diff {
+  mix-blend-mode: difference;
 }
 
-.logo-difference-green::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-color: var(--color-green);
+.site-logo-docked--diff img {
+  filter: brightness(0) invert(1);
+}
+
+.site-logo-docked--tint {
+  z-index: 101;
   mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
 .site-menu {
@@ -280,7 +269,21 @@ body.has-hero .site-main {
   transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body.is-hero-complete .hero-logo {
+.hero-logo--diff {
+  mix-blend-mode: difference;
+}
+
+.hero-logo--diff img {
+  filter: brightness(0) invert(1);
+}
+
+.hero-logo--tint {
+  z-index: 101;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+body.is-hero-complete .hero-logo--diff {
   pointer-events: auto;
 }
 
@@ -288,7 +291,6 @@ body.is-hero-complete .hero-logo {
   width: 100%;
   height: auto;
   display: block;
-  opacity: 0;
 }
 
 .hero-media {
