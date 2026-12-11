@@ -3,6 +3,11 @@ icon: users
 preview: fields
 wysiwyg: true
 fields:
+  label:
+    label: Etichetta sopra i nomi (12px)
+    type: text
+    placeholder: es. collettivo
+    width: 1/1
   members:
     label: Membri del collettivo
     type: structure
