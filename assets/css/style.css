@@ -1878,7 +1878,7 @@ body.is-newsletter-open .newsletter-bar {
 .block-double-text {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 0;
   width: 100%;
 }
 

@@ -62,7 +62,7 @@ fields:
     width: 1/2
 
   text2Heading:
-    label: Casella di testo 2 (a 40px sotto la prima)
+    label: Casella di testo 2
     type: headline
     numbered: false
   text2:
