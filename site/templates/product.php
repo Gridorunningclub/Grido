@@ -9,6 +9,7 @@ $shopPage = $site->find('negozio');
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= $page->title()->html() ?> | <?= $site->title()->html() ?></title>
   <?= css(['assets/css/tokens.css', 'assets/css/grid.css', 'assets/css/style.css']) ?>
+  <?= js('assets/js/logo-footer.js', ['defer' => true]) ?>
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
 </head>
 <body>

@@ -66,16 +66,28 @@
     };
   }
 
+  function getFooterLift() {
+    const target = document.querySelector('.footer-col-3 .footer-text--bottom')
+      || document.querySelector('.footer-col-4 .footer-text--bottom');
+    if (!target) return 0;
+    const margin = getMargin();
+    const uiShift = document.body.classList.contains('is-newsletter-open') ? 32 : 0;
+    const naturalBottom = target.getBoundingClientRect().bottom + uiShift;
+    return Math.max(0, (window.innerHeight - margin) - naturalBottom);
+  }
+
   function render() {
     rafId = null;
     if (!metrics) measure();
 
     const rawProgress = window.scrollY / metrics.scrollRange;
     const p = Math.min(1, Math.max(0, rawProgress));
+    const footerLift = getFooterLift();
 
     // Shrink logo from full-width center of hero image down to 303x125 at bottom-left, then stay docked
     const currentScale = 1 + (metrics.endScale - 1) * p;
-    const currentY = metrics.logoStartTranslateY + (metrics.logoEndTranslateY - metrics.logoStartTranslateY) * p;
+    const targetEndY = metrics.logoEndTranslateY - footerLift;
+    const currentY = metrics.logoStartTranslateY + (targetEndY - metrics.logoStartTranslateY) * p;
     const transformValue = `translate3d(0, ${currentY.toFixed(2)}px, 0) scale(${currentScale.toFixed(5)})`;
     logos.forEach((el) => {
       el.style.transform = transformValue;

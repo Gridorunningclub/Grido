@@ -15,6 +15,8 @@ $hasHero = $firstLayout
   <?= css(['assets/css/tokens.css', 'assets/css/grid.css', 'assets/css/style.css']) ?>
   <?php if ($hasHero): ?>
     <?= js('assets/js/hero.js', ['defer' => true]) ?>
+  <?php else: ?>
+    <?= js('assets/js/logo-footer.js', ['defer' => true]) ?>
   <?php endif ?>
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
 </head>

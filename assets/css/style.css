@@ -70,6 +70,7 @@ a {
   display: block;
   width: min(303px, calc(100vw - (var(--grid-margin) * 2)));
   text-decoration: none;
+  transform: translate3d(0, calc(var(--logo-footer-lift, 0px) * -1), 0);
   transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
