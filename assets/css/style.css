@@ -404,7 +404,8 @@ body.is-hero-complete .hero-logo--diff {
 
 .page-layout--flush-bottom,
 .page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout .block-image),
-.page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout .block-negozio-products) {
+.page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout .block-negozio-products),
+.page-layout:has(> .layout-column > .block-negozio-products):has(+ .page-layout > .layout-column > .block-text--box) {
   padding-bottom: 0;
 }
 
