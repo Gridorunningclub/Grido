@@ -795,16 +795,8 @@ body.is-hero-complete .hero-logo--diff {
   padding-bottom: 64px;
 }
 
-.page-layout:has(+ .page-layout .block-circle-letter) .block-image-frame {
-  overflow: visible;
-}
-
-.page-layout:has(+ .page-layout .block-circle-letter) .image-bar-text {
-  position: absolute;
-  left: 0;
-  bottom: -52px;
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
+.page-layout:has(> .layout-column > .block-image):has(+ .page-layout .block-circle-letter) {
+  padding-bottom: var(--grid-margin);
 }
 
 .page-layout:has(.block-circle-letter) {
