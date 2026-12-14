@@ -23,7 +23,7 @@ body {
   margin: 0;
   min-height: 100dvh;
   padding-top: 0;
-  padding-bottom: var(--grid-margin);
+  padding-bottom: 0;
   font-family: var(--font-sans);
   font-style: normal;
   font-weight: var(--font-weight-regular);
@@ -1185,11 +1185,11 @@ body.is-hero-complete .hero-logo--diff {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: var(--grid-margin);
+  bottom: 0;
   z-index: 300;
   pointer-events: none;
   opacity: 0;
-  transform: translateY(44px);
+  transform: translateY(32px);
   transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
