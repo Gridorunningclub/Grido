@@ -101,14 +101,11 @@ $renderCard = function () use ($showCard, $selectedProduct, $block) {
   $cardTitle = $block->cardTitle()->isNotEmpty()
     ? $block->cardTitle()->html()
     : ($selectedProduct ? $selectedProduct->title()->html() : '');
-  $cardPrice = $block->cardPrice()->isNotEmpty()
-    ? $block->cardPrice()->html()
-    : ($selectedProduct && $selectedProduct->price()->isNotEmpty() ? $selectedProduct->price()->html() : '');
   $cardImage = $block->cardImage()->toFile()
     ?? ($selectedProduct ? ($selectedProduct->cardImage()->toFile() ?? $selectedProduct->images()->first()) : null);
   $cardHref = $selectedProduct ? $selectedProduct->url() : null;
 
-  if ($cardTitle === '' && $cardPrice === '' && !$cardImage && !$selectedProduct) {
+  if ($cardTitle === '' && !$cardImage && !$selectedProduct) {
     return;
   }
 
@@ -127,9 +124,6 @@ $renderCard = function () use ($showCard, $selectedProduct, $block) {
   echo '<div class="negozio-product-card-bottom">';
   if ($cardTitle !== '') {
     echo '<h3 class="negozio-product-title"><span class="corri-tag">' . $cardTitle . '</span></h3>';
-  }
-  if ($cardPrice !== '') {
-    echo '<p class="negozio-product-price"><span class="corri-tag">' . $cardPrice . '</span></p>';
   }
   echo '</div>';
   echo '</div>';

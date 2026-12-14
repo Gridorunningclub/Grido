@@ -29,12 +29,6 @@ if ($limit > 0) {
               <h3 class="negozio-product-title">
                 <span class="corri-tag"><?= $product->title()->html() ?></span>
               </h3>
-
-              <?php if ($product->price()->isNotEmpty()): ?>
-                <p class="negozio-product-price">
-                  <span class="corri-tag"><?= $product->price()->html() ?></span>
-                </p>
-              <?php endif ?>
             </div>
           </div>
         </a>
