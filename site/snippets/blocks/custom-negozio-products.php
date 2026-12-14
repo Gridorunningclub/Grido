@@ -90,34 +90,38 @@ $renderOverlay = function () use (
   echo '</div>';
   echo '</div>';
 };
+$renderCard = function () use ($firstProduct) {
+  if (!$firstProduct) {
+    return;
+  }
+  $cardImage = $firstProduct->cardImage()->toFile() ?? $firstProduct->images()->first();
+  echo '<div class="negozio-showcase-card-layer grid">';
+  echo '<a class="negozio-product-card" href="' . esc($firstProduct->url(), 'attr') . '">';
+  if ($cardImage) {
+    echo '<img class="negozio-product-card-bg" src="' . esc($cardImage->url(), 'attr') . '" alt="' . $firstProduct->title()->html() . '">';
+  }
+  echo '<div class="negozio-product-card-content">';
+  echo '<div class="negozio-product-card-bottom">';
+  echo '<h3 class="negozio-product-title"><span class="corri-tag">' . $firstProduct->title()->html() . '</span></h3>';
+  if ($firstProduct->price()->isNotEmpty()) {
+    echo '<p class="negozio-product-price"><span class="corri-tag">' . $firstProduct->price()->html() . '</span></p>';
+  }
+  echo '</div>';
+  echo '</div>';
+  echo '</a>';
+  echo '</div>';
+};
 ?>
 <div class="block-negozio-products">
-  <?php if ($firstProduct): ?>
-    <a
-      class="negozio-showcase"
-      href="<?= $firstProduct->url() ?>"
-      aria-label="<?= esc($altText, 'attr') ?>"
-      style="height: <?= $height ?>px;"
-    >
-      <?php if ($bgImage): ?>
-        <img
-          class="negozio-showcase-bg"
-          src="<?= $bgImage->url() ?>"
-          alt="<?= esc($altText, 'attr') ?>"
-        >
-      <?php endif ?>
-      <?php $renderOverlay() ?>
-    </a>
-  <?php else: ?>
-    <div class="negozio-showcase" style="height: <?= $height ?>px;">
-      <?php if ($bgImage): ?>
-        <img
-          class="negozio-showcase-bg"
-          src="<?= $bgImage->url() ?>"
-          alt="<?= esc($altText, 'attr') ?>"
-        >
-      <?php endif ?>
-      <?php $renderOverlay() ?>
-    </div>
-  <?php endif ?>
+  <div class="negozio-showcase" style="height: <?= $height ?>px;">
+    <?php if ($bgImage): ?>
+      <img
+        class="negozio-showcase-bg"
+        src="<?= $bgImage->url() ?>"
+        alt="<?= esc($altText, 'attr') ?>"
+      >
+    <?php endif ?>
+    <?php $renderCard() ?>
+    <?php $renderOverlay() ?>
+  </div>
 </div>

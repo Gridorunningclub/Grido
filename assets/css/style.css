@@ -1287,9 +1287,23 @@ body.is-newsletter-open .newsletter-bar {
 .negozio-showcase-overlay {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   padding-block: var(--grid-margin);
   pointer-events: none;
+}
+
+.negozio-showcase-card-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  align-items: center;
+  pointer-events: none;
+}
+
+.negozio-showcase-card-layer .negozio-product-card {
+  grid-column: 3 / span 2;
+  height: min(660px, calc(100% - (var(--grid-margin) * 2)));
+  pointer-events: auto;
 }
 
 .negozio-showcase-overlay--bottom-left,
