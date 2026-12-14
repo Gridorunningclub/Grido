@@ -307,6 +307,10 @@ body.is-hero-complete .hero-logo--diff {
   padding-bottom: 32px;
 }
 
+.page-layout-hero + .page-layout:has(> .layout-column.col-span-6 > .block-text:not(.block-text--box)) {
+  padding-top: var(--grid-margin);
+}
+
 .page-layout-hero + .page-layout .block-text:not(.block-text--box) > :first-child {
   text-box-trim: trim-start;
   text-box-edge: cap alphabetic;
@@ -322,11 +326,11 @@ body.is-hero-complete .hero-logo--diff {
   text-box-edge: cap alphabetic;
 }
 
-.site-main > .page-layout:first-child:has(> .layout-column > .block-image):has(+ .page-layout > .layout-column > .block-text) {
-  padding-bottom: 32px;
+.page-layout:not(.page-layout--flush-bottom):has(> .layout-column > .block-image):has(+ .page-layout > .layout-column.col-span-6 > .block-text:not(.block-text--box)) {
+  padding-bottom: var(--grid-margin);
 }
 
-.site-main > .page-layout:first-child:has(> .layout-column > .block-image) + .page-layout .block-text:not(.block-text--box) > :first-child {
+.page-layout:has(> .layout-column > .block-image) + .page-layout:has(> .layout-column.col-span-6 > .block-text:not(.block-text--box)) .block-text:not(.block-text--box) > :first-child {
   text-box-trim: trim-start;
   text-box-edge: cap alphabetic;
 }
@@ -421,6 +425,15 @@ body.is-hero-complete .hero-logo--diff {
 .page-layout-overlay-group {
   position: relative;
   margin-bottom: 32px;
+}
+
+.page-layout-overlay-group:has(.block-image):has(+ .page-layout > .layout-column.col-span-6 > .block-text:not(.block-text--box)) {
+  margin-bottom: var(--grid-margin);
+}
+
+.page-layout-overlay-group:has(.block-image) + .page-layout:has(> .layout-column.col-span-6 > .block-text:not(.block-text--box)) .block-text:not(.block-text--box) > :first-child {
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
 }
 
 .page-layout.page-layout--overlay {
