@@ -1878,7 +1878,7 @@ body.is-newsletter-open .newsletter-bar {
 .block-double-text {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: var(--grid-gutter);
   width: 100%;
 }
 
@@ -1912,6 +1912,11 @@ body.is-newsletter-open .newsletter-bar {
 .double-text-item > :only-child {
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
+}
+
+.double-text-item:not(.double-text-item--uppercase) > :last-child,
+.double-text-item:not(.double-text-item--uppercase) > :only-child {
+  text-box-edge: cap text;
 }
 
 .double-text-item--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
