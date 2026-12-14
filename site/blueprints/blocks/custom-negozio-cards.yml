@@ -1,0 +1,16 @@
+name: Card Negozio
+icon: cart
+fields:
+  limit:
+    label: Numero massimo di prodotti
+    type: number
+    min: 1
+    placeholder: Tutti
+    width: 1/2
+    help: Lascia vuoto per mostrare tutti i prodotti della collection "negozio".
+  randomOrder:
+    label: Ordine casuale
+    type: toggle
+    default: false
+    width: 1/2
+    help: Se disattivato, mantiene l'ordine impostato nella sezione Negozio.

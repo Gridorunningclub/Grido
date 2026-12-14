@@ -1374,6 +1374,109 @@ body.is-newsletter-open .newsletter-bar {
 }
 
 /* ==========================================================================
+   Negozio Product Cards Block (Matches Corri Event Card style)
+   ========================================================================== */
+
+.block-negozio-cards {
+  width: 100%;
+}
+
+.negozio-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: var(--grid-gutter);
+}
+
+.negozio-cards-grid--single .negozio-product-card {
+  grid-column: 3 / span 2;
+  grid-row: 1;
+}
+
+.layout-column:not(.col-span-6) .negozio-cards-grid {
+  grid-template-columns: 1fr;
+}
+
+.layout-column:not(.col-span-6) .negozio-product-card {
+  grid-column: 1 / -1;
+}
+
+.negozio-product-card {
+  position: relative;
+  height: 660px;
+  background-color: #D9D9D9;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.negozio-product-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+
+.negozio-product-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1 1 auto;
+  padding: var(--grid-margin);
+}
+
+.negozio-product-card-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.negozio-product-card .corri-tag {
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.negozio-product-card:hover .corri-tag,
+.negozio-product-card:focus-visible .corri-tag {
+  background-color: var(--color-green);
+  color: var(--color-black);
+}
+
+.negozio-product-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--font-weight-medium);
+  font-variation-settings: 'wght' 500, 'slnt' 0;
+}
+
+.negozio-product-title .corri-tag {
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.negozio-product-price {
+  margin: 0;
+  font-size: 16px;
+  font-weight: var(--font-weight-regular);
+  font-variation-settings: 'wght' 400, 'slnt' 0;
+}
+
+.negozio-cards-empty {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--font-weight-regular);
+  font-variation-settings: 'wght' 400, 'slnt' 0;
+}
+
+/* ==========================================================================
    Single Product Detail Page (Temporary layout — ready for redesign)
    ========================================================================== */
 

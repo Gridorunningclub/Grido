@@ -2,7 +2,7 @@ Title: negozio
 
 ----
 
-Layout: 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"text":"<p>Il trail incontra il design. <br>Prima designer e poi corridori, una collezione esclusiva pensata per chi vive il trail running all’interno del nostro club</p>","weight":"medium","size":40,"boxstyle":"none"},"id":"6fb591ae-4fca-44c9-aa13-817dbc52631d","isHidden":false,"type":"custom-text"}],"id":"2807d652-d8e4-4ddc-a746-b1a4317001cc","width":"1/1"}],"id":"0b0017b9-ee61-4950-8188-1c8c88204c6c"},{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"limit":"","randomorder":"false"},"id":"c3d4e5f6-a7b8-4c9d-0e1f-2a3b4c5d6e7f","isHidden":false,"type":"custom-negozio-cards"}],"id":"b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e","width":"1/1"}],"id":"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"}]
 
 ----
 

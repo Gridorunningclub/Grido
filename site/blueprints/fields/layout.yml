@@ -53,5 +53,6 @@ fieldsets:
   - custom-corri-events
   - custom-corri-details
   - custom-negozio-products
+  - custom-negozio-cards
   - custom-button
   - custom-spacer
