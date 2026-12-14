@@ -23,6 +23,17 @@ $items = [
     'uppercase' => $block->dateUppercase()->toBool(),
   ],
   [
+    'key'       => 'group-size',
+    'tag'       => 'p',
+    'field'     => $block->groupSizeText(),
+    'isHtml'    => false,
+    'weight'    => $block->groupSizeWeight()->or('medium')->value(),
+    'size'      => $block->groupSizeSize()->isNotEmpty() ? (int) $block->groupSizeSize()->value() : 24,
+    'color'     => $block->groupSizeColor()->or('black')->value(),
+    'bg'        => $block->groupSizeBg()->or('none')->value(),
+    'uppercase' => $block->groupSizeUppercase()->toBool(),
+  ],
+  [
     'key'       => 'description',
     'tag'       => 'div',
     'field'     => $block->descriptionText(),
@@ -56,8 +67,15 @@ $items = [
     'uppercase' => $block->locationUppercase()->toBool(),
   ],
 ];
+$showDifficulty = $block->showDifficulty()->isNotEmpty() ? $block->showDifficulty()->toBool() : true;
+$defaultDifficulty = strtoupper($block->defaultDifficulty()->or('s')->value());
+$difficultyLevels = [
+  'S' => 'Sereno',
+  'N' => 'Nuvoloso',
+  'T' => 'Tempesta',
+];
 ?>
-<div class="block-corri-details">
+<div class="block-corri-details"<?= $showDifficulty && $defaultDifficulty !== '' ? ' data-selected-difficulty="' . esc($defaultDifficulty, 'attr') . '"' : '' ?>>
   <?php foreach ($items as $item): ?>
     <?php if ($item['field']->isNotEmpty()): ?>
       <?php
@@ -78,6 +96,22 @@ $items = [
       </<?= $tag ?>>
     <?php endif ?>
   <?php endforeach ?>
+
+  <?php if ($showDifficulty): ?>
+    <div class="corri-detail-difficulties" role="radiogroup" aria-label="Seleziona difficoltà" data-difficulty-selector>
+      <?php foreach ($difficultyLevels as $code => $label): ?>
+        <?php $isSelected = $code === $defaultDifficulty; ?>
+        <button
+          type="button"
+          class="corri-difficulty-btn<?= $isSelected ? ' is-selected' : '' ?>"
+          data-difficulty="<?= esc($code, 'attr') ?>"
+          aria-pressed="<?= $isSelected ? 'true' : 'false' ?>"
+          aria-label="Difficoltà <?= esc($label, 'attr') ?> (<?= esc($code, 'attr') ?>)"
+          title="<?= esc($label, 'attr') ?>"
+        ><?= esc($code) ?></button>
+      <?php endforeach ?>
+    </div>
+  <?php endif ?>
 
   <?php
   $buttonText = $block->buttonText();

@@ -19,6 +19,7 @@ $hasHero = $firstLayout
     <?= js('assets/js/logo-footer.js', ['defer' => true]) ?>
   <?php endif ?>
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
+  <?= js('assets/js/corri-details.js', ['defer' => true]) ?>
 </head>
 <body<?= $hasHero ? ' class="has-hero"' : '' ?>>
   <?php snippet('header', ['hasHero' => $hasHero]) ?>

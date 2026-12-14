@@ -109,6 +109,82 @@ fields:
     default: false
     width: 1/4
 
+  groupSizeHeading:
+    label: Dimensione gruppi (riga data, allineato all'orario)
+    type: headline
+    numbered: false
+  groupSizeText:
+    label: Testo dimensione gruppi
+    type: text
+    placeholder: es. Individuale, Coppie, Gruppi da 3
+    width: 1/2
+  groupSizeWeight:
+    label: Peso
+    type: toggles
+    default: medium
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  groupSizeSize:
+    label: Corpo
+    type: number
+    default: 24
+    min: 12
+    max: 120
+    after: px
+    width: 1/4
+  groupSizeColor:
+    label: Colore testo
+    type: select
+    default: black
+    width: 1/4
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  groupSizeBg:
+    label: Sfondo
+    type: select
+    default: none
+    width: 1/4
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  groupSizeUppercase:
+    label: Maiuscolo
+    type: toggle
+    default: false
+    width: 1/4
+
+  difficultyHeading:
+    label: Difficoltà (riga data, allineato al luogo)
+    type: headline
+    numbered: false
+  showDifficulty:
+    label: Mostra pulsanti difficoltà (S / N / T)
+    type: toggle
+    default: true
+    width: 1/2
+  defaultDifficulty:
+    label: Difficoltà preselezionata
+    type: toggles
+    default: s
+    width: 1/2
+    options:
+      - value: s
+        text: S
+      - value: n
+        text: N
+      - value: t
+        text: T
+
   descriptionHeading:
     label: Descrizione
     type: headline
