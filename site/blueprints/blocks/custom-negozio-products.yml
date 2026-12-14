@@ -154,11 +154,6 @@ fields:
     max: 1
     width: 1/2
     help: Opzionale. Se vuoto, usa un prodotto dalla collection "negozio".
-  cardTitle:
-    label: Titolo card
-    type: text
-    width: 1/1
-    placeholder: Lascia vuoto per usare il titolo del prodotto
   cardImage:
     label: Immagine card
     type: filepicker

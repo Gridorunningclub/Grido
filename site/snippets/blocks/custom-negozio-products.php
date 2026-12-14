@@ -98,35 +98,23 @@ $renderCard = function () use ($showCard, $selectedProduct, $block) {
     return;
   }
 
-  $cardTitle = $block->cardTitle()->isNotEmpty()
-    ? $block->cardTitle()->html()
-    : ($selectedProduct ? $selectedProduct->title()->html() : '');
   $cardImage = $block->cardImage()->toFile()
     ?? ($selectedProduct ? ($selectedProduct->cardImage()->toFile() ?? $selectedProduct->images()->first()) : null);
   $cardHref = $selectedProduct ? $selectedProduct->url() : null;
 
-  if ($cardTitle === '' && !$cardImage && !$selectedProduct) {
+  if (!$cardImage && !$selectedProduct) {
     return;
   }
 
   $tag = $cardHref ? 'a' : 'div';
   $hrefAttr = $cardHref ? ' href="' . esc($cardHref, 'attr') . '"' : '';
-  $cardAlt = $block->cardTitle()->isNotEmpty()
-    ? $block->cardTitle()->value()
-    : ($selectedProduct ? $selectedProduct->title()->value() : 'Prodotto');
+  $cardAlt = $selectedProduct ? $selectedProduct->title()->value() : 'Prodotto';
 
   echo '<div class="negozio-showcase-card-layer grid">';
-  echo '<' . $tag . ' class="negozio-product-card"' . $hrefAttr . '>';
+  echo '<' . $tag . ' class="negozio-product-card"' . $hrefAttr . ' aria-label="' . esc($cardAlt, 'attr') . '">';
   if ($cardImage) {
     echo '<img class="negozio-product-card-bg" src="' . esc($cardImage->url(), 'attr') . '" alt="' . esc($cardAlt, 'attr') . '">';
   }
-  echo '<div class="negozio-product-card-content">';
-  echo '<div class="negozio-product-card-bottom">';
-  if ($cardTitle !== '') {
-    echo '<h3 class="negozio-product-title"><span class="corri-tag">' . $cardTitle . '</span></h3>';
-  }
-  echo '</div>';
-  echo '</div>';
   echo '</' . $tag . '>';
   echo '</div>';
 };
