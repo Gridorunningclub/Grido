@@ -1,0 +1,122 @@
+name: Doppio Testo
+icon: text
+fields:
+  text1Heading:
+    label: Casella di testo 1
+    type: headline
+    numbered: false
+  text1:
+    label: Testo 1
+    type: writer
+    nodes:
+      - paragraph
+      - bulletList
+    marks:
+      - bold
+      - italic
+      - link
+    width: 1/1
+  weight1:
+    label: Peso
+    type: toggles
+    default: medium
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  size1:
+    label: Corpo
+    type: number
+    default: 40
+    min: 12
+    max: 120
+    after: px
+    width: 1/4
+  color1:
+    label: Colore testo
+    type: select
+    default: black
+    width: 1/4
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  bg1:
+    label: Sfondo
+    type: select
+    default: none
+    width: 1/2
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  uppercase1:
+    label: Maiuscolo
+    type: toggle
+    default: false
+    width: 1/2
+
+  text2Heading:
+    label: Casella di testo 2 (a 40px sotto la prima)
+    type: headline
+    numbered: false
+  text2:
+    label: Testo 2
+    type: writer
+    nodes:
+      - paragraph
+      - bulletList
+    marks:
+      - bold
+      - italic
+      - link
+    width: 1/1
+  weight2:
+    label: Peso
+    type: toggles
+    default: regular
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  size2:
+    label: Corpo
+    type: number
+    default: 24
+    min: 12
+    max: 120
+    after: px
+    width: 1/4
+  color2:
+    label: Colore testo
+    type: select
+    default: black
+    width: 1/4
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  bg2:
+    label: Sfondo
+    type: select
+    default: none
+    width: 1/2
+    options:
+      none: Trasparente
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+      black: Nero (#000000)
+  uppercase2:
+    label: Maiuscolo
+    type: toggle
+    default: false
+    width: 1/2

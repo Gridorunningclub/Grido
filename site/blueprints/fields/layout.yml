@@ -47,6 +47,7 @@ fieldsets:
   - custom-hero
   - custom-heading
   - custom-text
+  - custom-double-text
   - custom-image
   - custom-circle-letter
   - custom-collective-members

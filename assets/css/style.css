@@ -1869,3 +1869,63 @@ body.is-newsletter-open .newsletter-bar {
   margin-right: calc(var(--grid-margin) * -1);
   transform: translateY(100%);
 }
+
+/* ==========================================================================
+   Double Text Block (2 customizable text boxes separated by 40px)
+   ========================================================================== */
+
+.block-double-text {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+}
+
+.double-text-item {
+  font-family: var(--font-sans);
+  font-style: normal;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+.double-text-item--large {
+  line-height: 1.2;
+}
+
+.double-text-item[style*="font-size: 40px"] {
+  line-height: 1;
+}
+
+.double-text-item > :first-child {
+  margin-top: 0;
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+}
+
+.double-text-item > :last-child {
+  margin-bottom: 0;
+  text-box-trim: trim-end;
+  text-box-edge: cap alphabetic;
+}
+
+.double-text-item > :only-child {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.double-text-item--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
+.double-text-item--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
+.double-text-item--bold    { font-weight: var(--font-weight-bold); font-variation-settings: 'wght' 700, 'slnt' 0; }
+
+.double-text-item--color-black { color: var(--color-black); }
+.double-text-item--color-white { color: var(--color-white); }
+.double-text-item--color-green { color: var(--color-green); }
+
+.double-text-item--bg-none  { background-color: transparent; }
+.double-text-item--bg-white { background-color: var(--color-white); padding: 4px var(--grid-margin); }
+.double-text-item--bg-green { background-color: var(--color-green); padding: 4px var(--grid-margin); }
+.double-text-item--bg-black { background-color: var(--color-black); padding: 4px var(--grid-margin); }
+
+.double-text-item--uppercase {
+  text-transform: uppercase;
+}
