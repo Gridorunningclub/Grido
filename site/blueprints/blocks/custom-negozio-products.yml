@@ -137,3 +137,39 @@ fields:
     layout: cards
     width: 1/1
     help: Immagine di sfondo a tutta larghezza. Se vuota, viene mostrato un ingombro grigio temporaneo.
+  cardHeadline:
+    label: Card prodotto centrale
+    type: headline
+    numbered: false
+  showCard:
+    label: Mostra card centrale
+    type: toggle
+    default: true
+    width: 1/2
+  cardProduct:
+    label: Prodotto collegato
+    type: pagepicker
+    query: site.find("negozio").children.listed
+    multiple: false
+    max: 1
+    width: 1/2
+    help: Opzionale. Se vuoto, usa un prodotto dalla collection "negozio".
+  cardTitle:
+    label: Titolo card
+    type: text
+    width: 1/2
+    placeholder: Lascia vuoto per usare il titolo del prodotto
+  cardPrice:
+    label: Prezzo card
+    type: text
+    width: 1/2
+    placeholder: es. 45,00 € (vuoto = prezzo del prodotto)
+  cardImage:
+    label: Immagine card
+    type: filepicker
+    query: model.images
+    multiple: false
+    max: 1
+    layout: cards
+    width: 1/1
+    help: Opzionale. Se vuota, usa l'immagine del prodotto collegato (o uno sfondo grigio temporaneo).

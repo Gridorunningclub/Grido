@@ -90,25 +90,50 @@ $renderOverlay = function () use (
   echo '</div>';
   echo '</div>';
 };
-$renderCard = function () use ($firstProduct) {
-  if (!$firstProduct) {
+$showCard = $block->showCard()->isNotEmpty() ? $block->showCard()->toBool() : true;
+$selectedProduct = $block->cardProduct()->toPage() ?? $firstProduct;
+
+$renderCard = function () use ($showCard, $selectedProduct, $block) {
+  if (!$showCard) {
     return;
   }
-  $cardImage = $firstProduct->cardImage()->toFile() ?? $firstProduct->images()->first();
+
+  $cardTitle = $block->cardTitle()->isNotEmpty()
+    ? $block->cardTitle()->html()
+    : ($selectedProduct ? $selectedProduct->title()->html() : '');
+  $cardPrice = $block->cardPrice()->isNotEmpty()
+    ? $block->cardPrice()->html()
+    : ($selectedProduct && $selectedProduct->price()->isNotEmpty() ? $selectedProduct->price()->html() : '');
+  $cardImage = $block->cardImage()->toFile()
+    ?? ($selectedProduct ? ($selectedProduct->cardImage()->toFile() ?? $selectedProduct->images()->first()) : null);
+  $cardHref = $selectedProduct ? $selectedProduct->url() : null;
+
+  if ($cardTitle === '' && $cardPrice === '' && !$cardImage && !$selectedProduct) {
+    return;
+  }
+
+  $tag = $cardHref ? 'a' : 'div';
+  $hrefAttr = $cardHref ? ' href="' . esc($cardHref, 'attr') . '"' : '';
+  $cardAlt = $block->cardTitle()->isNotEmpty()
+    ? $block->cardTitle()->value()
+    : ($selectedProduct ? $selectedProduct->title()->value() : 'Prodotto');
+
   echo '<div class="negozio-showcase-card-layer grid">';
-  echo '<a class="negozio-product-card" href="' . esc($firstProduct->url(), 'attr') . '">';
+  echo '<' . $tag . ' class="negozio-product-card"' . $hrefAttr . '>';
   if ($cardImage) {
-    echo '<img class="negozio-product-card-bg" src="' . esc($cardImage->url(), 'attr') . '" alt="' . $firstProduct->title()->html() . '">';
+    echo '<img class="negozio-product-card-bg" src="' . esc($cardImage->url(), 'attr') . '" alt="' . esc($cardAlt, 'attr') . '">';
   }
   echo '<div class="negozio-product-card-content">';
   echo '<div class="negozio-product-card-bottom">';
-  echo '<h3 class="negozio-product-title"><span class="corri-tag">' . $firstProduct->title()->html() . '</span></h3>';
-  if ($firstProduct->price()->isNotEmpty()) {
-    echo '<p class="negozio-product-price"><span class="corri-tag">' . $firstProduct->price()->html() . '</span></p>';
+  if ($cardTitle !== '') {
+    echo '<h3 class="negozio-product-title"><span class="corri-tag">' . $cardTitle . '</span></h3>';
+  }
+  if ($cardPrice !== '') {
+    echo '<p class="negozio-product-price"><span class="corri-tag">' . $cardPrice . '</span></p>';
   }
   echo '</div>';
   echo '</div>';
-  echo '</a>';
+  echo '</' . $tag . '>';
   echo '</div>';
 };
 ?>
