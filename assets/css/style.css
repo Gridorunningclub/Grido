@@ -879,7 +879,7 @@ body.is-hero-complete .hero-logo--diff {
   font-style: normal;
   font-weight: var(--font-weight-medium);
   font-variation-settings: 'wght' 500, 'slnt' 0;
-  line-height: 1.15;
+  line-height: 1;
   color: var(--color-black);
   opacity: 0;
   pointer-events: none;
