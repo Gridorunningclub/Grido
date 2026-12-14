@@ -98,17 +98,14 @@ $difficultyLevels = [
   <?php endforeach ?>
 
   <?php if ($showDifficulty): ?>
-    <div class="corri-detail-difficulties" role="radiogroup" aria-label="Seleziona difficoltà" data-difficulty-selector>
+    <div class="corri-detail-difficulties" aria-label="Livelli di difficoltà">
       <?php foreach ($difficultyLevels as $code => $label): ?>
         <?php $isSelected = $code === $defaultDifficulty; ?>
-        <button
-          type="button"
-          class="corri-difficulty-btn<?= $isSelected ? ' is-selected' : '' ?>"
-          data-difficulty="<?= esc($code, 'attr') ?>"
-          aria-pressed="<?= $isSelected ? 'true' : 'false' ?>"
+        <span
+          class="corri-difficulty-circle<?= $isSelected ? ' is-selected' : '' ?>"
           aria-label="Difficoltà <?= esc($label, 'attr') ?> (<?= esc($code, 'attr') ?>)"
           title="<?= esc($label, 'attr') ?>"
-        ><?= esc($code) ?></button>
+        ><?= esc($code) ?></span>
       <?php endforeach ?>
     </div>
   <?php endif ?>

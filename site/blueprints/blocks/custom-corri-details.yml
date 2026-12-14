@@ -168,12 +168,12 @@ fields:
     type: headline
     numbered: false
   showDifficulty:
-    label: Mostra pulsanti difficoltà (S / N / T)
+    label: Mostra cerchi difficoltà (S / N / T)
     type: toggle
     default: true
     width: 1/2
   defaultDifficulty:
-    label: Difficoltà preselezionata
+    label: Difficoltà evidenziata (opzionale)
     type: toggles
     default: s
     width: 1/2

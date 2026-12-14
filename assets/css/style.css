@@ -1778,7 +1778,7 @@ body.is-newsletter-open .newsletter-bar {
   margin-bottom: 64px;
 }
 
-.corri-difficulty-btn {
+.corri-difficulty-circle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1796,17 +1796,13 @@ body.is-newsletter-open .newsletter-bar {
   font-variation-settings: 'wght' 500, 'slnt' 0;
   line-height: 1;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  user-select: none;
 }
 
-.corri-difficulty-btn:hover,
-.corri-difficulty-btn:focus-visible,
-.corri-difficulty-btn.is-selected {
+.corri-difficulty-circle.is-selected {
   background-color: var(--color-black);
   border-color: var(--color-black);
   color: var(--color-green);
-  outline: none;
 }
 
 .corri-detail-item--description {
