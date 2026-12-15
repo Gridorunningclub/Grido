@@ -13,6 +13,7 @@
 
 ## Design System (Font e Colori)
 - **Font:** `GT Planar` (`assets/fonts/GTPlanarVF.ttf`, definita in `assets/css/tokens.css`). Pesi supportati nei blocchi: **Regular (`400`)**, **Medium (`500`)** e **Bold (`700`)** (sempre dritti con `slnt: 0`; voci del menu nell'header e testi nei rettangoli in **uppercase**; header e pulsanti in **Bold (`700`)**, `20px`).
+- **Corpo testo nei blocchi custom (regola obbligatoria):** in tutti i blocchi custom esistenti e futuri, il campo per scegliere il corpo del testo NON deve essere a inserimento libero (`type: number`), ma un selettore (`extends: fields/font-size`, definito in `site/blueprints/fields/font-size.yml`) con le sole opzioni consentite: **`16px`, `20px`, `24px`, `80px`, `84px`**.
 - **Palette colori obbligatoria** (in `assets/css/tokens.css`):
   - Bianco: `--color-white: #FFFFFF`
   - Verde: `--color-green: #00FF80`

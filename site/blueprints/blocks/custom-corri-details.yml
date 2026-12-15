@@ -23,12 +23,9 @@ fields:
       - value: bold
         text: Bold
   titleSize:
+    extends: fields/font-size
     label: Corpo
-    type: number
-    default: 40
-    min: 12
-    max: 120
-    after: px
+    default: "84"
     width: 1/4
   titleColor:
     label: Colore testo
@@ -77,12 +74,9 @@ fields:
       - value: bold
         text: Bold
   dateSize:
+    extends: fields/font-size
     label: Corpo
-    type: number
-    default: 24
-    min: 12
-    max: 120
-    after: px
+    default: "24"
     width: 1/4
   dateColor:
     label: Colore testo
@@ -131,12 +125,9 @@ fields:
       - value: bold
         text: Bold
   groupSizeSize:
+    extends: fields/font-size
     label: Corpo
-    type: number
-    default: 24
-    min: 12
-    max: 120
-    after: px
+    default: "24"
     width: 1/4
   groupSizeColor:
     label: Colore testo
@@ -213,12 +204,9 @@ fields:
       - value: bold
         text: Bold
   descriptionSize:
+    extends: fields/font-size
     label: Corpo
-    type: number
-    default: 24
-    min: 12
-    max: 120
-    after: px
+    default: "24"
     width: 1/4
   descriptionColor:
     label: Colore testo
@@ -267,12 +255,9 @@ fields:
       - value: bold
         text: Bold
   timeSize:
+    extends: fields/font-size
     label: Corpo
-    type: number
-    default: 24
-    min: 12
-    max: 120
-    after: px
+    default: "24"
     width: 1/4
   timeColor:
     label: Colore testo
@@ -321,12 +306,9 @@ fields:
       - value: bold
         text: Bold
   locationSize:
+    extends: fields/font-size
     label: Corpo
-    type: number
-    default: 24
-    min: 12
-    max: 120
-    after: px
+    default: "24"
     width: 1/4
   locationColor:
     label: Colore testo

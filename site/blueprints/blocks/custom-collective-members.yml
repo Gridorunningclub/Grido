@@ -43,10 +43,7 @@ fields:
       - value: bold
         text: Bold
   size:
+    extends: fields/font-size
     label: Corpo testo
-    type: number
-    default: 85
-    min: 16
-    max: 140
-    after: px
+    default: "84"
     width: 1/2

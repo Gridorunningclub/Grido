@@ -27,12 +27,9 @@ fields:
       - value: bold
         text: Bold
   topTitleSize:
+    extends: fields/font-size
     label: Corpo testo superiore
-    type: number
-    default: 24
-    min: 12
-    max: 120
-    after: px
+    default: "24"
     width: 1/3
   topTitleColor:
     label: Colore testo superiore
@@ -92,12 +89,9 @@ fields:
       - value: bold
         text: Bold
   titleSize:
+    extends: fields/font-size
     label: Corpo titolo
-    type: number
-    default: 24
-    min: 12
-    max: 120
-    after: px
+    default: "80"
     width: 1/3
   titleColor:
     label: Colore testo titolo

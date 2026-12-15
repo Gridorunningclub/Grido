@@ -1,0 +1,9 @@
+label: Corpo testo
+type: select
+default: "16"
+options:
+  "16": 16 px
+  "20": 20 px
+  "24": 24 px
+  "80": 80 px
+  "84": 84 px
