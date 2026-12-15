@@ -12,8 +12,9 @@
   }
   $imgStyle = !empty($styles) ? ' style="' . implode('; ', $styles) . ';"' : '';
   $bottomBar = $block->bottomBar()->or('none')->value();
+  $fit = $block->fit()->or('cover')->value();
   ?>
-  <figure class="block-image">
+  <figure class="block-image<?= $fit === 'contain' ? ' block-image--contain' : '' ?>">
     <div class="block-image-frame">
       <img src="<?= $image->url() ?>" alt="<?= esc($alt, 'attr') ?>"<?= $imgStyle ?>>
       <?php if ($bottomBar !== 'none'): ?>

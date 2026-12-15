@@ -31,6 +31,14 @@ fields:
     after: px
     width: 1/3
     placeholder: Auto
+  fit:
+    label: Adattamento immagine
+    type: select
+    default: cover
+    width: 1/3
+    options:
+      cover: Riempi larghezza (ritaglia)
+      contain: Mantieni proporzioni (adatta larghezza)
   caption:
     label: Didascalia
     type: text

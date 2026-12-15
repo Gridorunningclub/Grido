@@ -652,6 +652,20 @@ body.is-hero-complete .hero-logo--diff {
   object-fit: cover;
 }
 
+.block-image--contain img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.layout-column:first-child > .block-image--contain {
+  margin-left: 0;
+}
+
+.layout-column:last-child > .block-image--contain {
+  margin-right: 0;
+}
+
 .image-bar-grid {
   position: absolute;
   left: 0;
