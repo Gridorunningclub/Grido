@@ -652,19 +652,24 @@ body.is-hero-complete .hero-logo--diff {
   object-fit: cover;
 }
 
-.layout-column:has(> .block-image--contain) {
+.layout-column:has(> .block-image--contain),
+.layout-column:has(> .block-image:nth-of-type(2)) {
   flex-direction: row;
   justify-content: space-evenly;
   align-items: center;
   gap: 0;
 }
 
-.layout-column:has(> .block-image--contain) > .block-image--contain {
+.layout-column:has(> .block-image--contain) > .block-image--contain,
+.layout-column:has(> .block-image:nth-of-type(2)) > .block-image {
   flex: 0 1 auto;
   min-width: 0;
+  margin-left: 0;
+  margin-right: 0;
 }
 
-.block-image--contain img {
+.block-image--contain img,
+.layout-column:has(> .block-image:nth-of-type(2)) > .block-image img {
   width: auto;
   max-width: 100%;
   object-fit: contain;
