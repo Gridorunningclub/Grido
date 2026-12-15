@@ -652,6 +652,18 @@ body.is-hero-complete .hero-logo--diff {
   object-fit: cover;
 }
 
+.layout-column:has(> .block-image--contain) {
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0;
+}
+
+.layout-column:has(> .block-image--contain) > .block-image--contain {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
 .block-image--contain img {
   width: auto;
   max-width: 100%;
