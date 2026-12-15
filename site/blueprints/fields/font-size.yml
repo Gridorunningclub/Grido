@@ -2,8 +2,13 @@ label: Corpo testo
 type: select
 default: "16"
 options:
-  "16": 16 px
-  "20": 20 px
-  "24": 24 px
-  "80": 80 px
-  "84": 84 px
+  - value: "16"
+    text: 16 px
+  - value: "20"
+    text: 20 px
+  - value: "24"
+    text: 24 px
+  - value: "80"
+    text: 80 px
+  - value: "84"
+    text: 84 px
