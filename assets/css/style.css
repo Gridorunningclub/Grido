@@ -496,6 +496,15 @@ body.is-hero-complete .hero-logo--diff {
   min-width: 0;
 }
 
+.layout-column:has(> .block-text:not(.block-text--box) + .block-text--box) {
+  gap: 32px;
+}
+
+.layout-column > .block-text:not(.block-text--box):has(+ .block-text--box) > :last-child {
+  text-box-trim: trim-end;
+  text-box-edge: cap alphabetic;
+}
+
 /* ==========================================================================
    Custom Blocks
    ========================================================================== */
