@@ -8,6 +8,8 @@ options:
     text: 20 px
   - value: "24"
     text: 24 px
+  - value: "40"
+    text: 40 px
   - value: "80"
     text: 80 px
   - value: "84"
