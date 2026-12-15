@@ -411,6 +411,10 @@ body.is-hero-complete .hero-logo--diff {
   padding-bottom: 0;
 }
 
+.page-layout:has(.layout-column > .block-image:nth-of-type(2)) + .page-layout:has(> .layout-column > .block-text--box) {
+  padding-bottom: 32px;
+}
+
 .page-layout--gap-bottom {
   padding-bottom: var(--grid-gutter);
 }
