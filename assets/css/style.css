@@ -406,7 +406,8 @@ body.is-hero-complete .hero-logo--diff {
 .page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout .block-image),
 .page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout .block-negozio-products),
 .page-layout:has(> .layout-column > .block-negozio-products):has(+ .page-layout > .layout-column > .block-text--box),
-.page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout > .layout-column > .block-double-text) {
+.page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout > .layout-column > .block-double-text),
+.page-layout:has(.layout-column > .block-image:nth-of-type(2)):has(+ .page-layout > .layout-column > .block-text--box) {
   padding-bottom: 0;
 }
 
@@ -655,7 +656,7 @@ body.is-hero-complete .hero-logo--diff {
 .layout-column:has(> .block-image--contain),
 .layout-column:has(> .block-image:nth-of-type(2)) {
   flex-direction: row;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: center;
   gap: 0;
 }
