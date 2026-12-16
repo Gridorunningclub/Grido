@@ -1735,11 +1735,9 @@ body.is-newsletter-open .newsletter-bar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--color-black);
-  background-color: var(--color-white);
+  padding: 0 4px;
+  border: 0;
+  background-color: transparent;
   color: var(--color-black);
   font-family: var(--font-sans);
   font-size: 20px;
@@ -1747,11 +1745,10 @@ body.is-newsletter-open .newsletter-bar {
   font-variation-settings: 'wght' 500, 'slnt' 0;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .product-qty-btn:hover {
-  background-color: var(--color-black);
   color: var(--color-green);
 }
 
