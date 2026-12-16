@@ -5,6 +5,23 @@ $hasHero = $firstLayout
   && $firstLayout->columns()->count() === 1
   && $firstLayout->columns()->first()->blocks()->count() === 1
   && $firstLayout->columns()->first()->blocks()->first()->type() === 'custom-hero';
+
+$sideButtons = [];
+if ($page->intendedTemplate()->name() === 'risma') {
+  for ($i = 1; $i <= 3; $i++) {
+    $label = $page->content()->get("button{$i}Label")->or("Pulsante {$i}")->value();
+    $linkedPage = $page->content()->get("button{$i}Page")->toPage();
+    $customUrl = $page->content()->get("button{$i}Url")->value();
+    $url = $linkedPage ? $linkedPage->url() : $customUrl;
+    $arrowField = $page->content()->get("button{$i}Arrow");
+    $showArrow = $arrowField->isEmpty() ? true : $arrowField->toBool();
+    $sideButtons[] = [
+      'label' => $label,
+      'url' => $url,
+      'arrow' => $showArrow,
+    ];
+  }
+}
 ?>
 <!doctype html>
 <html lang="it">
@@ -21,7 +38,7 @@ $hasHero = $firstLayout
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
 </head>
 <body<?= $hasHero ? ' class="has-hero"' : '' ?>>
-  <?php snippet('header', ['hasHero' => $hasHero]) ?>
+  <?php snippet('header', ['hasHero' => $hasHero, 'sideButtons' => $sideButtons]) ?>
 
   <main class="site-main">
     <?php snippet('layouts', ['layouts' => $layouts]) ?>

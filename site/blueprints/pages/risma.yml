@@ -1,0 +1,98 @@
+title: Risma
+
+tabs:
+  content:
+    label: Contenuto
+    icon: layout
+    fields:
+      layout: fields/layout
+
+  sideButtons:
+    label: Pulsanti (3)
+    icon: bars
+    fields:
+      sideButtonsHeadline:
+        label: 3 pulsanti laterali sotto l'header (solo pagina Risma)
+        type: headline
+        numbered: false
+      button1Label:
+        label: Pulsante 1 — Testo
+        type: text
+        default: Pulsante 1
+        width: 1/3
+      button1Url:
+        label: Pulsante 1 — Link esterno o ancora
+        type: text
+        placeholder: es. https://... oppure #sezione
+        width: 1/3
+      button1Page:
+        label: Pulsante 1 — Pagina interna
+        type: pagepicker
+        multiple: false
+        max: 1
+        width: 1/3
+      button1Arrow:
+        label: Pulsante 1 — Mostra freccia
+        type: toggle
+        default: true
+        width: 1/1
+      button2Label:
+        label: Pulsante 2 — Testo
+        type: text
+        default: Pulsante 2
+        width: 1/3
+      button2Url:
+        label: Pulsante 2 — Link esterno o ancora
+        type: text
+        placeholder: es. https://... oppure #sezione
+        width: 1/3
+      button2Page:
+        label: Pulsante 2 — Pagina interna
+        type: pagepicker
+        multiple: false
+        max: 1
+        width: 1/3
+      button2Arrow:
+        label: Pulsante 2 — Mostra freccia
+        type: toggle
+        default: true
+        width: 1/1
+      button3Label:
+        label: Pulsante 3 — Testo
+        type: text
+        default: Pulsante 3
+        width: 1/3
+      button3Url:
+        label: Pulsante 3 — Link esterno o ancora
+        type: text
+        placeholder: es. https://... oppure #sezione
+        width: 1/3
+      button3Page:
+        label: Pulsante 3 — Pagina interna
+        type: pagepicker
+        multiple: false
+        max: 1
+        width: 1/3
+      button3Arrow:
+        label: Pulsante 3 — Mostra freccia
+        type: toggle
+        default: true
+        width: 1/1
+
+  media:
+    label: Media e Sottopagine
+    icon: image
+    columns:
+      - width: 1/2
+        fields:
+          files:
+            label: File della pagina
+            type: filelist
+      - width: 1/2
+        fields:
+          pages:
+            label: Sottopagine
+            type: pagelist
+            templates:
+              - default
+              - product

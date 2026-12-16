@@ -2,6 +2,30 @@
   <?php if (!empty($backLink)): ?>
     <a class="product-detail-back" href="<?= $backLink['url'] ?>">&larr; <?= html($backLink['label']) ?></a>
   <?php endif ?>
+  <?php if (!empty($sideButtons)): ?>
+    <div class="risma-side-buttons">
+      <?php foreach ($sideButtons as $btn): ?>
+        <?php if (!empty($btn['url'])): ?>
+          <a
+            class="risma-side-button<?= !empty($btn['arrow']) ? ' block-text--has-arrow' : '' ?>"
+            href="<?= esc($btn['url'], 'attr') ?>"
+          >
+            <span class="block-text-content"><?= html($btn['label']) ?></span>
+            <?php if (!empty($btn['arrow'])): ?>
+              <span class="cta-arrow" aria-hidden="true"></span>
+            <?php endif ?>
+          </a>
+        <?php else: ?>
+          <span class="risma-side-button<?= !empty($btn['arrow']) ? ' block-text--has-arrow' : '' ?>">
+            <span class="block-text-content"><?= html($btn['label']) ?></span>
+            <?php if (!empty($btn['arrow'])): ?>
+              <span class="cta-arrow" aria-hidden="true"></span>
+            <?php endif ?>
+          </span>
+        <?php endif ?>
+      <?php endforeach ?>
+    </div>
+  <?php endif ?>
   <?php snippet('menu') ?>
 </header>
 
