@@ -195,7 +195,8 @@ body.has-hero:has(> .site-main > .page-layout-hero:last-child) {
   padding-bottom: 0;
 }
 
-body.has-hero .site-main {
+body.has-hero .site-main,
+.site-main:has(> .page-layout:first-child > .layout-column.col-span-6 > .block-image:first-child) {
   padding-top: 0;
 }
 
