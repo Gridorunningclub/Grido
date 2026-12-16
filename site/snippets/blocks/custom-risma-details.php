@@ -1,1 +1,137 @@
-<?php snippet('blocks/custom-corri-details', ['block' => $block]) ?>
+<?php
+$eventTypeField = $block->eventTypeText()->isNotEmpty()
+  ? $block->eventTypeText()
+  : $block->locationText();
+
+$items = [
+  [
+    'key'       => 'title',
+    'tag'       => 'h2',
+    'field'     => $block->titleText(),
+    'isHtml'    => false,
+    'weight'    => $block->titleWeight()->or('bold')->value(),
+    'size'      => $block->titleSize()->isNotEmpty() ? (int) $block->titleSize()->value() : 84,
+    'color'     => $block->titleColor()->or('black')->value(),
+    'bg'        => $block->titleBg()->or('none')->value(),
+    'uppercase' => $block->titleUppercase()->isNotEmpty() ? $block->titleUppercase()->toBool() : true,
+  ],
+  [
+    'key'       => 'date',
+    'tag'       => 'p',
+    'field'     => $block->dateText(),
+    'isHtml'    => false,
+    'weight'    => $block->dateWeight()->or('medium')->value(),
+    'size'      => $block->dateSize()->isNotEmpty() ? (int) $block->dateSize()->value() : 24,
+    'color'     => $block->dateColor()->or('black')->value(),
+    'bg'        => $block->dateBg()->or('none')->value(),
+    'uppercase' => $block->dateUppercase()->toBool(),
+  ],
+  [
+    'key'       => 'group-size',
+    'tag'       => 'p',
+    'field'     => $block->timeText(),
+    'isHtml'    => false,
+    'weight'    => $block->timeWeight()->or('medium')->value(),
+    'size'      => $block->timeSize()->isNotEmpty() ? (int) $block->timeSize()->value() : 24,
+    'color'     => $block->timeColor()->or('black')->value(),
+    'bg'        => $block->timeBg()->or('none')->value(),
+    'uppercase' => $block->timeUppercase()->toBool(),
+  ],
+  [
+    'key'       => 'description',
+    'tag'       => 'div',
+    'field'     => $block->descriptionText(),
+    'isHtml'    => true,
+    'weight'    => $block->descriptionWeight()->or('regular')->value(),
+    'size'      => $block->descriptionSize()->isNotEmpty() ? (int) $block->descriptionSize()->value() : 24,
+    'color'     => $block->descriptionColor()->or('black')->value(),
+    'bg'        => $block->descriptionBg()->or('none')->value(),
+    'uppercase' => $block->descriptionUppercase()->toBool(),
+  ],
+  [
+    'key'       => 'location',
+    'tag'       => 'p',
+    'field'     => $eventTypeField,
+    'isHtml'    => false,
+    'weight'    => $block->eventTypeWeight()->or($block->locationWeight()->or('medium'))->value(),
+    'size'      => $block->eventTypeSize()->isNotEmpty()
+      ? (int) $block->eventTypeSize()->value()
+      : ($block->locationSize()->isNotEmpty() ? (int) $block->locationSize()->value() : 24),
+    'color'     => $block->eventTypeColor()->or($block->locationColor()->or('black'))->value(),
+    'bg'        => $block->eventTypeBg()->or($block->locationBg()->or('none'))->value(),
+    'uppercase' => $block->eventTypeUppercase()->isNotEmpty()
+      ? $block->eventTypeUppercase()->toBool()
+      : $block->locationUppercase()->toBool(),
+  ],
+];
+?>
+<div class="block-corri-details">
+  <?php foreach ($items as $item): ?>
+    <?php if ($item['field']->isNotEmpty()): ?>
+      <?php
+      $classes = [
+        'corri-detail-item',
+        'corri-detail-item--' . $item['key'],
+        'corri-detail-item--' . $item['weight'],
+        'corri-detail-item--color-' . $item['color'],
+        'corri-detail-item--bg-' . $item['bg'],
+      ];
+      if ($item['uppercase']) {
+        $classes[] = 'corri-detail-item--uppercase';
+      }
+      $tag = $item['tag'];
+      ?>
+      <<?= $tag ?> class="<?= esc(implode(' ', $classes), 'attr') ?>" style="font-size: <?= $item['size'] ?>px;">
+        <?= $item['isHtml'] ? $item['field'] : $item['field']->html() ?>
+      </<?= $tag ?>>
+    <?php endif ?>
+  <?php endforeach ?>
+
+  <?php
+  $buttonText = $block->buttonText();
+  if ($buttonText->isNotEmpty()):
+    $buttonStyle = $block->buttonStyle()->or('green-black')->value();
+    $buttonShowArrow = $block->buttonShowArrow()->isNotEmpty() ? $block->buttonShowArrow()->toBool() : true;
+    $buttonLinkedPage = $block->buttonLink()->toPage();
+    $buttonHref = $buttonLinkedPage
+      ? $buttonLinkedPage->url()
+      : ($block->buttonUrl()->isNotEmpty() ? $block->buttonUrl()->value() : null);
+    $isExternal = !$buttonLinkedPage && $buttonHref !== null;
+
+    $btnClasses = [
+      'corri-detail-cta',
+      'block-text',
+      'block-text--bold',
+      'block-text--box',
+      'block-text--box-' . $buttonStyle,
+    ];
+    if ($buttonShowArrow) {
+      $btnClasses[] = 'block-text--has-arrow';
+    }
+    if ($buttonHref !== null) {
+      $btnClasses[] = 'block-text--link';
+    }
+    $btnClassAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $btnClasses));
+  ?>
+    <?php if ($buttonHref !== null): ?>
+      <a
+        href="<?= esc($buttonHref, 'attr') ?>"
+        class="<?= $btnClassAttr ?>"
+        style="font-size: 20px;"
+        <?= $isExternal ? 'target="_blank" rel="noopener noreferrer"' : '' ?>
+      >
+        <span class="block-text-content"><?= $buttonText->html() ?></span>
+        <?php if ($buttonShowArrow): ?>
+          <span class="cta-arrow" aria-hidden="true"></span>
+        <?php endif ?>
+      </a>
+    <?php else: ?>
+      <div class="<?= $btnClassAttr ?>" style="font-size: 20px;">
+        <span class="block-text-content"><?= $buttonText->html() ?></span>
+        <?php if ($buttonShowArrow): ?>
+          <span class="cta-arrow" aria-hidden="true"></span>
+        <?php endif ?>
+      </div>
+    <?php endif ?>
+  <?php endif ?>
+</div>
