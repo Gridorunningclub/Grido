@@ -6,13 +6,15 @@ Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom"
 
 ----
 
-Button1label: Pulsante 1
+Button1label: EVENTI
 
 ----
 
-Button1page:
+Button1url: 
 
-- page://risma-pagina-1
+----
+
+Button1page: - 'page://risma-pagina-1'
 
 ----
 
@@ -20,13 +22,15 @@ Button1arrow: true
 
 ----
 
-Button2label: Pulsante 2
+Button2label: LIBRERIA
 
 ----
 
-Button2page:
+Button2url: 
 
-- page://risma-pagina-2
+----
+
+Button2page: - 'page://risma-pagina-2'
 
 ----
 
@@ -34,13 +38,15 @@ Button2arrow: true
 
 ----
 
-Button3label: Pulsante 3
+Button3label: PRODOTTI
 
 ----
 
-Button3page:
+Button3url: 
 
-- page://risma-pagina-3
+----
+
+Button3page: - 'page://risma-pagina-3'
 
 ----
 

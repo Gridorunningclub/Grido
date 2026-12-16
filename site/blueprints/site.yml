@@ -108,6 +108,56 @@ tabs:
             layout: cards
             help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
 
+  rismaEventi:
+    label: Eventi Risma
+    icon: calendar
+    fields:
+      rismaEvents:
+        label: Eventi Risma
+        type: structure
+        help: Aggiungi o modifica gli eventi della collection "Eventi Risma". Nel frontend verranno ordinati automaticamente dal più vicino alla data di oggi.
+        columns:
+          title:
+            label: Titolo
+          date:
+            label: Data
+          time:
+            label: Orario
+          location:
+            label: Luogo
+        fields:
+          title:
+            label: Titolo
+            type: text
+            required: true
+          date:
+            label: Data
+            type: date
+            display: DD/MM/YYYY
+            required: true
+            width: 1/3
+          time:
+            label: Orario
+            type: time
+            notation: 24
+            display: HH:mm
+            required: true
+            width: 1/3
+          location:
+            label: Luogo
+            type: text
+            required: true
+            placeholder: es. RISMA, San Marino
+            width: 1/3
+          image:
+            label: Immagine di sfondo
+            type: filepicker
+            query: site.images
+            multiple: false
+            max: 1
+            layout: cards
+            help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
+
   negozio:
     label: Negozio
     icon: cart
