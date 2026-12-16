@@ -1865,7 +1865,8 @@ body.is-newsletter-open .newsletter-bar {
 }
 
 .risma-side-button:hover,
-.risma-side-button:focus-visible {
+.risma-side-button:focus-visible,
+.risma-side-button.is-active {
   background-color: var(--color-black);
   color: var(--color-green);
 }

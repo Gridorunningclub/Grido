@@ -7,21 +7,30 @@ $hasHero = $firstLayout
   && $firstLayout->columns()->first()->blocks()->first()->type() === 'custom-hero';
 
 $sideButtons = [];
+$rismaSource = null;
 if ($page->intendedTemplate()->name() === 'risma') {
+  $rismaSource = $page;
+} elseif ($page->parent() && $page->parent()->intendedTemplate()->name() === 'risma') {
+  $rismaSource = $page->parent();
+}
+
+if ($rismaSource) {
   for ($i = 1; $i <= 3; $i++) {
-    $linkedPage = $page->content()->get("button{$i}page")->toPage();
-    $customUrl = $page->content()->get("button{$i}url")->value();
+    $linkedPage = $rismaSource->content()->get("button{$i}page")->toPage();
+    $customUrl = $rismaSource->content()->get("button{$i}url")->value();
     $url = $linkedPage ? $linkedPage->url() : $customUrl;
-    $labelField = $page->content()->get("button{$i}label");
+    $labelField = $rismaSource->content()->get("button{$i}label");
     $label = $labelField->isNotEmpty()
       ? $labelField->value()
       : ($linkedPage ? $linkedPage->title()->value() : "Pulsante {$i}");
-    $arrowField = $page->content()->get("button{$i}arrow");
+    $arrowField = $rismaSource->content()->get("button{$i}arrow");
     $showArrow = $arrowField->isEmpty() ? true : $arrowField->toBool();
+    $isActive = $linkedPage && $linkedPage->id() === $page->id();
     $sideButtons[] = [
       'label' => $label,
       'url' => $url,
       'arrow' => $showArrow,
+      'active' => $isActive,
     ];
   }
 }

@@ -7,8 +7,9 @@
       <?php foreach ($sideButtons as $btn): ?>
         <?php if (!empty($btn['url'])): ?>
           <a
-            class="risma-side-button<?= !empty($btn['arrow']) ? ' block-text--has-arrow' : '' ?>"
+            class="risma-side-button<?= !empty($btn['arrow']) ? ' block-text--has-arrow' : '' ?><?= !empty($btn['active']) ? ' is-active' : '' ?>"
             href="<?= esc($btn['url'], 'attr') ?>"
+            <?= !empty($btn['active']) ? 'aria-current="page"' : '' ?>
           >
             <span class="block-text-content"><?= html($btn['label']) ?></span>
             <?php if (!empty($btn['arrow'])): ?>
