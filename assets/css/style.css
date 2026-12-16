@@ -1813,6 +1813,7 @@ body.is-newsletter-open .newsletter-bar {
   width: max-content;
   min-width: calc(100% + var(--grid-margin));
   height: var(--header-height);
+  margin-top: var(--header-height);
   margin-left: calc(var(--grid-margin) * -1);
   padding-left: var(--grid-margin);
   padding-right: 12px;
