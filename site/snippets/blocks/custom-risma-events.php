@@ -1,7 +1,15 @@
 <?php
 $events = collection('risma-eventi');
+$linkedEventKey = trim($block->linkedEvent()->value() ?? '');
 $showPast = $block->showPast()->toBool();
 $todayStart = strtotime('today 00:00:00');
+
+if ($linkedEventKey !== '') {
+  $events = $events->filter(function ($event) use ($linkedEventKey) {
+    $key = trim($event->title()->value() ?? '') . '|' . trim($event->date()->value() ?? '');
+    return $key === $linkedEventKey;
+  });
+}
 
 if (!$showPast) {
   $events = $events->filter(function ($event) use ($todayStart) {
@@ -14,9 +22,15 @@ if (!$showPast) {
   });
 }
 
-$limit = $block->limit()->isNotEmpty() ? (int) $block->limit()->value() : 0;
-if ($limit > 0) {
-  $events = $events->limit($limit);
+if ($linkedEventKey === '') {
+  $limit = $block->limit()->isNotEmpty() ? (int) $block->limit()->value() : 0;
+  if ($limit > 0) {
+    $events = $events->limit($limit);
+  }
+}
+
+if ($linkedEventKey !== '' && $events->isEmpty()) {
+  return;
 }
 ?>
 <div class="block-corri-events">

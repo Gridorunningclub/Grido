@@ -1,4 +1,43 @@
 <?php
+$linkedEventKey = trim($block->linkedEvent()->value() ?? '');
+$linkedEvent = null;
+
+if ($linkedEventKey !== '') {
+  $todayStart = strtotime('today 00:00:00');
+  foreach ($site->rismaEvents()->toStructure() as $event) {
+    $key = trim($event->title()->value() ?? '') . '|' . trim($event->date()->value() ?? '');
+    if ($key === $linkedEventKey) {
+      $linkedEvent = $event;
+      break;
+    }
+  }
+
+  if (!$linkedEvent) {
+    return;
+  }
+
+  $dateStr = trim($linkedEvent->date()->value() ?? '');
+  $ts = $dateStr !== '' ? strtotime($dateStr . ' 23:59:59') : false;
+  if ($ts === false || $ts < $todayStart) {
+    return;
+  }
+}
+
+$titleField = $block->titleText()->isNotEmpty()
+  ? $block->titleText()
+  : ($linkedEvent ? $linkedEvent->title() : $block->titleText());
+
+$dateField = $block->dateText();
+if ($dateField->isEmpty() && $linkedEvent && $linkedEvent->date()->isNotEmpty()) {
+  $parsedDate = strtotime($linkedEvent->date()->value());
+  $dateField = new Kirby\Content\Field($block->parent(), 'dateText', $parsedDate ? date('d/m/Y', $parsedDate) : $linkedEvent->date()->value());
+}
+
+$timeField = $block->timeText();
+if ($timeField->isEmpty() && $linkedEvent && $linkedEvent->time()->isNotEmpty()) {
+  $timeField = new Kirby\Content\Field($block->parent(), 'timeText', substr($linkedEvent->time()->value(), 0, 5));
+}
+
 $eventTypeField = $block->eventTypeText()->isNotEmpty()
   ? $block->eventTypeText()
   : $block->locationText();
@@ -7,7 +46,7 @@ $items = [
   [
     'key'       => 'title',
     'tag'       => 'h2',
-    'field'     => $block->titleText(),
+    'field'     => $titleField,
     'isHtml'    => false,
     'weight'    => $block->titleWeight()->or('bold')->value(),
     'size'      => $block->titleSize()->isNotEmpty() ? (int) $block->titleSize()->value() : 84,
@@ -18,7 +57,7 @@ $items = [
   [
     'key'       => 'date',
     'tag'       => 'p',
-    'field'     => $block->dateText(),
+    'field'     => $dateField,
     'isHtml'    => false,
     'weight'    => $block->dateWeight()->or('medium')->value(),
     'size'      => $block->dateSize()->isNotEmpty() ? (int) $block->dateSize()->value() : 24,
@@ -29,7 +68,7 @@ $items = [
   [
     'key'       => 'group-size',
     'tag'       => 'p',
-    'field'     => $block->timeText(),
+    'field'     => $timeField,
     'isHtml'    => false,
     'weight'    => $block->timeWeight()->or('medium')->value(),
     'size'      => $block->timeSize()->isNotEmpty() ? (int) $block->timeSize()->value() : 24,
