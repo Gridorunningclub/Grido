@@ -844,7 +844,8 @@ body.is-hero-complete .hero-logo--diff {
   padding-bottom: 64px;
 }
 
-.page-layout:has(> .layout-column > .block-image):has(+ .page-layout .block-circle-letter) {
+.page-layout:has(> .layout-column > .block-image):has(+ .page-layout .block-circle-letter),
+.page-layout:has(> .layout-column > .block-image .image-bar-text):has(+ .page-layout) {
   padding-bottom: var(--grid-margin);
 }
 
