@@ -5,6 +5,7 @@ if ($limit > 0) {
   $books = $books->limit($limit);
 }
 
+$showTitles = $block->showTitles()->isEmpty() ? true : $block->showTitles()->toBool();
 $titleWeight = $block->titleWeight()->or('medium')->value();
 $titleSize = $block->titleSize()->isNotEmpty() ? (int) $block->titleSize()->value() : 16;
 $titleColor = $block->titleColor()->or('black')->value();
@@ -38,7 +39,7 @@ $titleClassAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $titleClass
               <img src="<?= $cover->url() ?>" alt="<?= $bookTitle->html() ?>">
             <?php endif ?>
           </div>
-          <?php if ($bookTitle->isNotEmpty()): ?>
+          <?php if ($showTitles && $bookTitle->isNotEmpty()): ?>
             <p class="<?= $titleClassAttr ?>" style="font-size: <?= $titleSize ?>px;"><?= $bookTitle->html() ?></p>
           <?php endif ?>
           <?php if (!empty($bookUrl)): ?>

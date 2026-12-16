@@ -413,11 +413,13 @@ body.is-hero-complete .hero-logo--diff {
 .page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout .block-negozio-products),
 .page-layout:has(> .layout-column > .block-negozio-products):has(+ .page-layout > .layout-column > .block-text--box),
 .page-layout:has(> .layout-column > .block-text--box):has(+ .page-layout > .layout-column > .block-double-text),
-.page-layout:has(.layout-column > .block-image:nth-of-type(2)):has(+ .page-layout > .layout-column > .block-text--box) {
+.page-layout:has(.layout-column > .block-image:nth-of-type(2)):has(+ .page-layout > .layout-column > .block-text--box),
+.page-layout:has(.layout-column > .block-libreria-risma):has(+ .page-layout > .layout-column > .block-text--box) {
   padding-bottom: 0;
 }
 
-.page-layout:has(.layout-column > .block-image:nth-of-type(2)) + .page-layout:has(> .layout-column > .block-text--box) {
+.page-layout:has(.layout-column > .block-image:nth-of-type(2)) + .page-layout:has(> .layout-column > .block-text--box),
+.page-layout:has(.layout-column > .block-libreria-risma) + .page-layout:has(> .layout-column > .block-text--box) {
   padding-bottom: 64px;
 }
 
@@ -2229,6 +2231,12 @@ body.is-newsletter-open .newsletter-bar {
   row-gap: 32px;
   width: 100%;
 }
+
+.layout-column.col-span-5 .libreria-risma-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.layout-column.col-span-4 .libreria-risma-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.layout-column.col-span-3 .libreria-risma-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.layout-column.col-span-2 .libreria-risma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.layout-column.col-span-1 .libreria-risma-grid { grid-template-columns: 1fr; }
 
 .libreria-book-card {
   display: flex;
