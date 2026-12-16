@@ -1,6 +1,22 @@
 <?php
 $cardImage = $page->cardImage()->toFile();
 $shopPage = $site->find('negozio');
+
+if (!$cardImage && $shopPage && $shopPage->layout()->isNotEmpty()) {
+  foreach ($shopPage->layout()->toLayouts() as $layout) {
+    foreach ($layout->columns() as $column) {
+      foreach ($column->blocks() as $block) {
+        if ($block->type() === 'custom-negozio-products') {
+          $linked = $block->cardProduct()->toPage();
+          if ($linked && $linked->id() === $page->id()) {
+            $cardImage = $block->cardImage()->toFile() ?? $block->backgroundImage()->toFile();
+            break 3;
+          }
+        }
+      }
+    }
+  }
+}
 ?>
 <!doctype html>
 <html lang="it">

@@ -1,0 +1,31 @@
+Title: Maglia zeropeso
+
+----
+
+Price: 70.00 EUR
+
+----
+
+Size: S, M, L, XL
+
+----
+
+Quantity: 15
+
+----
+
+Details: <p>Tessuto tecnico ultraleggero e traspirante. Vestibilità regolare.</p>
+
+----
+
+Description: <p>Maglia zeropeso della collezione esclusiva Grido Running Club pensata per il trail running.</p>
+
+----
+
+Cardimage:
+
+- 'file://jyjuquosj9qfmgfd'
+
+----
+
+Uuid: hhp7y4gldlydsyo8

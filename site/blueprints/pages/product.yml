@@ -49,7 +49,7 @@ tabs:
           cardImage:
             label: Immagine card
             type: filepicker
-            query: model.images
+            query: page.images.add(page.parent.images)
             multiple: false
             max: 1
             layout: cards
