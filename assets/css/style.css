@@ -1773,16 +1773,8 @@ body.is-newsletter-open .newsletter-bar {
   cursor: pointer;
 }
 
-.product-detail-extra {
-  grid-column: 5 / span 2;
-  grid-row: 3;
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
 .product-detail-section {
+  margin-top: 64px;
   display: flex;
   flex-direction: column;
   gap: 6px;

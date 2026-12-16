@@ -115,6 +115,20 @@ $buyUrl = $page->buyUrl()->value();
             <button type="button" class="product-qty-btn" data-qty-inc aria-label="Aumenta quantità">+</button>
           </div>
         </div>
+
+        <?php if ($page->details()->isNotEmpty()): ?>
+          <div class="product-detail-section product-detail-section--details">
+            <h2 class="product-detail-label">Dettagli</h2>
+            <div class="product-detail-copy"><?= $page->details() ?></div>
+          </div>
+        <?php endif ?>
+
+        <?php if ($page->description()->isNotEmpty()): ?>
+          <div class="product-detail-section product-detail-section--description">
+            <h2 class="product-detail-label">Descrizione</h2>
+            <div class="product-detail-copy"><?= $page->description() ?></div>
+          </div>
+        <?php endif ?>
       </div>
 
       <?php if (!empty($buyUrl)): ?>
@@ -135,24 +149,6 @@ $buyUrl = $page->buyUrl()->value();
           <span class="block-text-content"><?= html($buyLabel) ?></span>
           <span class="cta-arrow" aria-hidden="true"></span>
         </button>
-      <?php endif ?>
-
-      <?php if ($page->details()->isNotEmpty() || $page->description()->isNotEmpty()): ?>
-        <div class="layout-column col-span-2 col-start-5 product-detail-extra">
-          <?php if ($page->details()->isNotEmpty()): ?>
-            <div class="product-detail-section">
-              <h2 class="product-detail-label">Dettagli</h2>
-              <div class="product-detail-copy"><?= $page->details() ?></div>
-            </div>
-          <?php endif ?>
-
-          <?php if ($page->description()->isNotEmpty()): ?>
-            <div class="product-detail-section">
-              <h2 class="product-detail-label">Descrizione</h2>
-              <div class="product-detail-copy"><?= $page->description() ?></div>
-            </div>
-          <?php endif ?>
-        </div>
       <?php endif ?>
     </section>
 
