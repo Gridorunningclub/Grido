@@ -16,10 +16,13 @@ if ($linkedEventKey !== '') {
     return;
   }
 
-  $dateStr = trim($linkedEvent->date()->value() ?? '');
-  $ts = $dateStr !== '' ? strtotime($dateStr . ' 23:59:59') : false;
-  if ($ts === false || $ts < $todayStart) {
-    return;
+  $showPast = $block->showPast()->toBool() || !empty($forceShowPast);
+  if (!$showPast) {
+    $dateStr = trim($linkedEvent->date()->value() ?? '');
+    $ts = $dateStr !== '' ? strtotime($dateStr . ' 23:59:59') : false;
+    if ($ts === false || $ts < $todayStart) {
+      return;
+    }
   }
 }
 

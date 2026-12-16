@@ -12,6 +12,11 @@ fields:
     placeholder: Nessun collegamento (sempre visibile)
     width: 1/1
     help: Collega questa scheda a un evento di "Eventi Risma". Quando la data dell'evento è superata (o l'evento viene rimosso), la scheda non comparirà più sul sito. Se lasci vuoti titolo, data o orario qui sotto, verranno presi automaticamente dall'evento collegato.
+  showPast:
+    label: Mostra anche se la data è passata
+    type: toggle
+    default: false
+    width: 1/2
   titleHeading:
     label: Titolo
     type: headline

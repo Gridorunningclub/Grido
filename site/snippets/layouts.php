@@ -39,19 +39,37 @@ $renderSection = function ($layout, array $extraClasses = []) {
 
   $hasRismaCardBlock = false;
   $hasRismaDetailsBlock = false;
-  $renderedColumns = [];
+  $rismaShowPast = false;
 
   foreach ($columns as $column) {
     foreach ($column->blocks() as $block) {
       if ($block->type() === 'custom-risma-events') {
         $hasRismaCardBlock = true;
+        if ($block->showPast()->toBool()) {
+          $rismaShowPast = true;
+        }
       } elseif ($block->type() === 'custom-risma-details') {
         $hasRismaDetailsBlock = true;
+        if ($block->showPast()->toBool()) {
+          $rismaShowPast = true;
+        }
+      }
+    }
+  }
+
+  $renderedColumns = [];
+  foreach ($columns as $column) {
+    $colHtml = '';
+    foreach ($column->blocks() as $block) {
+      if ($rismaShowPast && ($block->type() === 'custom-risma-details' || $block->type() === 'custom-risma-events')) {
+        $colHtml .= snippet('blocks/' . $block->type(), ['block' => $block, 'forceShowPast' => true], true);
+      } else {
+        $colHtml .= (string) $block;
       }
     }
     $renderedColumns[] = [
       'span' => $column->span(6),
-      'html' => (string) $column->blocks(),
+      'html' => $colHtml,
     ];
   }
 
