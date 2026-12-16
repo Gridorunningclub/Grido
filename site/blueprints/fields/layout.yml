@@ -52,8 +52,9 @@ fieldsets:
   - custom-circle-letter
   - custom-collective-members
   - custom-corri-events
-  - custom-risma-events
   - custom-corri-details
+  - custom-risma-events
+  - custom-risma-details
   - custom-negozio-products
   - custom-negozio-cards
   - custom-button
