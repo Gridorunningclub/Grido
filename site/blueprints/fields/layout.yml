@@ -55,6 +55,7 @@ fieldsets:
   - custom-corri-details
   - custom-risma-events
   - custom-risma-details
+  - custom-libreria-risma
   - custom-negozio-products
   - custom-negozio-cards
   - custom-button

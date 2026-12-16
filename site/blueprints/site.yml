@@ -158,6 +158,40 @@ tabs:
             layout: cards
             help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
 
+  libreriaRisma:
+    label: Libreria Risma
+    icon: book
+    fields:
+      libreriaRisma:
+        label: Archivio Libreria Risma
+        type: structure
+        help: Aggiungi o modifica i libri disponibili nell'archivio "Libreria Risma". Ogni libro ha una card larga 1 colonna e alta 317 px con la casella di testo del titolo modificabile.
+        columns:
+          title:
+            label: Titolo libro
+          image:
+            label: Copertina
+        fields:
+          title:
+            label: Titolo del libro
+            type: text
+            required: true
+            placeholder: Inserisci il titolo del libro
+            width: 1/2
+          url:
+            label: Link esterno (opzionale)
+            type: url
+            placeholder: https://...
+            width: 1/2
+          image:
+            label: Immagine copertina (1 colonna × 317 px)
+            type: filepicker
+            query: site.index.images.add(site.images)
+            multiple: false
+            max: 1
+            layout: cards
+            help: Copertina mostrata nella card alta 317 px. Se vuota, viene mostrato uno sfondo grigio temporaneo.
+
   negozio:
     label: Negozio
     icon: cart

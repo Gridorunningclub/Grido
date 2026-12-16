@@ -2,7 +2,7 @@ Title: LIBRERIA
 
 ----
 
-Layout: []
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"text":"<p>A risma è possibile trovare una selezione di libri a cura di @edicola_518.<br>Tra i titoli disponibili, anche le pubblicazioni di @Emergenze_Publisching, la casa editrice di Edicola 518.</p>","weight":"medium","size":"40","boxstyle":"none","showarrow":"false","linkpage":[]},"id":"cd0a9c4c-8a53-445d-8d68-8dad36ff8d37","isHidden":false,"type":"custom-text"}],"id":"673f6c06-3d95-4d9a-886b-6eb67b7de364","width":"1/1"}],"id":"0fd1b44d-3b9a-45ed-8e21-386886eddc58"},{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"limit":"","titleweight":"medium","titlesize":"16","titlecolor":"black","titleuppercase":"false"},"id":"l1i2b3r4-5e6r-7i8a-9r0i-1s2m3a4a5r6c","isHidden":false,"type":"custom-libreria-risma"}],"id":"l1c1o2l3-4a5b-6c7d-8e9f-0a1b2c3d4e5f","width":"1/1"}],"id":"l0l1a2y3-4o5u-6t7l-8i9b-0r1e2r3i4a5r"}]
 
 ----
 
