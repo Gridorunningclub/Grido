@@ -33,7 +33,7 @@ if (!$cardImage && $shopPage && $shopPage->layout()->isNotEmpty()) {
 
   <main class="site-main">
     <section class="page-layout page-layout--bg-white grid product-detail">
-      <div class="layout-column col-span-3">
+      <div class="layout-column col-span-2 col-start-3 product-detail-media-col">
         <div class="product-detail-media">
           <?php if ($cardImage): ?>
             <img src="<?= $cardImage->url() ?>" alt="<?= $page->title()->html() ?>">
@@ -41,7 +41,7 @@ if (!$cardImage && $shopPage && $shopPage->layout()->isNotEmpty()) {
         </div>
       </div>
 
-      <div class="layout-column col-span-3 product-detail-info">
+      <div class="layout-column col-span-2 col-start-5 product-detail-info">
         <h1 class="product-detail-title"><?= $page->title()->html() ?></h1>
 
         <?php if ($page->price()->isNotEmpty()): ?>
