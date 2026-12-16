@@ -7,22 +7,57 @@ tabs:
     columns:
       - width: 2/3
         fields:
+          collectionLabel:
+            label: Etichetta collezione (colonna sinistra)
+            type: text
+            default: Grido collection
+            placeholder: Grido collection
+            width: 1/2
+          productTitle:
+            label: Titolo prodotto (colonna sinistra)
+            type: text
+            placeholder: Lascia vuoto per usare il titolo della pagina
+            width: 1/2
           price:
             label: Prezzo
             type: text
-            placeholder: es. 45,00 €
+            placeholder: es. 70.00 EUR
+            width: 1/3
+          sizesLabel:
+            label: Etichetta taglie (colonna destra)
+            type: text
+            default: Taglie
+            placeholder: Taglie
             width: 1/3
           size:
-            label: Taglia
+            label: Taglie (cerchi 37px, separate da virgola)
             type: text
-            placeholder: es. S, M, L, XL
+            default: S, M, L
+            placeholder: es. S, M, L
+            width: 1/3
+          quantityLabel:
+            label: Etichetta quantità (colonna destra)
+            type: text
+            default: Quantità
+            placeholder: Quantità
             width: 1/3
           quantity:
-            label: Quantità
+            label: Quantità disponibile
             type: number
             min: 0
             default: 1
             width: 1/3
+          buyLabel:
+            label: Testo pulsante acquisto
+            type: text
+            default: ACQUISTA
+            placeholder: ACQUISTA
+            width: 1/3
+          buyUrl:
+            label: Link pulsante acquisto (opzionale)
+            type: url
+            placeholder: https://...
+            width: 1/1
           details:
             label: Dettagli
             type: writer
@@ -47,13 +82,20 @@ tabs:
       - width: 1/3
         fields:
           cardImage:
-            label: Immagine card
+            label: Immagine principale / card
             type: filepicker
             query: page.images.add(page.parent.images)
             multiple: false
             max: 1
             layout: cards
-            help: Immagine mostrata nella card della collection "negozio". Se vuota, viene mostrato uno sfondo grigio temporaneo.
+            help: Immagine centrale del prodotto e della card nella pagina negozio.
+          galleryImages:
+            label: Immagini galleria (64 × 91 px)
+            type: filepicker
+            query: page.images.add(page.parent.images)
+            multiple: true
+            layout: cards
+            help: Miniature mostrate 96 px sotto il prezzo nella colonna sinistra.
 
   media:
     label: File

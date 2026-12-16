@@ -1,5 +1,6 @@
 <?php
 $cardImage = $page->cardImage()->toFile();
+$galleryImages = $page->galleryImages()->toFiles();
 $shopPage = $site->find('negozio');
 
 if (!$cardImage && $shopPage && $shopPage->layout()->isNotEmpty()) {
@@ -17,16 +18,34 @@ if (!$cardImage && $shopPage && $shopPage->layout()->isNotEmpty()) {
     }
   }
 }
+
+if (!$cardImage && $galleryImages->isNotEmpty()) {
+  $cardImage = $galleryImages->first();
+}
+
+$collectionLabel = $page->collectionLabel()->or('Grido collection')->value();
+$productTitle = $page->productTitle()->or($page->title())->value();
+$sizesLabel = $page->sizesLabel()->or('Taglie')->value();
+$rawSizes = $page->size()->or('S, M, L')->value();
+$sizes = array_values(array_filter(array_map('trim', explode(',', $rawSizes))));
+if (empty($sizes)) {
+  $sizes = ['S', 'M', 'L'];
+}
+$quantityLabel = $page->quantityLabel()->or('Quantità')->value();
+$maxQuantity = $page->quantity()->isNotEmpty() ? max(0, (int) $page->quantity()->value()) : 1;
+$buyLabel = $page->buyLabel()->or('ACQUISTA')->value();
+$buyUrl = $page->buyUrl()->value();
 ?>
 <!doctype html>
 <html lang="it">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= $page->title()->html() ?> | <?= $site->title()->html() ?></title>
+  <title><?= html($productTitle) ?> | <?= $site->title()->html() ?></title>
   <?= css(['assets/css/tokens.css', 'assets/css/grid.css', 'assets/css/style.css']) ?>
   <?= js('assets/js/logo-footer.js', ['defer' => true]) ?>
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
+  <?= js('assets/js/product-detail.js', ['defer' => true]) ?>
 </head>
 <body>
   <?php snippet('header', [
@@ -36,51 +55,105 @@ if (!$cardImage && $shopPage && $shopPage->layout()->isNotEmpty()) {
 
   <main class="site-main">
     <section class="page-layout page-layout--bg-white grid product-detail">
-      <div class="layout-column col-span-2 col-start-3 product-detail-media-col">
-        <div class="product-detail-media">
-          <?php if ($cardImage): ?>
-            <img src="<?= $cardImage->url() ?>" alt="<?= $page->title()->html() ?>">
-          <?php endif ?>
-        </div>
-      </div>
-
-      <div class="layout-column col-span-2 col-start-5 product-detail-info">
-        <h1 class="product-detail-title"><?= $page->title()->html() ?></h1>
+      <div class="layout-column col-span-2 col-start-1 product-detail-left">
+        <p class="product-detail-collection"><?= html($collectionLabel) ?></p>
+        <h1 class="product-detail-title"><?= html($productTitle) ?></h1>
 
         <?php if ($page->price()->isNotEmpty()): ?>
           <p class="product-detail-price"><?= $page->price()->html() ?></p>
         <?php endif ?>
 
-        <dl class="product-detail-meta">
-          <?php if ($page->size()->isNotEmpty()): ?>
-            <div class="product-detail-meta-row">
-              <dt>Taglia</dt>
-              <dd><?= $page->size()->html() ?></dd>
-            </div>
-          <?php endif ?>
-
-          <?php if ($page->quantity()->isNotEmpty()): ?>
-            <div class="product-detail-meta-row">
-              <dt>Quantità</dt>
-              <dd><?= $page->quantity()->html() ?></dd>
-            </div>
-          <?php endif ?>
-        </dl>
-
-        <?php if ($page->details()->isNotEmpty()): ?>
-          <div class="product-detail-section">
-            <h2 class="product-detail-label">Dettagli</h2>
-            <div class="product-detail-copy"><?= $page->details() ?></div>
-          </div>
-        <?php endif ?>
-
-        <?php if ($page->description()->isNotEmpty()): ?>
-          <div class="product-detail-section">
-            <h2 class="product-detail-label">Descrizione</h2>
-            <div class="product-detail-copy"><?= $page->description() ?></div>
+        <?php if ($galleryImages->isNotEmpty()): ?>
+          <div class="product-detail-thumbs" aria-label="Galleria immagini prodotto">
+            <?php foreach ($galleryImages as $thumb): ?>
+              <button
+                type="button"
+                class="product-detail-thumb"
+                data-product-thumb
+                data-src="<?= esc($thumb->url(), 'attr') ?>"
+                aria-label="<?= html($productTitle) ?>"
+              >
+                <img src="<?= $thumb->url() ?>" alt="<?= html($productTitle) ?>">
+              </button>
+            <?php endforeach ?>
           </div>
         <?php endif ?>
       </div>
+
+      <div class="layout-column col-span-2 col-start-3 product-detail-media-col">
+        <div class="product-detail-media">
+          <?php if ($cardImage): ?>
+            <img
+              src="<?= $cardImage->url() ?>"
+              alt="<?= html($productTitle) ?>"
+              data-product-main-image
+            >
+          <?php endif ?>
+        </div>
+      </div>
+
+      <div class="layout-column col-span-2 col-start-5 product-detail-info">
+        <div class="product-detail-sizes-block">
+          <p class="product-detail-sizes-label"><?= html($sizesLabel) ?></p>
+          <div class="product-detail-sizes" role="radiogroup" aria-label="<?= html($sizesLabel) ?>">
+            <?php foreach ($sizes as $index => $sizeOption): ?>
+              <button
+                type="button"
+                class="product-size-circle<?= $index === 0 ? ' is-selected' : '' ?>"
+                data-product-size
+                aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>"
+              ><?= html($sizeOption) ?></button>
+            <?php endforeach ?>
+          </div>
+        </div>
+
+        <div class="product-detail-quantity-block" data-product-quantity data-max="<?= $maxQuantity ?>">
+          <p class="product-detail-quantity-label"><?= html($quantityLabel) ?></p>
+          <div class="product-detail-quantity-control">
+            <button type="button" class="product-qty-btn" data-qty-dec aria-label="Diminuisci quantità">&minus;</button>
+            <span class="product-qty-value" data-qty-value><?= $maxQuantity > 0 ? 1 : 0 ?></span>
+            <button type="button" class="product-qty-btn" data-qty-inc aria-label="Aumenta quantità">+</button>
+          </div>
+        </div>
+      </div>
+
+      <?php if (!empty($buyUrl)): ?>
+        <a
+          class="block-text block-text--bold block-text--box block-text--box-green-black block-text--has-arrow block-text--link product-detail-buy"
+          href="<?= esc($buyUrl, 'attr') ?>"
+          style="font-size: 20px;"
+        >
+          <span class="block-text-content"><?= html($buyLabel) ?></span>
+          <span class="cta-arrow" aria-hidden="true"></span>
+        </a>
+      <?php else: ?>
+        <button
+          type="button"
+          class="block-text block-text--bold block-text--box block-text--box-green-black block-text--has-arrow block-text--link product-detail-buy"
+          style="font-size: 20px;"
+        >
+          <span class="block-text-content"><?= html($buyLabel) ?></span>
+          <span class="cta-arrow" aria-hidden="true"></span>
+        </button>
+      <?php endif ?>
+
+      <?php if ($page->details()->isNotEmpty() || $page->description()->isNotEmpty()): ?>
+        <div class="layout-column col-span-2 col-start-5 product-detail-extra">
+          <?php if ($page->details()->isNotEmpty()): ?>
+            <div class="product-detail-section">
+              <h2 class="product-detail-label">Dettagli</h2>
+              <div class="product-detail-copy"><?= $page->details() ?></div>
+            </div>
+          <?php endif ?>
+
+          <?php if ($page->description()->isNotEmpty()): ?>
+            <div class="product-detail-section">
+              <h2 class="product-detail-label">Descrizione</h2>
+              <div class="product-detail-copy"><?= $page->description() ?></div>
+            </div>
+          <?php endif ?>
+        </div>
+      <?php endif ?>
     </section>
 
     <?php snippet('footer') ?>
