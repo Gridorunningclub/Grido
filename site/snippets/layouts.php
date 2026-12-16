@@ -37,11 +37,38 @@ $renderSection = function ($layout, array $extraClasses = []) {
     $layoutClasses[] = 'page-layout--gap-bottom';
   }
 
+  $hasRismaCardBlock = false;
+  $hasRismaDetailsBlock = false;
+  $renderedColumns = [];
+
+  foreach ($columns as $column) {
+    foreach ($column->blocks() as $block) {
+      if ($block->type() === 'custom-risma-events') {
+        $hasRismaCardBlock = true;
+      } elseif ($block->type() === 'custom-risma-details') {
+        $hasRismaDetailsBlock = true;
+      }
+    }
+    $renderedColumns[] = [
+      'span' => $column->span(6),
+      'html' => (string) $column->blocks(),
+    ];
+  }
+
+  if ($hasRismaCardBlock && $hasRismaDetailsBlock) {
+    $combinedHtml = implode('', array_column($renderedColumns, 'html'));
+    $hasVisibleCard = str_contains($combinedHtml, 'corri-event-card');
+    $hasVisibleDetails = str_contains($combinedHtml, 'block-corri-details--risma');
+    if (!$hasVisibleCard || !$hasVisibleDetails) {
+      return;
+    }
+  }
+
   $classAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $layoutClasses));
   echo '<section' . $sectionId . ' class="' . $classAttr . '">';
-  foreach ($columns as $column) {
-    echo '<div class="layout-column col-span-' . $column->span(6) . '">';
-    echo $column->blocks();
+  foreach ($renderedColumns as $col) {
+    echo '<div class="layout-column col-span-' . $col['span'] . '">';
+    echo $col['html'];
     echo '</div>';
   }
   echo '</section>';
