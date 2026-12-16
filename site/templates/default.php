@@ -8,10 +8,12 @@ $hasHero = $firstLayout
 
 $sideButtons = [];
 $rismaSource = null;
+$isRismaSubpage = false;
 if ($page->intendedTemplate()->name() === 'risma') {
   $rismaSource = $page;
 } elseif ($page->parent() && $page->parent()->intendedTemplate()->name() === 'risma') {
   $rismaSource = $page->parent();
+  $isRismaSubpage = true;
 }
 
 if ($rismaSource) {
@@ -49,7 +51,16 @@ if ($rismaSource) {
   <?php endif ?>
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
 </head>
-<body<?= $hasHero ? ' class="has-hero"' : '' ?>>
+<?php
+$bodyClasses = [];
+if ($hasHero) {
+  $bodyClasses[] = 'has-hero';
+}
+if ($isRismaSubpage) {
+  $bodyClasses[] = 'is-risma-subpage';
+}
+?>
+<body<?= !empty($bodyClasses) ? ' class="' . implode(' ', $bodyClasses) . '"' : '' ?>>
   <?php snippet('header', ['hasHero' => $hasHero, 'sideButtons' => $sideButtons]) ?>
 
   <main class="site-main">

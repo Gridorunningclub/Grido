@@ -197,8 +197,12 @@ body.has-hero:has(> .site-main > .page-layout-hero:last-child) {
 }
 
 body.has-hero .site-main,
-.site-main:has(> .page-layout:first-child > .layout-column.col-span-6 > .block-image:first-child) {
+body:not(.is-risma-subpage) .site-main:has(> .page-layout:first-child > .layout-column.col-span-6 > .block-image:first-child) {
   padding-top: 0;
+}
+
+body.is-risma-subpage .site-main {
+  padding-top: calc((var(--header-height) * 4) + 64px);
 }
 
 .site-main {
