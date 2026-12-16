@@ -1554,7 +1554,7 @@ body.is-newsletter-open .newsletter-bar {
    ========================================================================== */
 
 .product-detail {
-  padding-top: 32px;
+  padding-top: calc(64px - var(--grid-gutter));
 }
 
 .product-detail-media-col {
