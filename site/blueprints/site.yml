@@ -16,6 +16,13 @@ tabs:
         create: product
         info: "{{ page.price }}"
         help: Pagine dedicate ai singoli prodotti del negozio (clicca per modificare o aprire l'anteprima).
+      rismaPages:
+        label: Pagine pulsanti (Risma)
+        type: pagelist
+        parent: site.find("risma")
+        templates: default
+        create: default
+        help: Pagine collegate ai 3 pulsanti laterali della pagina Risma.
 
   menu:
     label: Menu

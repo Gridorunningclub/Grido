@@ -78,6 +78,17 @@ tabs:
         type: toggle
         default: true
         width: 1/1
+      rismaSubpagesHeadline:
+        label: Pagine collegate ai 3 pulsanti
+        type: headline
+        numbered: false
+      rismaSubpages:
+        label: Pagine interne di Risma
+        type: pagelist
+        templates:
+          - default
+        create: default
+        help: Clicca su una pagina per modificarne titolo, URL e contenuti. Puoi rinominarle liberamente.
 
   media:
     label: Media e Sottopagine

@@ -9,11 +9,14 @@ $hasHero = $firstLayout
 $sideButtons = [];
 if ($page->intendedTemplate()->name() === 'risma') {
   for ($i = 1; $i <= 3; $i++) {
-    $label = $page->content()->get("button{$i}Label")->or("Pulsante {$i}")->value();
-    $linkedPage = $page->content()->get("button{$i}Page")->toPage();
-    $customUrl = $page->content()->get("button{$i}Url")->value();
+    $linkedPage = $page->content()->get("button{$i}page")->toPage();
+    $customUrl = $page->content()->get("button{$i}url")->value();
     $url = $linkedPage ? $linkedPage->url() : $customUrl;
-    $arrowField = $page->content()->get("button{$i}Arrow");
+    $labelField = $page->content()->get("button{$i}label");
+    $label = $labelField->isNotEmpty()
+      ? $labelField->value()
+      : ($linkedPage ? $linkedPage->title()->value() : "Pulsante {$i}");
+    $arrowField = $page->content()->get("button{$i}arrow");
     $showArrow = $arrowField->isEmpty() ? true : $arrowField->toBool();
     $sideButtons[] = [
       'label' => $label,
