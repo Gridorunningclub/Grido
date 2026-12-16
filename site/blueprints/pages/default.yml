@@ -21,4 +21,6 @@ tabs:
           pages:
             label: Sottopagine
             type: pagelist
-            templates: default
+            templates:
+              - default
+              - product

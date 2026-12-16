@@ -8,6 +8,14 @@ tabs:
       pages:
         label: Pagine del sito
         type: pagelist
+      productPages:
+        label: Pagine acquisto prodotti (Negozio)
+        type: pagelist
+        parent: site.find("negozio")
+        templates: product
+        create: product
+        info: "{{ page.price }}"
+        help: Pagine dedicate ai singoli prodotti del negozio (clicca per modificare o aprire l'anteprima).
 
   menu:
     label: Menu
