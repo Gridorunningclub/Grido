@@ -2104,6 +2104,19 @@ body.is-newsletter-open .newsletter-bar {
   text-box-edge: cap alphabetic;
 }
 
+.block-corri-details--risma .corri-detail-item--location {
+  grid-column: 4 / span 1;
+  grid-row: 2;
+  align-self: center;
+  line-height: 1.1;
+  margin-bottom: 64px;
+  text-box-trim: none;
+}
+
+.block-corri-details--risma .corri-detail-item--description {
+  grid-column: 1 / -1;
+}
+
 .corri-detail-item--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
 .corri-detail-item--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
 .corri-detail-item--bold    { font-weight: var(--font-weight-bold); font-variation-settings: 'wght' 700, 'slnt' 0; }

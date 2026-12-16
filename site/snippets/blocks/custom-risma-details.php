@@ -65,7 +65,7 @@ $items = [
   ],
 ];
 ?>
-<div class="block-corri-details">
+<div class="block-corri-details block-corri-details--risma">
   <?php foreach ($items as $item): ?>
     <?php if ($item['field']->isNotEmpty()): ?>
       <?php
