@@ -79,6 +79,70 @@ tabs:
               - italic
               - link
             placeholder: Descrizione completa del prodotto...
+          typographyHeadline:
+            label: Dimensioni testo (pagina di acquisto)
+            type: headline
+            numbered: false
+          collectionSize:
+            extends: fields/font-size
+            label: Corpo "Grido collection"
+            default: "40"
+            width: 1/3
+          titleSize:
+            extends: fields/font-size
+            label: Corpo titolo prodotto
+            default: "24"
+            width: 1/3
+          priceSize:
+            extends: fields/font-size
+            label: Corpo prezzo
+            default: "24"
+            width: 1/3
+          sizesLabelSize:
+            extends: fields/font-size
+            label: Corpo etichetta "Taglie"
+            default: "24"
+            width: 1/3
+          sizeCircleFontSize:
+            extends: fields/font-size
+            label: Corpo lettere taglie (cerchi)
+            default: "16"
+            width: 1/3
+          quantityLabelSize:
+            extends: fields/font-size
+            label: Corpo etichetta "Quantità"
+            default: "24"
+            width: 1/3
+          quantityValueSize:
+            extends: fields/font-size
+            label: Corpo valore quantità (- 1 +)
+            default: "20"
+            width: 1/3
+          detailsLabelSize:
+            extends: fields/font-size
+            label: Corpo titolo "Dettagli"
+            default: "16"
+            width: 1/3
+          detailsTextSize:
+            extends: fields/font-size
+            label: Corpo testo "Dettagli"
+            default: "16"
+            width: 1/3
+          descriptionLabelSize:
+            extends: fields/font-size
+            label: Corpo titolo "Descrizione"
+            default: "16"
+            width: 1/3
+          descriptionTextSize:
+            extends: fields/font-size
+            label: Corpo testo "Descrizione"
+            default: "16"
+            width: 1/3
+          buySize:
+            extends: fields/font-size
+            label: Corpo pulsante "ACQUISTA"
+            default: "20"
+            width: 1/3
       - width: 1/3
         fields:
           cardImage:
