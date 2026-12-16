@@ -1,0 +1,31 @@
+Title: Felpa zerosforzo
+
+----
+
+Price: 90.00 EUR
+
+----
+
+Size: S, M, L
+
+----
+
+Quantity: 10
+
+----
+
+Details: <p>Cotone pesante spazzolato, vestibilità rilassata. Progettata dal collettivo Grido.</p>
+
+----
+
+Description: <p>Felpa zerosforzo della collezione esclusiva Grido Running Club pensata per il dopo corsa e il tempo libero.</p>
+
+----
+
+Cardimage:
+
+- 'file://7zutwwvjgq3kehwo'
+
+----
+
+Uuid: felpazerosforzo01
