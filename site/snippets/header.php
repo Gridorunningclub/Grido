@@ -1,4 +1,7 @@
 <header class="site-header grid">
+  <?php if (!empty($backLink)): ?>
+    <a class="product-detail-back" href="<?= $backLink['url'] ?>">&larr; <?= html($backLink['label']) ?></a>
+  <?php endif ?>
   <?php snippet('menu') ?>
 </header>
 

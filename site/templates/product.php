@@ -29,7 +29,10 @@ if (!$cardImage && $shopPage && $shopPage->layout()->isNotEmpty()) {
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
 </head>
 <body>
-  <?php snippet('header', ['hasHero' => false]) ?>
+  <?php snippet('header', [
+    'hasHero' => false,
+    'backLink' => $shopPage ? ['url' => $shopPage->url(), 'label' => 'Torna al negozio'] : null,
+  ]) ?>
 
   <main class="site-main">
     <section class="page-layout page-layout--bg-white grid product-detail">
@@ -76,10 +79,6 @@ if (!$cardImage && $shopPage && $shopPage->layout()->isNotEmpty()) {
             <h2 class="product-detail-label">Descrizione</h2>
             <div class="product-detail-copy"><?= $page->description() ?></div>
           </div>
-        <?php endif ?>
-
-        <?php if ($shopPage): ?>
-          <a class="product-detail-back" href="<?= $shopPage->url() ?>">&larr; Torna al negozio</a>
         <?php endif ?>
       </div>
     </section>
