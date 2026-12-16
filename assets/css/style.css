@@ -1633,17 +1633,16 @@ body.is-newsletter-open .newsletter-bar {
 
 .product-detail-media {
   width: 100%;
+  aspect-ratio: 64 / 91;
   background-color: #D9D9D9;
   overflow: hidden;
 }
 
-.product-detail-media:empty {
-  aspect-ratio: 4 / 5;
-}
-
 .product-detail-media img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   display: block;
 }
 
