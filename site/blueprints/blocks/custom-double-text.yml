@@ -1,6 +1,13 @@
 name: Doppio Testo
 icon: text
 fields:
+  linkedProduct:
+    label: Prodotto collegato (collection "negozio")
+    type: pagepicker
+    query: site.find('negozio').children.filterBy('intendedTemplate', 'product')
+    multiple: false
+    max: 1
+    help: Opzionale. Se collegato a un prodotto (o inserito sotto un blocco "Prodotti Negozio"), titolo e prezzo vengono letti automaticamente dalla scheda del prodotto.
   text1Heading:
     label: Casella di testo 1
     type: headline

@@ -2,8 +2,9 @@
 /** @var Kirby\Cms\Layouts $layouts */
 $items = array_values($layouts->data());
 $total = count($items);
+$lastNegozioProduct = null;
 
-$renderSection = function ($layout, array $extraClasses = []) {
+$renderSection = function ($layout, array $extraClasses = []) use (&$lastNegozioProduct) {
   $bg = $layout->attrs()->background()->or('white')->value();
   $sectionId = $layout->attrs()->id()->isNotEmpty()
     ? ' id="' . esc($layout->attrs()->id()->value(), 'attr') . '"'
@@ -45,6 +46,12 @@ $renderSection = function ($layout, array $extraClasses = []) {
 
   foreach ($columns as $column) {
     foreach ($column->blocks() as $block) {
+      if ($block->type() === 'custom-negozio-products') {
+        $cardProd = $block->cardProduct()->toPage();
+        if ($cardProd) {
+          $lastNegozioProduct = $cardProd;
+        }
+      }
       if ($block->type() === 'custom-risma-events') {
         $hasRismaCardBlock = true;
         if ($block->showPast()->toBool()) {
@@ -82,6 +89,8 @@ $renderSection = function ($layout, array $extraClasses = []) {
           $params['forceLinkedEvent'] = $rismaCardLinkedEvent;
         }
         $colHtml .= snippet('blocks/' . $block->type(), $params, true);
+      } elseif ($block->type() === 'custom-double-text' && $lastNegozioProduct) {
+        $colHtml .= snippet('blocks/custom-double-text', ['block' => $block, 'inferredProduct' => $lastNegozioProduct], true);
       } else {
         $colHtml .= (string) $block;
       }

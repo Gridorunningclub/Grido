@@ -1,7 +1,17 @@
 <?php
+$linkedProduct = $block->linkedProduct()->toPage() ?? ($inferredProduct ?? null);
+
+$text1Html = $linkedProduct
+  ? '<p>' . $linkedProduct->productTitle()->or($linkedProduct->title())->html() . '</p>'
+  : (string) $block->text1();
+
+$text2Html = $linkedProduct
+  ? ($linkedProduct->price()->isNotEmpty() ? '<p>' . $linkedProduct->price()->html() . '</p>' : '')
+  : (string) $block->text2();
+
 $boxes = [
   [
-    'field'     => $block->text1(),
+    'html'      => $text1Html,
     'weight'    => $block->weight1()->or('medium')->value(),
     'size'      => $block->size1()->isNotEmpty() ? (int) $block->size1()->value() : 40,
     'color'     => $block->color1()->or('black')->value(),
@@ -9,7 +19,7 @@ $boxes = [
     'uppercase' => $block->uppercase1()->toBool(),
   ],
   [
-    'field'     => $block->text2(),
+    'html'      => $text2Html,
     'weight'    => $block->weight2()->or('regular')->value(),
     'size'      => $block->size2()->isNotEmpty() ? (int) $block->size2()->value() : 24,
     'color'     => $block->color2()->or('black')->value(),
@@ -20,7 +30,7 @@ $boxes = [
 ?>
 <div class="block-double-text">
   <?php foreach ($boxes as $box): ?>
-    <?php if ($box['field']->isNotEmpty()): ?>
+    <?php if (trim($box['html']) !== ''): ?>
       <?php
       $classes = [
         'double-text-item',
@@ -36,7 +46,7 @@ $boxes = [
       }
       ?>
       <div class="<?= esc(implode(' ', $classes), 'attr') ?>" style="font-size: <?= $box['size'] ?>px;">
-        <?= $box['field'] ?>
+        <?= $box['html'] ?>
       </div>
     <?php endif ?>
   <?php endforeach ?>
