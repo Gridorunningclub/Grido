@@ -19,17 +19,22 @@ if ($limit > 0) {
   $events = $events->limit($limit);
 }
 ?>
+<?php
+$corriPage = $page->isHomePage() ? $site->find('corri') : null;
+$cardTag = $corriPage ? 'a' : 'article';
+$cardHrefAttr = $corriPage ? ' href="' . esc($corriPage->url(), 'attr') . '"' : '';
+?>
 <div class="block-corri-events">
   <?php if ($events->isNotEmpty()): ?>
     <?php $isSingle = $events->count() === 1; ?>
     <div class="corri-events-grid<?= $isSingle ? ' corri-events-grid--single' : '' ?>">
       <?php foreach ($events as $event): ?>
         <?php $bgImage = $event->image()->toFile(); ?>
-        <article class="corri-event-card col-span-2" aria-label="<?= $event->title()->html() ?>">
+        <<?= $cardTag ?><?= $cardHrefAttr ?> class="corri-event-card col-span-2" aria-label="<?= $event->title()->html() ?>">
           <?php if ($bgImage): ?>
             <img class="corri-event-card-bg" src="<?= $bgImage->url() ?>" alt="<?= $event->title()->html() ?>">
           <?php endif ?>
-        </article>
+        </<?= $cardTag ?>>
       <?php endforeach ?>
     </div>
   <?php else: ?>
