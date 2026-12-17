@@ -80,69 +80,129 @@ tabs:
               - link
             placeholder: Descrizione completa del prodotto...
           typographyHeadline:
-            label: Dimensioni testo (pagina di acquisto)
+            label: Dimensioni e pesi testo (pagina di acquisto)
             type: headline
             numbered: false
           collectionSize:
             extends: fields/font-size
             label: Corpo "Grido collection"
             default: "40"
-            width: 1/3
+            width: 1/2
+          collectionWeight:
+            extends: fields/font-weight
+            label: Peso "Grido collection"
+            default: medium
+            width: 1/2
           titleSize:
             extends: fields/font-size
             label: Corpo titolo prodotto
             default: "24"
-            width: 1/3
+            width: 1/2
+          titleWeight:
+            extends: fields/font-weight
+            label: Peso titolo prodotto
+            default: medium
+            width: 1/2
           priceSize:
             extends: fields/font-size
             label: Corpo prezzo
             default: "24"
-            width: 1/3
+            width: 1/2
+          priceWeight:
+            extends: fields/font-weight
+            label: Peso prezzo
+            default: medium
+            width: 1/2
           sizesLabelSize:
             extends: fields/font-size
             label: Corpo etichetta "Taglie"
             default: "24"
-            width: 1/3
+            width: 1/2
+          sizesLabelWeight:
+            extends: fields/font-weight
+            label: Peso etichetta "Taglie"
+            default: medium
+            width: 1/2
           sizeCircleFontSize:
             extends: fields/font-size
             label: Corpo lettere taglie (cerchi)
             default: "16"
-            width: 1/3
+            width: 1/2
+          sizeCircleFontWeight:
+            extends: fields/font-weight
+            label: Peso lettere taglie (cerchi)
+            default: medium
+            width: 1/2
           quantityLabelSize:
             extends: fields/font-size
             label: Corpo etichetta "Quantità"
             default: "24"
-            width: 1/3
+            width: 1/2
+          quantityLabelWeight:
+            extends: fields/font-weight
+            label: Peso etichetta "Quantità"
+            default: medium
+            width: 1/2
           quantityValueSize:
             extends: fields/font-size
             label: Corpo valore quantità (- 1 +)
             default: "20"
-            width: 1/3
+            width: 1/2
+          quantityValueWeight:
+            extends: fields/font-weight
+            label: Peso valore quantità (- 1 +)
+            default: medium
+            width: 1/2
           detailsLabelSize:
             extends: fields/font-size
             label: Corpo titolo "Dettagli"
             default: "24"
-            width: 1/3
+            width: 1/2
+          detailsLabelWeight:
+            extends: fields/font-weight
+            label: Peso titolo "Dettagli"
+            default: medium
+            width: 1/2
           detailsTextSize:
             extends: fields/font-size
             label: Corpo testo "Dettagli"
             default: "16"
-            width: 1/3
+            width: 1/2
+          detailsTextWeight:
+            extends: fields/font-weight
+            label: Peso testo "Dettagli"
+            default: regular
+            width: 1/2
           descriptionLabelSize:
             extends: fields/font-size
             label: Corpo titolo "Descrizione"
             default: "24"
-            width: 1/3
+            width: 1/2
+          descriptionLabelWeight:
+            extends: fields/font-weight
+            label: Peso titolo "Descrizione"
+            default: medium
+            width: 1/2
           descriptionTextSize:
             extends: fields/font-size
             label: Corpo testo "Descrizione"
             default: "16"
-            width: 1/3
+            width: 1/2
+          descriptionTextWeight:
+            extends: fields/font-weight
+            label: Peso testo "Descrizione"
+            default: regular
+            width: 1/2
           buySize:
             extends: fields/font-size
             label: Corpo pulsante "ACQUISTA"
             default: "20"
-            width: 1/3
+            width: 1/2
+          buyWeight:
+            extends: fields/font-weight
+            label: Peso pulsante "ACQUISTA"
+            default: bold
+            width: 1/2
       - width: 1/3
         fields:
           cardImage:

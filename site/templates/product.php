@@ -36,18 +36,26 @@ $maxQuantity = $page->quantity()->isNotEmpty() ? max(0, (int) $page->quantity()-
 $buyLabel = $page->buyLabel()->or('ACQUISTA')->value();
 $buyUrl = $page->buyUrl()->value();
 
-$collectionSize = (int) $page->collectionSize()->or('40')->value();
-$titleSize = (int) $page->titleSize()->or('24')->value();
-$priceSize = (int) $page->priceSize()->or('24')->value();
-$sizesLabelSize = (int) $page->sizesLabelSize()->or('24')->value();
-$sizeCircleFontSize = (int) $page->sizeCircleFontSize()->or('16')->value();
-$quantityLabelSize = (int) $page->quantityLabelSize()->or('24')->value();
-$quantityValueSize = (int) $page->quantityValueSize()->or('20')->value();
-$detailsLabelSize = (int) $page->detailsLabelSize()->or('24')->value();
-$detailsTextSize = (int) $page->detailsTextSize()->or('16')->value();
-$descriptionLabelSize = (int) $page->descriptionLabelSize()->or('24')->value();
-$descriptionTextSize = (int) $page->descriptionTextSize()->or('16')->value();
-$buySize = (int) $page->buySize()->or('20')->value();
+$weightMap = ['regular' => 400, 'medium' => 500, 'bold' => 700];
+$fontStyle = function ($sizeField, int $defaultSize, $weightField, string $defaultWeight) use ($weightMap): string {
+  $size = $sizeField->isNotEmpty() ? (int) $sizeField->value() : $defaultSize;
+  $weightKey = $weightField->isNotEmpty() ? $weightField->value() : $defaultWeight;
+  $wght = $weightMap[$weightKey] ?? $weightMap[$defaultWeight];
+  return "font-size: {$size}px; font-weight: {$wght}; font-variation-settings: 'wght' {$wght}, 'slnt' 0;";
+};
+
+$collectionStyle = $fontStyle($page->collectionSize(), 40, $page->collectionWeight(), 'medium');
+$titleStyle = $fontStyle($page->titleSize(), 24, $page->titleWeight(), 'medium');
+$priceStyle = $fontStyle($page->priceSize(), 24, $page->priceWeight(), 'medium');
+$sizesLabelStyle = $fontStyle($page->sizesLabelSize(), 24, $page->sizesLabelWeight(), 'medium');
+$sizeCircleStyle = $fontStyle($page->sizeCircleFontSize(), 16, $page->sizeCircleFontWeight(), 'medium');
+$quantityLabelStyle = $fontStyle($page->quantityLabelSize(), 24, $page->quantityLabelWeight(), 'medium');
+$quantityValueStyle = $fontStyle($page->quantityValueSize(), 20, $page->quantityValueWeight(), 'medium');
+$detailsLabelStyle = $fontStyle($page->detailsLabelSize(), 24, $page->detailsLabelWeight(), 'medium');
+$detailsTextStyle = $fontStyle($page->detailsTextSize(), 16, $page->detailsTextWeight(), 'regular');
+$descriptionLabelStyle = $fontStyle($page->descriptionLabelSize(), 24, $page->descriptionLabelWeight(), 'medium');
+$descriptionTextStyle = $fontStyle($page->descriptionTextSize(), 16, $page->descriptionTextWeight(), 'regular');
+$buyStyle = $fontStyle($page->buySize(), 20, $page->buyWeight(), 'bold');
 ?>
 <!doctype html>
 <html lang="it">
@@ -69,11 +77,11 @@ $buySize = (int) $page->buySize()->or('20')->value();
   <main class="site-main">
     <section class="page-layout page-layout--bg-white grid product-detail">
       <div class="layout-column col-span-2 col-start-1 product-detail-left">
-        <p class="product-detail-collection" style="font-size: <?= $collectionSize ?>px;"><?= html($collectionLabel) ?></p>
-        <h1 class="product-detail-title" style="font-size: <?= $titleSize ?>px;"><?= html($productTitle) ?></h1>
+        <p class="product-detail-collection" style="<?= $collectionStyle ?>"><?= html($collectionLabel) ?></p>
+        <h1 class="product-detail-title" style="<?= $titleStyle ?>"><?= html($productTitle) ?></h1>
 
         <?php if ($page->price()->isNotEmpty()): ?>
-          <p class="product-detail-price" style="font-size: <?= $priceSize ?>px;"><?= $page->price()->html() ?></p>
+          <p class="product-detail-price" style="<?= $priceStyle ?>"><?= $page->price()->html() ?></p>
         <?php endif ?>
 
         <?php if ($galleryImages->isNotEmpty()): ?>
@@ -107,13 +115,13 @@ $buySize = (int) $page->buySize()->or('20')->value();
 
       <div class="layout-column col-span-2 col-start-5 product-detail-info">
         <div class="product-detail-sizes-block">
-          <p class="product-detail-sizes-label" style="font-size: <?= $sizesLabelSize ?>px;"><?= html($sizesLabel) ?></p>
+          <p class="product-detail-sizes-label" style="<?= $sizesLabelStyle ?>"><?= html($sizesLabel) ?></p>
           <div class="product-detail-sizes" role="radiogroup" aria-label="<?= html($sizesLabel) ?>">
             <?php foreach ($sizes as $index => $sizeOption): ?>
               <button
                 type="button"
                 class="product-size-circle<?= $index === 0 ? ' is-selected' : '' ?>"
-                style="font-size: <?= $sizeCircleFontSize ?>px;"
+                style="<?= $sizeCircleStyle ?>"
                 data-product-size
                 aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>"
               ><?= html($sizeOption) ?></button>
@@ -122,25 +130,25 @@ $buySize = (int) $page->buySize()->or('20')->value();
         </div>
 
         <div class="product-detail-quantity-block" data-product-quantity data-max="<?= $maxQuantity ?>">
-          <p class="product-detail-quantity-label" style="font-size: <?= $quantityLabelSize ?>px;"><?= html($quantityLabel) ?></p>
+          <p class="product-detail-quantity-label" style="<?= $quantityLabelStyle ?>"><?= html($quantityLabel) ?></p>
           <div class="product-detail-quantity-control">
-            <button type="button" class="product-qty-btn" style="font-size: <?= $quantityValueSize ?>px;" data-qty-dec aria-label="Diminuisci quantità">&minus;</button>
-            <span class="product-qty-value" style="font-size: <?= $quantityValueSize ?>px;" data-qty-value><?= $maxQuantity > 0 ? 1 : 0 ?></span>
-            <button type="button" class="product-qty-btn" style="font-size: <?= $quantityValueSize ?>px;" data-qty-inc aria-label="Aumenta quantità">+</button>
+            <button type="button" class="product-qty-btn" style="<?= $quantityValueStyle ?>" data-qty-dec aria-label="Diminuisci quantità">&minus;</button>
+            <span class="product-qty-value" style="<?= $quantityValueStyle ?>" data-qty-value><?= $maxQuantity > 0 ? 1 : 0 ?></span>
+            <button type="button" class="product-qty-btn" style="<?= $quantityValueStyle ?>" data-qty-inc aria-label="Aumenta quantità">+</button>
           </div>
         </div>
 
         <?php if ($page->details()->isNotEmpty()): ?>
           <div class="product-detail-section product-detail-section--details">
-            <h2 class="product-detail-label" style="font-size: <?= $detailsLabelSize ?>px;">Dettagli</h2>
-            <div class="product-detail-copy" style="font-size: <?= $detailsTextSize ?>px;"><?= $page->details() ?></div>
+            <h2 class="product-detail-label" style="<?= $detailsLabelStyle ?>">Dettagli</h2>
+            <div class="product-detail-copy" style="<?= $detailsTextStyle ?>"><?= $page->details() ?></div>
           </div>
         <?php endif ?>
 
         <?php if ($page->description()->isNotEmpty()): ?>
           <div class="product-detail-section product-detail-section--description">
-            <h2 class="product-detail-label" style="font-size: <?= $descriptionLabelSize ?>px;">Descrizione</h2>
-            <div class="product-detail-copy" style="font-size: <?= $descriptionTextSize ?>px;"><?= $page->description() ?></div>
+            <h2 class="product-detail-label" style="<?= $descriptionLabelStyle ?>">Descrizione</h2>
+            <div class="product-detail-copy" style="<?= $descriptionTextStyle ?>"><?= $page->description() ?></div>
           </div>
         <?php endif ?>
       </div>
@@ -149,7 +157,7 @@ $buySize = (int) $page->buySize()->or('20')->value();
         <a
           class="block-text block-text--bold block-text--box block-text--box-green-black block-text--has-arrow block-text--link product-detail-buy"
           href="<?= esc($buyUrl, 'attr') ?>"
-          style="font-size: <?= $buySize ?>px;"
+          style="<?= $buyStyle ?>"
         >
           <span class="block-text-content"><?= html($buyLabel) ?></span>
           <span class="cta-arrow" aria-hidden="true"></span>
@@ -158,7 +166,7 @@ $buySize = (int) $page->buySize()->or('20')->value();
         <button
           type="button"
           class="block-text block-text--bold block-text--box block-text--box-green-black block-text--has-arrow block-text--link product-detail-buy"
-          style="font-size: <?= $buySize ?>px;"
+          style="<?= $buyStyle ?>"
         >
           <span class="block-text-content"><?= html($buyLabel) ?></span>
           <span class="cta-arrow" aria-hidden="true"></span>
