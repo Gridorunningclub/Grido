@@ -1631,6 +1631,14 @@ body.is-newsletter-open .newsletter-bar {
   outline-offset: -2px;
 }
 
+.product-detail-thumb--placeholder {
+  cursor: default;
+}
+
+.product-detail-thumb--placeholder:hover {
+  outline: none;
+}
+
 .product-detail-thumb img {
   width: 100%;
   height: 100%;

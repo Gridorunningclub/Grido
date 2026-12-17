@@ -84,8 +84,8 @@ $buyStyle = $fontStyle($page->buySize(), 20, $page->buyWeight(), 'bold');
           <p class="product-detail-price" style="<?= $priceStyle ?>"><?= $page->price()->html() ?></p>
         <?php endif ?>
 
-        <?php if ($galleryImages->isNotEmpty()): ?>
-          <div class="product-detail-thumbs" aria-label="Galleria immagini prodotto">
+        <div class="product-detail-thumbs" aria-label="Galleria immagini prodotto">
+          <?php if ($galleryImages->isNotEmpty()): ?>
             <?php foreach ($galleryImages as $thumb): ?>
               <button
                 type="button"
@@ -97,8 +97,12 @@ $buyStyle = $fontStyle($page->buySize(), 20, $page->buyWeight(), 'bold');
                 <img src="<?= $thumb->url() ?>" alt="<?= html($productTitle) ?>">
               </button>
             <?php endforeach ?>
-          </div>
-        <?php endif ?>
+          <?php else: ?>
+            <div class="product-detail-thumb product-detail-thumb--placeholder" aria-hidden="true"></div>
+            <div class="product-detail-thumb product-detail-thumb--placeholder" aria-hidden="true"></div>
+            <div class="product-detail-thumb product-detail-thumb--placeholder" aria-hidden="true"></div>
+          <?php endif ?>
+        </div>
       </div>
 
       <div class="layout-column col-span-2 col-start-3 product-detail-media-col">
