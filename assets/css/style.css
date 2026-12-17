@@ -1800,6 +1800,11 @@ body.is-newsletter-open .newsletter-bar {
   text-transform: uppercase;
 }
 
+.product-detail-section--details .product-detail-label {
+  font-size: 24px;
+  text-transform: none;
+}
+
 .product-detail-copy {
   font-size: 16px;
   line-height: 1.45;

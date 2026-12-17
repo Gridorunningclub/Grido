@@ -121,7 +121,7 @@ tabs:
           detailsLabelSize:
             extends: fields/font-size
             label: Corpo titolo "Dettagli"
-            default: "16"
+            default: "24"
             width: 1/3
           detailsTextSize:
             extends: fields/font-size
