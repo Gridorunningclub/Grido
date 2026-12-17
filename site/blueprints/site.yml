@@ -165,10 +165,12 @@ tabs:
       libreriaRisma:
         label: Archivio Libreria Risma
         type: structure
-        help: Aggiungi o modifica i libri disponibili nell'archivio "Libreria Risma". Ogni libro ha una card larga 1 colonna e alta 317 px con la casella di testo del titolo modificabile.
+        help: Aggiungi o modifica i libri disponibili nell'archivio "Libreria Risma". Ogni libro ha una card larga 1 colonna e alta 317 px con titolo e prezzo modificabili.
         columns:
           title:
             label: Titolo libro
+          price:
+            label: Prezzo
           image:
             label: Copertina
         fields:
@@ -178,11 +180,16 @@ tabs:
             required: true
             placeholder: Inserisci il titolo del libro
             width: 1/2
+          price:
+            label: Prezzo
+            type: text
+            placeholder: es. 18.00 EUR
+            width: 1/2
           url:
             label: Link esterno (opzionale)
             type: url
             placeholder: https://...
-            width: 1/2
+            width: 1/1
           image:
             label: Immagine copertina (1 colonna × 317 px)
             type: filepicker

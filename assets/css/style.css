@@ -2310,6 +2310,10 @@ body.is-newsletter-open .newsletter-bar {
   display: block;
 }
 
+.libreria-book-meta {
+  margin-top: 12px;
+}
+
 .libreria-book-title {
   margin: 12px 0 0;
   font-family: var(--font-sans);
