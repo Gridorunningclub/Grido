@@ -50,6 +50,7 @@ if ($rismaSource) {
     <?= js('assets/js/logo-footer.js', ['defer' => true]) ?>
   <?php endif ?>
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
+  <?= js('assets/js/mobile.js', ['defer' => true]) ?>
 </head>
 <?php
 $bodyClasses = [];

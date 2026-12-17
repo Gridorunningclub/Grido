@@ -13,6 +13,7 @@ $layouts = $page->layout()->toLayouts();
   <?= js('assets/js/logo-footer.js', ['defer' => true]) ?>
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
   <?= js('assets/js/product-detail.js', ['defer' => true]) ?>
+  <?= js('assets/js/mobile.js', ['defer' => true]) ?>
 </head>
 <body class="is-product-page">
   <?php snippet('header', [

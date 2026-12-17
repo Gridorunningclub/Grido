@@ -37,10 +37,13 @@
     const startHeight = innerWidth * ratio;
     const mediaHeight = media.getBoundingClientRect().height || (stage.clientWidth * 655 / 1416);
 
-    // Fit cleanly into 303 x 125 px while maintaining exact vector aspect ratio
-    const endWidth = Math.min(TARGET_LOGO_WIDTH, innerWidth);
+    // Fit cleanly into docked logo dimensions (smaller on mobile so it doesn't obscure content)
+    const isMobile = window.innerWidth <= 768;
+    const targetWidth = isMobile ? 136 : TARGET_LOGO_WIDTH;
+    const targetHeight = isMobile ? 56 : TARGET_LOGO_HEIGHT;
+    const endWidth = Math.min(targetWidth, innerWidth);
     const scaleX = innerWidth > 0 ? endWidth / innerWidth : 1;
-    const scaleY = startHeight > 0 ? Math.min(TARGET_LOGO_HEIGHT, startHeight) / startHeight : 1;
+    const scaleY = startHeight > 0 ? Math.min(targetHeight, startHeight) / startHeight : 1;
     const endScale = Math.min(scaleX, scaleY);
     const endHeight = startHeight * endScale;
 

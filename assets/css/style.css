@@ -109,6 +109,10 @@ a {
   pointer-events: auto;
 }
 
+.site-menu-toggle {
+  display: none;
+}
+
 /* Extend green header across the 12px gutter between col 2 and col 3, and across the right edge */
 .site-menu::before {
   content: '';
@@ -2484,4 +2488,575 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   font-size: 20px;
   font-weight: var(--font-weight-regular);
   font-variation-settings: 'wght' 400, 'slnt' 0;
+}
+
+/* ==========================================================================
+   Responsive — Tablet (<= 1024px) & Mobile (<= 768px)
+   Desktop (> 1024px) remains 100% untouched.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  /* Scale large display headings on tablet */
+  .block-text[style*="font-size: 84px"],
+  .block-text[style*="font-size: 80px"],
+  .corri-detail-item--title[style*="font-size: 84px"],
+  .corri-detail-item--title[style*="font-size: 80px"],
+  .block-collective-members {
+    font-size: clamp(44px, 7vw, 68px) !important;
+  }
+
+  .block-text[style*="font-size: 40px"],
+  .double-text-item[style*="font-size: 40px"] {
+    font-size: clamp(26px, 3.6vw, 34px) !important;
+  }
+
+  /* Tablet grids for Libreria & Prodotti Risma */
+  .libreria-risma-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .prodotti-risma-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Product purchase page on tablet */
+  .product-detail-block {
+    column-gap: var(--grid-gutter);
+  }
+
+  .product-detail-collection {
+    font-size: clamp(28px, 3.6vw, 36px) !important;
+  }
+
+  /* Touch-active states for circles & collective members */
+  .block-circle-letter.is-touch-active .circle-letter {
+    background-color: var(--color-black);
+    border-color: var(--color-black);
+  }
+
+  .block-circle-letter.is-touch-active .circle-letter-glyph {
+    color: var(--color-green);
+  }
+
+  .block-circle-letter.is-touch-active .circle-letter-panel {
+    opacity: 1;
+  }
+
+  .page-layout.has-touch-circle .layout-column:not(:has(> .block-circle-letter)) {
+    opacity: 0;
+  }
+
+  .collective-member.is-touch-active .collective-member-name {
+    color: var(--color-green);
+  }
+
+  .collective-member.is-touch-active .collective-member-preview {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  /* --- Header & Mobile Menu --- */
+  .site-menu {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-inline: calc(var(--grid-margin) * -1);
+    padding-inline: var(--grid-margin);
+  }
+
+  .site-menu::before,
+  .site-menu::after {
+    display: none;
+  }
+
+  .site-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: var(--header-height);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-black);
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    font-variation-settings: 'wght' 700, 'slnt' 0;
+    line-height: 1;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .site-menu ul {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    z-index: 250;
+    flex-direction: column;
+    background-color: var(--color-green);
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+  }
+
+  .site-menu.is-open ul {
+    display: flex;
+  }
+
+  .site-menu li {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .site-menu a {
+    width: 100%;
+    height: 44px;
+    margin-left: 0;
+    padding-inline: var(--grid-margin);
+    font-size: 20px;
+  }
+
+  /* --- Docked GRIDO Logo --- */
+  .site-logo-docked {
+    width: 136px;
+  }
+
+  /* --- Risma 3 Side Buttons (horizontal 3-column bar under header) --- */
+  .risma-side-buttons {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-top: var(--header-height);
+    margin-inline: calc(var(--grid-margin) * -1);
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+  }
+
+  .risma-side-button {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 6px;
+    font-size: 14px;
+    border-right: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .risma-side-button:last-child {
+    border-right: 0;
+  }
+
+  .risma-side-button .cta-arrow {
+    display: none;
+  }
+
+  body.is-risma-subpage .site-main {
+    padding-top: calc((var(--header-height) * 2) + var(--grid-gutter));
+  }
+
+  /* --- Product Back Button --- */
+  .product-detail-back {
+    grid-column: 1 / -1;
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-inline: calc(var(--grid-margin) * -1);
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+  }
+
+  /* --- General Layout Grid Stacking --- */
+  .page-layout {
+    padding-bottom: 40px;
+    row-gap: 24px;
+  }
+
+  .page-layout > .layout-column {
+    grid-column: 1 / -1;
+  }
+
+  .page-layout > .layout-column:empty {
+    display: none;
+  }
+
+  .layout-column {
+    gap: 24px;
+  }
+
+  .site-main > .page-layout:has(+ .site-footer-section),
+  .site-main > .page-layout:has(+ .page-layout:not(:has(.layout-column > *)) + .site-footer-section) {
+    padding-bottom: 48px;
+  }
+
+  .site-main > .page-layout-overlay-group:has(+ .site-footer-section) {
+    margin-bottom: 48px;
+  }
+
+  /* --- Typography Scaling --- */
+  .block-text[style*="font-size: 84px"],
+  .block-text[style*="font-size: 80px"],
+  .corri-detail-item--title[style*="font-size: 84px"],
+  .corri-detail-item--title[style*="font-size: 80px"] {
+    font-size: clamp(34px, 9.5vw, 48px) !important;
+    line-height: 1.02;
+  }
+
+  .block-text[style*="font-size: 40px"],
+  .double-text-item[style*="font-size: 40px"] {
+    font-size: clamp(22px, 6vw, 28px) !important;
+    line-height: 1.15;
+  }
+
+  .block-text[style*="font-size: 24px"],
+  .double-text-item[style*="font-size: 24px"],
+  .corri-detail-item[style*="font-size: 24px"] {
+    font-size: 18px !important;
+    line-height: 1.25;
+  }
+
+  /* --- CTA Box Buttons --- */
+  .block-text--box,
+  .layout-column:first-child > .block-text--box,
+  .layout-column:last-child > .block-text--box,
+  .page-layout:not(.page-layout--overlay) .layout-column:last-child:not(:first-child) > .block-text--box,
+  .layout-column:first-child:last-child > .block-text--box {
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-left: calc(var(--grid-margin) * -1);
+    margin-right: calc(var(--grid-margin) * -1);
+    font-size: 18px !important;
+  }
+
+  /* --- Hero & Full-Width Images --- */
+  .hero-media {
+    height: clamp(360px, 62vh, 480px) !important;
+    aspect-ratio: auto !important;
+  }
+
+  .hero-media-bar {
+    grid-column: 1 / -1;
+  }
+
+  .page-layout-hero + .page-layout {
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+
+  .block-image,
+  .layout-column:first-child > .block-image,
+  .layout-column:last-child > .block-image {
+    margin-left: calc(var(--grid-margin) * -1);
+    margin-right: calc(var(--grid-margin) * -1);
+  }
+
+  .block-image img[style*="height:"] {
+    height: clamp(320px, 52vh, 440px) !important;
+  }
+
+  .image-bar--bottom-left,
+  .image-bar--bottom-right {
+    grid-column: 1 / -1;
+  }
+
+  .image-bar-text {
+    font-size: 20px;
+  }
+
+  /* --- S / N / T Circles (Home & Corri) --- */
+  .page-layout:has(+ .page-layout .block-circle-letter) {
+    padding-bottom: 32px;
+  }
+
+  .page-layout:has(.block-circle-letter):has(+ .page-layout-overlay-group) {
+    padding-bottom: 40px;
+  }
+
+  .layout-column:has(> .block-circle-letter) {
+    justify-content: flex-start;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+
+  .circle-letter {
+    width: 84px;
+    height: 84px;
+    border-width: 3px;
+  }
+
+  .circle-letter-glyph {
+    font-size: 44px;
+  }
+
+  .circle-letter-panel {
+    position: absolute;
+    left: var(--grid-margin);
+    right: var(--grid-margin);
+    top: calc(84px + 20px);
+    width: auto;
+    font-size: 20px;
+    line-height: 1.15;
+    background-color: var(--color-white);
+    z-index: 20;
+  }
+
+  /* --- Corri Event Card & Overlay Group --- */
+  .corri-events-grid,
+  .corri-events-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .corri-event-card,
+  .corri-events-grid--single .corri-event-card {
+    grid-column: 1 / -1;
+    height: 420px;
+  }
+
+  .page-layout.page-layout--overlay .corri-event-card {
+    width: min(260px, 72vw);
+    height: 360px;
+    margin-inline: auto;
+  }
+
+  .page-layout.page-layout--overlay .layout-column > .block-text--box {
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-inline: calc(var(--grid-margin) * -1);
+  }
+
+  /* --- Corri & Eventi Risma Details --- */
+  .block-corri-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .corri-detail-item--title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 24px;
+  }
+
+  .corri-detail-item--date {
+    grid-column: 1 / span 1;
+    grid-row: 2;
+    margin-bottom: 24px;
+  }
+
+  .corri-detail-item--group-size {
+    grid-column: 2 / span 1;
+    grid-row: 2;
+    margin-bottom: 24px;
+  }
+
+  .corri-detail-difficulties {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-bottom: 24px;
+  }
+
+  .block-corri-details--risma .corri-detail-item--location {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-bottom: 24px;
+  }
+
+  .corri-detail-item--description {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-bottom: 20px;
+  }
+
+  .corri-detail-item--time {
+    grid-column: 1 / span 1;
+    grid-row: 5;
+  }
+
+  .corri-detail-item--location {
+    grid-column: 2 / span 1;
+    grid-row: 5;
+  }
+
+  .block-corri-details:has(.corri-detail-cta),
+  .block-corri-details:has(.corri-detail-cta-wrap) {
+    margin-bottom: 0;
+  }
+
+  .corri-detail-cta,
+  .corri-detail-cta-wrap {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    margin-top: 24px;
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-left: calc(var(--grid-margin) * -1);
+    margin-right: calc(var(--grid-margin) * -1);
+    transform: none;
+  }
+
+  /* --- Collective Members (Chi siamo) --- */
+  .block-collective-members {
+    font-size: clamp(32px, 9.5vw, 48px) !important;
+    line-height: 1.05;
+  }
+
+  .collective-members-wrap {
+    min-height: 280px;
+  }
+
+  .collective-members-label {
+    font-size: 16px;
+  }
+
+  .collective-member-preview {
+    width: min(240px, 68vw);
+    height: min(240px, 68vw);
+  }
+
+  .page-layout:has(+ .page-layout .block-collective-members),
+  .page-layout:has(.block-collective-members) {
+    padding-bottom: 40px;
+  }
+
+  /* --- Negozio Showcase --- */
+  .negozio-products-stage {
+    min-height: 440px !important;
+    height: 440px !important;
+  }
+
+  .negozio-products-card {
+    width: min(260px, 72vw);
+    height: 360px;
+  }
+
+  /* --- Product Purchase Page --- */
+  .product-detail,
+  .site-main > .page-layout:first-child:has(.product-detail-block) {
+    padding-top: calc((var(--header-height) * 2) + 20px);
+  }
+
+  .product-detail-block {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .product-detail-left {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .product-detail-collection {
+    font-size: clamp(26px, 7vw, 34px) !important;
+  }
+
+  .product-detail-title {
+    margin-top: 8px;
+  }
+
+  .product-detail-price {
+    margin-top: 16px;
+  }
+
+  .product-detail-thumbs {
+    margin-top: 24px;
+  }
+
+  .product-detail-media-col {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .product-detail-info {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .product-detail-sizes {
+    margin-top: 16px;
+  }
+
+  .product-detail-quantity-block {
+    margin-top: 32px;
+  }
+
+  .product-detail-buy {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-left: calc(var(--grid-margin) * -1);
+    margin-right: calc(var(--grid-margin) * -1);
+  }
+
+  body.is-product-page .page-layout:has(+ .page-layout .product-detail-block) {
+    padding-bottom: 40px;
+  }
+
+  body.is-product-page .page-layout:has(.product-detail-block) {
+    padding-bottom: 40px;
+  }
+
+  /* --- Libreria Risma & Prodotti Risma --- */
+  .libreria-risma-grid,
+  .layout-column.col-span-5 .libreria-risma-grid,
+  .layout-column.col-span-4 .libreria-risma-grid,
+  .layout-column.col-span-2 .libreria-risma-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .layout-column.col-span-3 .libreria-risma-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .layout-column.col-span-3 .libreria-book-cover {
+    height: 170px;
+  }
+
+  .libreria-book-cover {
+    height: 240px;
+  }
+
+  .prodotti-risma-grid,
+  .layout-column.col-span-4 .prodotti-risma-grid {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .risma-product-media {
+    height: 440px;
+  }
+
+  /* --- Footer & Newsletter --- */
+  .site-footer {
+    row-gap: 24px;
+    padding-top: 24px;
+    padding-bottom: 84px;
+  }
+
+  .footer-col-3,
+  .footer-col-4,
+  .footer-col-5 {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+  }
+
+  .footer-col-3 {
+    gap: 16px;
+  }
+
+  .footer-col-5 {
+    gap: 16px;
+  }
+
+  .footer-newsletter-btn {
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-left: calc(var(--grid-margin) * -1);
+    margin-right: calc(var(--grid-margin) * -1);
+  }
+
+  .newsletter-bar {
+    grid-column: 1 / -1;
+    width: calc(100% + (var(--grid-margin) * 2));
+    margin-left: calc(var(--grid-margin) * -1);
+    margin-right: calc(var(--grid-margin) * -1);
+  }
 }
