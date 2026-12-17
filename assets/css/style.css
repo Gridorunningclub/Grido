@@ -2397,7 +2397,7 @@ body.is-newsletter-open .newsletter-bar {
   display: block;
 }
 
-.risma-product-price {
+.risma-product-title {
   margin: 12px 0 0;
   font-family: var(--font-sans);
   font-style: normal;
@@ -2406,7 +2406,7 @@ body.is-newsletter-open .newsletter-bar {
   text-box-edge: cap text;
 }
 
-.risma-product-title {
+.risma-product-price {
   margin: 6px 0 0;
   font-family: var(--font-sans);
   font-style: normal;

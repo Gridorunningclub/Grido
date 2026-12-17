@@ -54,11 +54,11 @@ $titleClassAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $titleClass
               <img src="<?= $image->url() ?>" alt="<?= $productTitle->html() ?>">
             <?php endif ?>
           </div>
-          <?php if ($productPrice->isNotEmpty()): ?>
-            <p class="<?= $priceClassAttr ?>" style="font-size: <?= $priceSize ?>px;"><?= $productPrice->html() ?></p>
-          <?php endif ?>
           <?php if ($productTitle->isNotEmpty()): ?>
             <p class="<?= $titleClassAttr ?>" style="font-size: <?= $titleSize ?>px;"><?= $productTitle->html() ?></p>
+          <?php endif ?>
+          <?php if ($productPrice->isNotEmpty()): ?>
+            <p class="<?= $priceClassAttr ?>" style="font-size: <?= $priceSize ?>px;"><?= $productPrice->html() ?></p>
           <?php endif ?>
           <?php if (!empty($productUrl)): ?>
             </a>
