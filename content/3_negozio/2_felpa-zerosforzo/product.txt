@@ -22,6 +22,102 @@ Description: <p>Felpa zerosforzo della collezione esclusiva Grido Running Club p
 
 ----
 
+Collectionsize: 40
+
+----
+
+Collectionweight: medium
+
+----
+
+Titlesize: 24
+
+----
+
+Titleweight: medium
+
+----
+
+Pricesize: 24
+
+----
+
+Priceweight: medium
+
+----
+
+Sizeslabelsize: 24
+
+----
+
+Sizeslabelweight: medium
+
+----
+
+Sizecirclefontsize: 16
+
+----
+
+Sizecirclefontweight: medium
+
+----
+
+Quantitylabelsize: 24
+
+----
+
+Quantitylabelweight: medium
+
+----
+
+Quantityvaluesize: 20
+
+----
+
+Quantityvalueweight: medium
+
+----
+
+Detailslabelsize: 24
+
+----
+
+Detailslabelweight: medium
+
+----
+
+Detailstextsize: 16
+
+----
+
+Detailstextweight: regular
+
+----
+
+Descriptionlabelsize: 24
+
+----
+
+Descriptionlabelweight: medium
+
+----
+
+Descriptiontextsize: 16
+
+----
+
+Descriptiontextweight: regular
+
+----
+
+Buysize: 20
+
+----
+
+Buyweight: bold
+
+----
+
 Cardimage:
 
 - 'file://7zutwwvjgq3kehwo'

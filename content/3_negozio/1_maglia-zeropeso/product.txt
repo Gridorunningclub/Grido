@@ -2,7 +2,19 @@ Title: Maglia zeropeso
 
 ----
 
+Collectionlabel: 
+
+----
+
+Producttitle: 
+
+----
+
 Price: 70.00 EUR
+
+----
+
+Sizeslabel: 
 
 ----
 
@@ -10,21 +22,131 @@ Size: S, M, L
 
 ----
 
+Quantitylabel: 
+
+----
+
 Quantity: 15
 
 ----
 
-Details: <p>Tessuto tecnico ultraleggero e traspirante. Vestibilità regolare.</p>
+Buylabel: 
 
 ----
 
-Description: <p>Maglia zeropeso della collezione esclusiva Grido Running Club pensata per il trail running.</p>
+Buyurl: 
 
 ----
 
-Cardimage:
+Details: <p>90% Nylon, 10% Elastan<br>Traspirante, ad asciugatura rapida e con elevata resistenza all'abrasione.<br>Maglia a rete morbida nella parte superiore e sui lati per una ventilazione ottimale.</p>
 
-- 'file://jyjuquosj9qfmgfd'
+----
+
+Description: <p>La calza Team Sock combina una maglia a trama più fitta con canali di ventilazione a coste per garantire traspirabilità, leggerezza, compressione delicata e durata nel tempo.</p>
+
+----
+
+Collectionsize: 40
+
+----
+
+Collectionweight: medium
+
+----
+
+Titlesize: 24
+
+----
+
+Titleweight: medium
+
+----
+
+Pricesize: 24
+
+----
+
+Priceweight: medium
+
+----
+
+Sizeslabelsize: 24
+
+----
+
+Sizeslabelweight: medium
+
+----
+
+Sizecirclefontsize: 24
+
+----
+
+Sizecirclefontweight: medium
+
+----
+
+Quantitylabelsize: 24
+
+----
+
+Quantitylabelweight: medium
+
+----
+
+Quantityvaluesize: 24
+
+----
+
+Quantityvalueweight: medium
+
+----
+
+Detailslabelsize: 24
+
+----
+
+Detailslabelweight: medium
+
+----
+
+Detailstextsize: 16
+
+----
+
+Detailstextweight: regular
+
+----
+
+Descriptionlabelsize: 24
+
+----
+
+Descriptionlabelweight: medium
+
+----
+
+Descriptiontextsize: 16
+
+----
+
+Descriptiontextweight: regular
+
+----
+
+Buysize: 24
+
+----
+
+Buyweight: bold
+
+----
+
+Cardimage: - 'file://jyjuquosj9qfmgfd'
+
+----
+
+Galleryimages: 
 
 ----
 
