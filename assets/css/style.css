@@ -539,6 +539,8 @@ body.is-hero-complete .hero-logo--diff {
   line-height: 1.2;
 }
 
+.block-text[style*="font-size: 84px"],
+.block-text[style*="font-size: 80px"],
 .block-text[style*="font-size: 40px"],
 .block-text[style*="font-size: 24px"] {
   line-height: 1;
