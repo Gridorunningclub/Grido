@@ -55,8 +55,6 @@ $sizesLabelStyle = $fontStyle($targetProduct->sizesLabelSize(), 24, $targetProdu
 $sizeCircleStyle = $fontStyle($targetProduct->sizeCircleFontSize(), 16, $targetProduct->sizeCircleFontWeight(), 'medium');
 $quantityLabelStyle = $fontStyle($targetProduct->quantityLabelSize(), 24, $targetProduct->quantityLabelWeight(), 'medium');
 $quantityValueStyle = $fontStyle($targetProduct->quantityValueSize(), 20, $targetProduct->quantityValueWeight(), 'medium');
-$detailsLabelStyle = $fontStyle($targetProduct->detailsLabelSize(), 24, $targetProduct->detailsLabelWeight(), 'medium');
-$detailsTextStyle = $fontStyle($targetProduct->detailsTextSize(), 16, $targetProduct->detailsTextWeight(), 'regular');
 $buyStyle = $fontStyle($targetProduct->buySize(), 20, $targetProduct->buyWeight(), 'bold');
 ?>
 <div class="product-detail-block">
@@ -125,13 +123,6 @@ $buyStyle = $fontStyle($targetProduct->buySize(), 20, $targetProduct->buyWeight(
         <button type="button" class="product-qty-btn" style="<?= $quantityValueStyle ?>" data-qty-inc aria-label="Aumenta quantità">+</button>
       </div>
     </div>
-
-    <?php if ($targetProduct->details()->isNotEmpty()): ?>
-      <div class="product-detail-section product-detail-section--details">
-        <h2 class="product-detail-label" style="<?= $detailsLabelStyle ?>">Dettagli</h2>
-        <div class="product-detail-copy" style="<?= $detailsTextStyle ?>"><?= $targetProduct->details() ?></div>
-      </div>
-    <?php endif ?>
   </div>
 
   <?php if (!empty($buyUrl)): ?>
