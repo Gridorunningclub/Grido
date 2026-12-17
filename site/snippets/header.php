@@ -1,6 +1,8 @@
 <header class="site-header grid">
   <?php if (!empty($backLink)): ?>
-    <a class="product-detail-back" href="<?= $backLink['url'] ?>">&larr; <?= html($backLink['label']) ?></a>
+    <a class="product-detail-back" href="<?= $backLink['url'] ?>" aria-label="<?= html($backLink['label']) ?>">
+      <span class="cta-arrow cta-arrow--left" aria-hidden="true"></span>
+    </a>
   <?php endif ?>
   <?php if (!empty($sideButtons)): ?>
     <div class="risma-side-buttons">
