@@ -53,13 +53,12 @@ a {
 
 .site-header {
   position: fixed;
-  top: calc(var(--ui-shift) * -1);
+  top: 0;
   left: 0;
   right: 0;
   z-index: 200;
   align-items: start;
   pointer-events: none;
-  transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-logo-docked {
