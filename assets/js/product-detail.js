@@ -44,19 +44,31 @@
     }
   }
 
-  // Thumbnail switcher
+  // Thumbnail hover preview (restores default image on mouseleave)
   const mainImg = document.querySelector('[data-product-main-image]');
   const thumbs = document.querySelectorAll('[data-product-thumb]');
   if (mainImg && thumbs.length > 0) {
+    const defaultSrc = mainImg.getAttribute('src') || '';
+
+    const showPreview = (thumb) => {
+      const src = thumb.getAttribute('data-src');
+      if (src) {
+        mainImg.src = src;
+        thumbs.forEach((t) => t.classList.remove('is-active'));
+        thumb.classList.add('is-active');
+      }
+    };
+
+    const restoreDefault = () => {
+      mainImg.src = defaultSrc;
+      thumbs.forEach((t) => t.classList.remove('is-active'));
+    };
+
     thumbs.forEach((thumb) => {
-      thumb.addEventListener('click', () => {
-        const src = thumb.getAttribute('data-src');
-        if (src) {
-          mainImg.src = src;
-          thumbs.forEach((t) => t.classList.remove('is-active'));
-          thumb.classList.add('is-active');
-        }
-      });
+      thumb.addEventListener('mouseenter', () => showPreview(thumb));
+      thumb.addEventListener('mouseleave', restoreDefault);
+      thumb.addEventListener('focus', () => showPreview(thumb));
+      thumb.addEventListener('blur', restoreDefault);
     });
   }
 })();
