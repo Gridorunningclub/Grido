@@ -1601,7 +1601,7 @@ body.is-product-page .page-layout:has(.product-detail-block) {
 }
 
 body.is-product-page .page-layout:has(.product-detail-block) + .page-layout {
-  padding-bottom: 64px;
+  padding-bottom: 32px;
 }
 
 body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .block-text:not(.block-text--box) > :first-child {
