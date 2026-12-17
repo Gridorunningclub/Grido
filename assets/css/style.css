@@ -1591,7 +1591,7 @@ body.is-newsletter-open .newsletter-bar {
 }
 
 .product-detail-title {
-  margin: 32px 0 0;
+  margin: 12px 0 0;
   font-size: 24px;
   font-weight: var(--font-weight-medium);
   font-variation-settings: 'wght' 500, 'slnt' 0;
