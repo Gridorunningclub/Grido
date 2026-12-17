@@ -131,7 +131,7 @@ $difficultyLevels = [
     if ($buttonShowArrow) {
       $btnClasses[] = 'block-text--has-arrow';
     }
-    if ($buttonHref !== null) {
+    if ($buttonHref !== null || true) {
       $btnClasses[] = 'block-text--link';
     }
     $btnClassAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $btnClasses));
@@ -149,11 +149,35 @@ $difficultyLevels = [
         <?php endif ?>
       </a>
     <?php else: ?>
-      <div class="<?= $btnClassAttr ?>" style="font-size: 20px;">
-        <span class="block-text-content"><?= $buttonText->html() ?></span>
-        <?php if ($buttonShowArrow): ?>
-          <span class="cta-arrow" aria-hidden="true"></span>
-        <?php endif ?>
+      <div class="corri-detail-cta-wrap" data-partecipa-wrap>
+        <button
+          type="button"
+          class="<?= $btnClassAttr ?> corri-detail-cta--button"
+          style="font-size: 20px;"
+          data-partecipa-open
+          aria-expanded="false"
+        >
+          <span class="block-text-content"><?= $buttonText->html() ?></span>
+          <?php if ($buttonShowArrow): ?>
+            <span class="cta-arrow" aria-hidden="true"></span>
+          <?php endif ?>
+        </button>
+        <div class="partecipa-drawer" data-partecipa-drawer aria-hidden="true">
+          <form class="partecipa-bar" data-partecipa-form novalidate>
+            <input
+              type="email"
+              name="email"
+              class="newsletter-bar-input"
+              placeholder="inserisci la tua email"
+              aria-label="Indirizzo email per partecipare"
+              required
+              autocomplete="email"
+              data-partecipa-input
+            >
+            <button type="submit" class="newsletter-bar-submit" aria-label="Invia partecipazione">invia</button>
+            <button type="button" class="newsletter-bar-close" data-partecipa-close aria-label="Chiudi">&times;</button>
+          </form>
+        </div>
       </div>
     <?php endif ?>
   <?php endif ?>
