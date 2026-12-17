@@ -535,6 +535,11 @@ body.is-hero-complete .hero-logo--diff {
   line-height: 1.5;
 }
 
+.block-text-title {
+  margin: 0 0 12px;
+  line-height: 1.1;
+}
+
 .block-text--large {
   line-height: 1.2;
 }

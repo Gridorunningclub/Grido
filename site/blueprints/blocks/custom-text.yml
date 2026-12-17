@@ -1,6 +1,21 @@
 name: Testo
 icon: text
 fields:
+  title:
+    label: Titolo (opzionale)
+    type: text
+    placeholder: Inserisci un titolo opzionale sopra il testo
+    width: 1/2
+  titleWeight:
+    extends: fields/font-weight
+    label: Peso titolo
+    default: medium
+    width: 1/4
+  titleSize:
+    extends: fields/font-size
+    label: Corpo titolo
+    default: "24"
+    width: 1/4
   text:
     label: Contenuto
     type: writer

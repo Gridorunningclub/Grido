@@ -2,7 +2,7 @@ Title: Maglia zeropeso
 
 ----
 
-Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"productpage":[]},"id":"p1u2r3c4-5h6a-7s8e-9m0a-1g2l3i4a5z6p","isHidden":false,"type":"custom-product-purchase"}],"id":"c1o2l3m4-5a6g-7l8i-9a0z-1e2r3o4p5e6s","width":"1/1"}],"id":"l1a2y3o4-5u6t-7m8a-9g0l-1i2a3z4e5r6o"}]
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"image":["file://8nbdhrircwfojwxk"],"alt":"","ratio":"","height":671,"fit":"cover","caption":"","bottombar":"none","bottombartext":""},"id":"a1563ac6-b161-4604-9f57-c7f337abf769","isHidden":false,"type":"custom-image"}],"id":"34094f69-976b-4149-b912-878f9d12a846","width":"1/1"}],"id":"a7d5711a-6b1f-4bac-a0a9-1f2cd32bac7e"},{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"text":"<p>GRIDO MAGLIA ZEROPESO</p>","weight":"bold","size":"84","boxstyle":"none","showarrow":"false","linkpage":[]},"id":"6bef90f5-1054-459b-b746-2629ce0dcdbd","isHidden":false,"type":"custom-text"}],"id":"b4b0f2ee-dcee-48d4-996f-56d39a6afbae","width":"1/1"}],"id":"5e222980-c313-4bad-b56e-ddf8023dc5d9"},{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"productpage":["page://hhp7y4gldlydsyo8"]},"id":"p1u2r3c4-5h6a-7s8e-9m0a-1g2l3i4a5z6p","isHidden":false,"type":"custom-product-purchase"}],"id":"c1o2l3m4-5a6g-7l8i-9a0z-1e2r3o4p5e6s","width":"1/1"}],"id":"l1a2y3o4-5u6t-7m8a-9g0l-1i2a3z4e5r6o"},{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"title":"Calza da distanza","titleweight":"medium","titlesize":"24","text":"<p>La calza Team Sock combina una maglia a trama più fitta con canali di ventilazione a coste per garantire traspirabilità, leggerezza, compressione delicata e durata nel tempo.</p>","weight":"medium","size":"40","boxstyle":"none","showarrow":"false","linkpage":[]},"id":"ca0da971-1a62-4c69-aa6f-1b482f0e3d63","isHidden":false,"type":"custom-text"}],"id":"e1f05b70-0fea-469e-a7ba-3afc6c2afb78","width":"1/1"}],"id":"468572d4-c8cf-4e20-bfdf-655a5f217a90"},{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"image":["file://ubdqkkiizrepgke8"],"alt":"","ratio":"","height":671,"fit":"cover","caption":"","bottombar":"none","bottombartext":""},"id":"5af817ef-9580-4588-80be-64d4d4405338","isHidden":false,"type":"custom-image"}],"id":"c9c90d76-234e-43c1-b61e-64c727407111","width":"1/1"}],"id":"2d8c10a3-7744-437c-8d24-7ff99aaef4d9"}]
 
 ----
 
@@ -46,7 +46,7 @@ Details: <p>90% Nylon, 10% Elastan<br>Traspirante, ad asciugatura rapida e con e
 
 ----
 
-Description: <p>La calza Team Sock combina una maglia a trama più fitta con canali di ventilazione a coste per garantire traspirabilità, leggerezza, compressione delicata e durata nel tempo.</p>
+Description: 
 
 ----
 
