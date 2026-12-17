@@ -74,17 +74,6 @@ tabs:
               - bold
               - italic
             placeholder: Materiali, vestibilità, specifiche tecniche...
-          description:
-            label: Descrizione
-            type: writer
-            nodes:
-              - paragraph
-              - bulletList
-            marks:
-              - bold
-              - italic
-              - link
-            placeholder: Descrizione completa del prodotto...
           typographyHeadline:
             label: Dimensioni e pesi testo (pagina di acquisto)
             type: headline
@@ -177,26 +166,6 @@ tabs:
           detailsTextWeight:
             extends: fields/font-weight
             label: Peso testo "Dettagli"
-            default: regular
-            width: 1/2
-          descriptionLabelSize:
-            extends: fields/font-size
-            label: Corpo titolo "Descrizione"
-            default: "24"
-            width: 1/2
-          descriptionLabelWeight:
-            extends: fields/font-weight
-            label: Peso titolo "Descrizione"
-            default: medium
-            width: 1/2
-          descriptionTextSize:
-            extends: fields/font-size
-            label: Corpo testo "Descrizione"
-            default: "16"
-            width: 1/2
-          descriptionTextWeight:
-            extends: fields/font-weight
-            label: Peso testo "Descrizione"
             default: regular
             width: 1/2
           buySize:

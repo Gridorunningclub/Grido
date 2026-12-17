@@ -57,8 +57,6 @@ $quantityLabelStyle = $fontStyle($targetProduct->quantityLabelSize(), 24, $targe
 $quantityValueStyle = $fontStyle($targetProduct->quantityValueSize(), 20, $targetProduct->quantityValueWeight(), 'medium');
 $detailsLabelStyle = $fontStyle($targetProduct->detailsLabelSize(), 24, $targetProduct->detailsLabelWeight(), 'medium');
 $detailsTextStyle = $fontStyle($targetProduct->detailsTextSize(), 16, $targetProduct->detailsTextWeight(), 'regular');
-$descriptionLabelStyle = $fontStyle($targetProduct->descriptionLabelSize(), 24, $targetProduct->descriptionLabelWeight(), 'medium');
-$descriptionTextStyle = $fontStyle($targetProduct->descriptionTextSize(), 16, $targetProduct->descriptionTextWeight(), 'regular');
 $buyStyle = $fontStyle($targetProduct->buySize(), 20, $targetProduct->buyWeight(), 'bold');
 ?>
 <div class="product-detail-block">
@@ -132,13 +130,6 @@ $buyStyle = $fontStyle($targetProduct->buySize(), 20, $targetProduct->buyWeight(
       <div class="product-detail-section product-detail-section--details">
         <h2 class="product-detail-label" style="<?= $detailsLabelStyle ?>">Dettagli</h2>
         <div class="product-detail-copy" style="<?= $detailsTextStyle ?>"><?= $targetProduct->details() ?></div>
-      </div>
-    <?php endif ?>
-
-    <?php if ($targetProduct->description()->isNotEmpty()): ?>
-      <div class="product-detail-section product-detail-section--description">
-        <h2 class="product-detail-label" style="<?= $descriptionLabelStyle ?>">Descrizione</h2>
-        <div class="product-detail-copy" style="<?= $descriptionTextStyle ?>"><?= $targetProduct->description() ?></div>
       </div>
     <?php endif ?>
   </div>
