@@ -1794,14 +1794,9 @@ body.is-newsletter-open .newsletter-bar {
 
 .product-detail-label {
   margin: 0;
-  font-size: 16px;
+  font-size: 24px;
   font-weight: var(--font-weight-medium);
   font-variation-settings: 'wght' 500, 'slnt' 0;
-  text-transform: uppercase;
-}
-
-.product-detail-section--details .product-detail-label {
-  font-size: 24px;
   text-transform: none;
 }
 

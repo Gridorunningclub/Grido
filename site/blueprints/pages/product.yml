@@ -131,7 +131,7 @@ tabs:
           descriptionLabelSize:
             extends: fields/font-size
             label: Corpo titolo "Descrizione"
-            default: "16"
+            default: "24"
             width: 1/3
           descriptionTextSize:
             extends: fields/font-size

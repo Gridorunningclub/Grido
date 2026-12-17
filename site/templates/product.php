@@ -45,7 +45,7 @@ $quantityLabelSize = (int) $page->quantityLabelSize()->or('24')->value();
 $quantityValueSize = (int) $page->quantityValueSize()->or('20')->value();
 $detailsLabelSize = (int) $page->detailsLabelSize()->or('24')->value();
 $detailsTextSize = (int) $page->detailsTextSize()->or('16')->value();
-$descriptionLabelSize = (int) $page->descriptionLabelSize()->or('16')->value();
+$descriptionLabelSize = (int) $page->descriptionLabelSize()->or('24')->value();
 $descriptionTextSize = (int) $page->descriptionTextSize()->or('16')->value();
 $buySize = (int) $page->buySize()->or('20')->value();
 ?>
