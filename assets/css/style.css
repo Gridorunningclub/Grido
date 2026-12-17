@@ -1601,8 +1601,8 @@ body.is-newsletter-open .newsletter-bar {
 .product-detail-price {
   margin: 32px 0 0;
   font-size: 24px;
-  font-weight: var(--font-weight-regular);
-  font-variation-settings: 'wght' 400, 'slnt' 0;
+  font-weight: var(--font-weight-medium);
+  font-variation-settings: 'wght' 500, 'slnt' 0;
   line-height: 1.1;
 }
 
