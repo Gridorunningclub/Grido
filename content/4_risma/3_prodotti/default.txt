@@ -2,7 +2,7 @@ Title: PRODOTTI
 
 ----
 
-Layout: []
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"text":"<p>I prodotti di RISMA si acquistano esclusivamente di persona recandosi presso la sede fisica a San Marino. Per verificare aperture straordinarie o la disponibilità dei nuovi arrivi, ti conviene consultare il profilo Instagram ufficiale di UNIRSM Design.</p>","weight":"medium","size":"40","boxstyle":"none","showarrow":"false","linkpage":[]},"id":"52255bb2-d274-4775-b2b9-6d11a97cbf45","isHidden":false,"type":"custom-text"}],"id":"fc286ea4-2609-4ba2-aed3-94424cfa613c","width":"1/1"}],"id":"2c6dc288-f0d4-4813-8deb-cc9c1c3b33f6"},{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"limit":"","priceweight":"medium","pricesize":"20","pricecolor":"black","priceuppercase":"false","titleweight":"medium","titlesize":"24","titlecolor":"black","titleuppercase":"false"},"id":"p1r2o3d4-5o6t-7t8i-9r0i-1s2m3a4b5l6k","isHidden":false,"type":"custom-prodotti-risma"}],"id":"p1c1o2l3-4a5b-6c7d-8e9f-0a1b2c3d4e5f","width":"1/1"}],"id":"p0l1a2y3-4o5u-6t7p-8r9o-0d1o2t3t4i5r"}]
 
 ----
 

@@ -56,6 +56,7 @@ fieldsets:
   - custom-risma-events
   - custom-risma-details
   - custom-libreria-risma
+  - custom-prodotti-risma
   - custom-negozio-products
   - custom-negozio-cards
   - custom-button

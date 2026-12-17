@@ -48,6 +48,26 @@ Rismaevents:
 
 ----
 
+Libreriarisma:
+
+-
+  title: 'erotic review'
+  url: ''
+  image:
+    - 'file://mpriz6lkfbm4x56z'
+-
+  title: hero
+  url: ''
+  image:
+    - 'file://l5pysohsvghdkgvv'
+-
+  title: outpump
+  url: ''
+  image:
+    - 'file://onpkk2mqhtrbw9go'
+
+----
+
 Footercol3top: <p>GRIDO <br>collettivogrido@gmail.com<br>TEL. <a href="tel:+390423910076" target="_blank">+39 0423 91 00 76</a></p>
 
 ----
@@ -76,20 +96,20 @@ Logo: - 'file://hchqhv4daroeiull'
 
 ----
 
-Libreriarisma:
+Prodottirisma:
 
 - 
-  title: Libro 1
+  title: Prodotto Risma 1
+  price: 25,00 €
   url: ""
-  image:
-    - 'file://mpriz6lkfbm4x56z'
+  image: [ ]
 - 
-  title: Libro 2
+  title: Prodotto Risma 2
+  price: 30,00 €
   url: ""
-  image:
-    - 'file://l5pysohsvghdkgvv'
+  image: [ ]
 - 
-  title: Libro 3
+  title: Prodotto Risma 3
+  price: 35,00 €
   url: ""
-  image:
-    - 'file://onpkk2mqhtrbw9go'
+  image: [ ]

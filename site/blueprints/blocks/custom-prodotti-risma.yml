@@ -1,0 +1,82 @@
+name: Prodotti Risma
+icon: cart
+fields:
+  limit:
+    label: Numero massimo di prodotti
+    type: number
+    min: 1
+    placeholder: Tutti
+    width: 1/1
+    help: Lascia vuoto per mostrare tutti i prodotti della collection "Prodotti Risma".
+
+  priceHeading:
+    label: Stile casella prezzo (sotto la card)
+    type: headline
+    numbered: false
+  priceWeight:
+    label: Peso prezzo
+    type: toggles
+    default: medium
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  priceSize:
+    extends: fields/font-size
+    label: Corpo prezzo
+    default: "20"
+    width: 1/2
+  priceColor:
+    label: Colore prezzo
+    type: select
+    default: black
+    width: 1/2
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  priceUppercase:
+    label: Prezzo maiuscolo
+    type: toggle
+    default: false
+    width: 1/2
+
+  titleHeading:
+    label: Stile casella titolo prodotto
+    type: headline
+    numbered: false
+  titleWeight:
+    label: Peso titolo
+    type: toggles
+    default: medium
+    width: 1/2
+    options:
+      - value: regular
+        text: Regular
+      - value: medium
+        text: Medium
+      - value: bold
+        text: Bold
+  titleSize:
+    extends: fields/font-size
+    label: Corpo titolo
+    default: "24"
+    width: 1/2
+  titleColor:
+    label: Colore titolo
+    type: select
+    default: black
+    width: 1/2
+    options:
+      black: Nero (#000000)
+      white: Bianco (#FFFFFF)
+      green: Verde (#00FF80)
+  titleUppercase:
+    label: Titolo maiuscolo
+    type: toggle
+    default: false
+    width: 1/2

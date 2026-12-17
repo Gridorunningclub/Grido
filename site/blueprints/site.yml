@@ -192,6 +192,47 @@ tabs:
             layout: cards
             help: Copertina mostrata nella card alta 317 px. Se vuota, viene mostrato uno sfondo grigio temporaneo.
 
+  prodottiRisma:
+    label: Prodotti Risma
+    icon: bag
+    fields:
+      prodottiRisma:
+        label: Prodotti Risma
+        type: structure
+        help: Aggiungi o modifica i prodotti a marchio Risma. Ogni card occupa 2 colonne ed è alta 658 px, con casella prezzo e casella titolo prodotto modificabili manualmente.
+        columns:
+          title:
+            label: Titolo prodotto
+          price:
+            label: Prezzo
+          image:
+            label: Immagine
+        fields:
+          title:
+            label: Titolo del prodotto
+            type: text
+            required: true
+            placeholder: Inserisci il titolo del prodotto
+            width: 1/2
+          price:
+            label: Prezzo
+            type: text
+            placeholder: es. 25,00 €
+            width: 1/2
+          url:
+            label: Link esterno (opzionale)
+            type: url
+            placeholder: https://...
+            width: 1/1
+          image:
+            label: Immagine prodotto (2 colonne × 658 px)
+            type: filepicker
+            query: site.index.images.add(site.images)
+            multiple: false
+            max: 1
+            layout: cards
+            help: Immagine mostrata nella card alta 658 px. Se vuota, viene mostrato uno sfondo grigio temporaneo.
+
   negozio:
     label: Negozio
     icon: cart

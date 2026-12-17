@@ -2291,3 +2291,84 @@ body.is-newsletter-open .newsletter-bar {
   font-weight: var(--font-weight-regular);
   font-variation-settings: 'wght' 400, 'slnt' 0;
 }
+
+/* ==========================================================================
+   Prodotti Risma Block (2-column cards, 658px height + price & title boxes)
+   ========================================================================== */
+
+.block-prodotti-risma {
+  width: 100%;
+}
+
+.prodotti-risma-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: 40px;
+  width: 100%;
+}
+
+.layout-column.col-span-4 .prodotti-risma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.layout-column.col-span-3 .prodotti-risma-grid { grid-template-columns: 1fr; }
+.layout-column.col-span-2 .prodotti-risma-grid { grid-template-columns: 1fr; }
+
+.risma-product-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.risma-product-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+.risma-product-media {
+  width: 100%;
+  height: 658px;
+  background-color: #D9D9D9;
+  overflow: hidden;
+}
+
+.risma-product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.risma-product-price {
+  margin: 12px 0 0;
+  font-family: var(--font-sans);
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.risma-product-title {
+  margin: 6px 0 0;
+  font-family: var(--font-sans);
+  font-style: normal;
+  line-height: 1.2;
+}
+
+.risma-product-text--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
+.risma-product-text--medium  { font-weight: var(--font-weight-medium); font-variation-settings: 'wght' 500, 'slnt' 0; }
+.risma-product-text--bold    { font-weight: var(--font-weight-bold); font-variation-settings: 'wght' 700, 'slnt' 0; }
+
+.risma-product-text--color-black { color: var(--color-black); }
+.risma-product-text--color-white { color: var(--color-white); }
+.risma-product-text--color-green { color: var(--color-green); }
+
+.risma-product-text--uppercase {
+  text-transform: uppercase;
+}
+
+.prodotti-risma-empty {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--font-weight-regular);
+  font-variation-settings: 'wght' 400, 'slnt' 0;
+}
