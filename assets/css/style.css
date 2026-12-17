@@ -1566,9 +1566,18 @@ body.is-newsletter-open .newsletter-bar {
    Single Product Detail Page
    ========================================================================== */
 
-.product-detail {
+.product-detail,
+.site-main > .page-layout:first-child:has(.product-detail-block) {
   padding-top: calc(64px - var(--grid-gutter));
   row-gap: 0;
+}
+
+.product-detail-block {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  row-gap: 0;
+  width: 100%;
 }
 
 .product-detail-left {

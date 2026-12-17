@@ -1,0 +1,10 @@
+name: Scheda Acquisto Prodotto
+icon: cart
+fields:
+  productPage:
+    label: Prodotto (opzionale)
+    type: pagepicker
+    query: site.find('negozio').children.filterBy('intendedTemplate', 'product')
+    multiple: false
+    max: 1
+    help: Lascia vuoto quando questo blocco è inserito dentro la pagina del prodotto stesso (userà automaticamente i dati della tab "Dettagli prodotto").

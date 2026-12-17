@@ -2,6 +2,10 @@ Title: Felpa zerosforzo
 
 ----
 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"productpage":[]},"id":"p1u2r3c4-5h6a-7s8e-9f0e-1l2p3a4z5s6f","isHidden":false,"type":"custom-product-purchase"}],"id":"c1o2l3f4-5e6l-7p8a-9z0e-1r2o3s4f5o6r","width":"1/1"}],"id":"l1a2y3o4-5u6t-7f8e-9l0p-1a2z3e4r5o6s"}]
+
+----
+
 Price: 90.00 EUR
 
 ----

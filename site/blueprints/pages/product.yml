@@ -1,6 +1,12 @@
 title: Prodotto
 
 tabs:
+  content:
+    label: Contenuto pagina
+    icon: layout
+    fields:
+      layout: fields/layout
+
   product:
     label: Dettagli prodotto
     icon: cart

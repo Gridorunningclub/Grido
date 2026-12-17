@@ -59,5 +59,6 @@ fieldsets:
   - custom-prodotti-risma
   - custom-negozio-products
   - custom-negozio-cards
+  - custom-product-purchase
   - custom-button
   - custom-spacer

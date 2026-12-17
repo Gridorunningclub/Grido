@@ -2,6 +2,10 @@ Title: Maglia zeropeso
 
 ----
 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"productpage":[]},"id":"p1u2r3c4-5h6a-7s8e-9m0a-1g2l3i4a5z6p","isHidden":false,"type":"custom-product-purchase"}],"id":"c1o2l3m4-5a6g-7l8i-9a0z-1e2r3o4p5e6s","width":"1/1"}],"id":"l1a2y3o4-5u6t-7m8a-9g0l-1i2a3z4e5r6o"}]
+
+----
+
 Collectionlabel: 
 
 ----
@@ -114,7 +118,7 @@ Detailstextsize: 16
 
 ----
 
-Detailstextweight: regular
+Detailstextweight: medium
 
 ----
 
@@ -130,7 +134,7 @@ Descriptiontextsize: 16
 
 ----
 
-Descriptiontextweight: regular
+Descriptiontextweight: medium
 
 ----
 
@@ -142,11 +146,15 @@ Buyweight: bold
 
 ----
 
-Cardimage: - 'file://jyjuquosj9qfmgfd'
+Cardimage: - 'file://fsxv9v2ggp76ru6f'
 
 ----
 
-Galleryimages: 
+Galleryimages:
+
+- 'file://61nbhzthgqcmf5lz'
+- 'file://bz6gdoqrpifsypcc'
+- 'file://8y4zt0dwbdgsarek'
 
 ----
 
