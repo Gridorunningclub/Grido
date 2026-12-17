@@ -1,5 +1,8 @@
 <?php
 $linkedEventKey = trim($block->linkedEvent()->value() ?? '');
+if ($linkedEventKey === '' && !empty($forceLinkedEvent)) {
+  $linkedEventKey = trim((string) $forceLinkedEvent);
+}
 $linkedEvent = null;
 
 if ($linkedEventKey !== '') {

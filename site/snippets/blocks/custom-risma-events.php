@@ -1,6 +1,9 @@
 <?php
 $events = collection('risma-eventi');
 $linkedEventKey = trim($block->linkedEvent()->value() ?? '');
+if ($linkedEventKey === '' && !empty($forceLinkedEvent)) {
+  $linkedEventKey = trim((string) $forceLinkedEvent);
+}
 $showPast = $block->showPast()->toBool() || !empty($forceShowPast);
 $todayStart = strtotime('today 00:00:00');
 

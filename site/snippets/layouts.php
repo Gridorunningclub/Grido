@@ -40,6 +40,8 @@ $renderSection = function ($layout, array $extraClasses = []) {
   $hasRismaCardBlock = false;
   $hasRismaDetailsBlock = false;
   $rismaShowPast = false;
+  $rismaCardLinkedEvent = '';
+  $rismaDetailsLinkedEvent = '';
 
   foreach ($columns as $column) {
     foreach ($column->blocks() as $block) {
@@ -48,10 +50,18 @@ $renderSection = function ($layout, array $extraClasses = []) {
         if ($block->showPast()->toBool()) {
           $rismaShowPast = true;
         }
+        $key = trim($block->linkedEvent()->value() ?? '');
+        if ($key !== '') {
+          $rismaCardLinkedEvent = $key;
+        }
       } elseif ($block->type() === 'custom-risma-details') {
         $hasRismaDetailsBlock = true;
         if ($block->showPast()->toBool()) {
           $rismaShowPast = true;
+        }
+        $key = trim($block->linkedEvent()->value() ?? '');
+        if ($key !== '') {
+          $rismaDetailsLinkedEvent = $key;
         }
       }
     }
@@ -61,8 +71,17 @@ $renderSection = function ($layout, array $extraClasses = []) {
   foreach ($columns as $column) {
     $colHtml = '';
     foreach ($column->blocks() as $block) {
-      if ($rismaShowPast && ($block->type() === 'custom-risma-details' || $block->type() === 'custom-risma-events')) {
-        $colHtml .= snippet('blocks/' . $block->type(), ['block' => $block, 'forceShowPast' => true], true);
+      if ($block->type() === 'custom-risma-events' || $block->type() === 'custom-risma-details') {
+        $params = ['block' => $block];
+        if ($rismaShowPast) {
+          $params['forceShowPast'] = true;
+        }
+        if ($block->type() === 'custom-risma-events' && $rismaCardLinkedEvent === '' && $rismaDetailsLinkedEvent !== '') {
+          $params['forceLinkedEvent'] = $rismaDetailsLinkedEvent;
+        } elseif ($block->type() === 'custom-risma-details' && $rismaDetailsLinkedEvent === '' && $rismaCardLinkedEvent !== '') {
+          $params['forceLinkedEvent'] = $rismaCardLinkedEvent;
+        }
+        $colHtml .= snippet('blocks/' . $block->type(), $params, true);
       } else {
         $colHtml .= (string) $block;
       }
