@@ -14,7 +14,7 @@ $layouts = $page->layout()->toLayouts();
   <?= js('assets/js/newsletter-modal.js', ['defer' => true]) ?>
   <?= js('assets/js/product-detail.js', ['defer' => true]) ?>
 </head>
-<body>
+<body class="is-product-page">
   <?php snippet('header', [
     'hasHero' => false,
     'backLink' => $shopPage ? ['url' => $shopPage->url(), 'label' => 'Torna al negozio'] : null,

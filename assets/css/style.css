@@ -1582,6 +1582,33 @@ body.is-newsletter-open .newsletter-bar {
   width: 100%;
 }
 
+body.is-product-page .page-layout:has(+ .page-layout .product-detail-block) {
+  padding-bottom: 96px;
+}
+
+body.is-product-page .page-layout:has(+ .page-layout .product-detail-block) .block-text:not(.block-text--box) > :last-child {
+  text-box-trim: trim-end;
+  text-box-edge: cap alphabetic;
+}
+
+body.is-product-page .page-layout:has(.product-detail-block) {
+  padding-bottom: 64px;
+}
+
+body.is-product-page .page-layout:has(.product-detail-block) + .page-layout {
+  padding-bottom: 64px;
+}
+
+body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .block-text:not(.block-text--box) > :first-child {
+  text-box-trim: trim-start;
+  text-box-edge: cap alphabetic;
+}
+
+body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .block-text:not(.block-text--box) > :last-child {
+  text-box-trim: trim-end;
+  text-box-edge: cap alphabetic;
+}
+
 .product-detail-left {
   grid-column: 1 / span 2;
   grid-row: 1;
