@@ -2392,7 +2392,7 @@ body.is-newsletter-open .newsletter-bar {
 }
 
 .risma-product-title {
-  margin: 6px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-sans);
   font-style: normal;
   line-height: 1.2;
