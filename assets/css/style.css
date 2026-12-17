@@ -2401,13 +2401,17 @@ body.is-newsletter-open .newsletter-bar {
   font-family: var(--font-sans);
   font-style: normal;
   line-height: 1.2;
+  text-box-trim: trim-both;
+  text-box-edge: cap text;
 }
 
 .risma-product-title {
-  margin: 6px 0 0;
+  margin: 12px 0 0;
   font-family: var(--font-sans);
   font-style: normal;
   line-height: 1.2;
+  text-box-trim: trim-both;
+  text-box-edge: cap text;
 }
 
 .risma-product-text--regular { font-weight: var(--font-weight-regular); font-variation-settings: 'wght' 400, 'slnt' 0; }
