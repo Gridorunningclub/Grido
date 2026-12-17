@@ -201,7 +201,7 @@ body:not(.is-risma-subpage) .site-main:has(> .page-layout:first-child > .layout-
 }
 
 body.is-risma-subpage .site-main {
-  padding-top: calc((var(--header-height) * 4) + 64px);
+  padding-top: calc((var(--header-height) * 4) + var(--grid-gutter));
 }
 
 .site-main {
