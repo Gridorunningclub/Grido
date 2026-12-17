@@ -2210,7 +2210,7 @@ body.is-newsletter-open .newsletter-bar {
 .block-double-text {
   display: flex;
   flex-direction: column;
-  gap: var(--grid-gutter);
+  gap: 6px;
   width: 100%;
 }
 
