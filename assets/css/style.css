@@ -1160,6 +1160,32 @@ body.is-hero-complete .hero-logo--diff {
   font-variation-settings: 'wght' 400, 'slnt' 0;
 }
 
+.corri-events-full-list {
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+  width: 100%;
+}
+
+.corri-events-full-row {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  align-items: stretch;
+  width: 100%;
+}
+
+.corri-events-full-card,
+.corri-events-full-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.corri-events-full-details > .block-corri-details {
+  flex: 1 1 auto;
+}
+
 /* ==========================================================================
    Custom Footer Block (6-column grid; cols 1-2 white, bottom-aligned)
    ========================================================================== */
@@ -2805,6 +2831,20 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   .corri-events-grid,
   .corri-events-grid--single {
     grid-template-columns: 1fr;
+  }
+
+  .corri-events-full-list {
+    gap: 56px;
+  }
+
+  .corri-events-full-row {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .corri-events-full-card,
+  .corri-events-full-details {
+    grid-column: 1 / -1;
   }
 
   .corri-event-card,

@@ -31,8 +31,24 @@ Corrievents:
   time: '18:30:00'
   difficulty: s
   location: RISMA
+  groupsize: 'Forma gruppi da 3'
+  description: '<p>Dimentica le solite gare dove si guarda solo l''orologio e si corre a testa bassa. La caccia al tesoro di Grido è il format che ribalta le regole del gioco.<br>Vi dividerete in team e avrete una mappa, una serie di indizi e una missione: scovare tutti i checkpoint nascosti tra le strade e i sentieri. Non basta avere gamba; per sbloccare le tappe dovrete usare la testa, orientarvi al volo e superare piccole sfide lungo il percorso.</p>'
+  buttontext: PARTECIPA
+  buttonurl: ''
   image:
     - 'file://puooj6qjcvqjcuan'
+-
+  title: 'Caccia al tesoro'
+  date: '2027-02-11'
+  time: '18:30:00'
+  difficulty: t
+  location: RISMA
+  groupsize: 'Forma gruppi da 3'
+  description: '<p>Descrizione del secondo evento modificabile da Site → Corri.</p>'
+  buttontext: PARTECIPA
+  buttonurl: ''
+  image:
+    - 'file://a5u00ioatfdudbph'
 
 ----
 
@@ -45,26 +61,111 @@ Rismaevents:
   location: RISMA
   image:
     - 'file://7yewpokalnfs2kir'
+-
+  title: 'Giorgio Camuffo'
+  date: '2026-11-16'
+  time: '16:30:00'
+  location: RISMA
+  image:
+    - 'file://sxdlyxtdxtnt2x3m'
 
 ----
 
 Libreriarisma:
 
 -
-  title: 'erotic review'
+  title: 'Erotic review'
+  price: '10.00 EUR'
   url: ''
   image:
     - 'file://mpriz6lkfbm4x56z'
 -
-  title: hero
+  title: Hero
+  price: '15.00 EUR'
   url: ''
   image:
     - 'file://l5pysohsvghdkgvv'
 -
-  title: outpump
+  title: Outpump
+  price: '20.00 EUR'
   url: ''
   image:
     - 'file://onpkk2mqhtrbw9go'
+-
+  title: 'Erotic review'
+  price: '10.00 EUR'
+  url: ''
+  image:
+    - 'file://mpriz6lkfbm4x56z'
+-
+  title: Hero
+  price: '15.00 EUR'
+  url: ''
+  image:
+    - 'file://l5pysohsvghdkgvv'
+-
+  title: Outpump
+  price: '20.00 EUR'
+  url: ''
+  image:
+    - 'file://onpkk2mqhtrbw9go'
+-
+  title: 'Erotic review'
+  price: '10.00 EUR'
+  url: ''
+  image:
+    - 'file://mpriz6lkfbm4x56z'
+-
+  title: Hero
+  price: '15.00 EUR'
+  url: ''
+  image:
+    - 'file://l5pysohsvghdkgvv'
+-
+  title: Outpump
+  price: '20.00 EUR'
+  url: ''
+  image:
+    - 'file://onpkk2mqhtrbw9go'
+-
+  title: 'Erotic review'
+  price: '10.00 EUR'
+  url: ''
+  image:
+    - 'file://mpriz6lkfbm4x56z'
+-
+  title: Hero
+  price: '15.00 EUR'
+  url: ''
+  image:
+    - 'file://l5pysohsvghdkgvv'
+-
+  title: Outpump
+  price: '20.00 EUR'
+  url: ''
+  image:
+    - 'file://onpkk2mqhtrbw9go'
+
+----
+
+Prodottirisma:
+
+-
+  title: 'calzini risma'
+  price: '25,00 €'
+  url: ''
+  image:
+    - 'file://52i3kdofc3toylm1'
+-
+  title: 'Prodotto Risma 2'
+  price: '30,00 €'
+  url: ''
+  image: []
+-
+  title: 'Prodotto Risma 3'
+  price: '35,00 €'
+  url: ''
+  image: []
 
 ----
 
@@ -93,23 +194,3 @@ Footernewsletterurl:
 ----
 
 Logo: - 'file://hchqhv4daroeiull'
-
-----
-
-Prodottirisma:
-
-- 
-  title: Prodotto Risma 1
-  price: 25,00 €
-  url: ""
-  image: [ ]
-- 
-  title: Prodotto Risma 2
-  price: 30,00 €
-  url: ""
-  image: [ ]
-- 
-  title: Prodotto Risma 3
-  price: 35,00 €
-  url: ""
-  image: [ ]

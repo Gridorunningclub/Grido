@@ -1,6 +1,15 @@
 name: Eventi Corri
 icon: calendar
 fields:
+  layoutMode:
+    label: Modalità visualizzazione
+    type: select
+    default: cards-only
+    width: 1/1
+    options:
+      cards-only: Solo card immagine (es. Home)
+      full-rows: Lista completa automatica — Card (1/3) + Scheda dettagli (2/3)
+    help: In modalità "Lista completa automatica" ogni evento aggiunto in Site → Corri compare automaticamente con card e scheda dettagli.
   limit:
     label: Numero massimo di eventi
     type: number
@@ -12,4 +21,14 @@ fields:
     label: Mostra anche eventi passati
     type: toggle
     default: false
+    width: 1/2
+  titleSize:
+    extends: fields/font-size
+    label: Corpo titolo (lista completa)
+    default: "84"
+    width: 1/2
+  textSize:
+    extends: fields/font-size
+    label: Corpo testi dettagli (lista completa)
+    default: "24"
     width: 1/2

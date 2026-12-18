@@ -99,6 +99,35 @@ tabs:
             type: text
             required: true
             placeholder: es. Piazza della Libertà, San Marino
+            width: 1/2
+          groupSize:
+            label: Dimensione gruppi (opzionale)
+            type: text
+            placeholder: es. Forma gruppi da 3
+            width: 1/2
+          description:
+            label: Descrizione evento
+            type: writer
+            nodes:
+              - paragraph
+              - bulletList
+            marks:
+              - bold
+              - italic
+              - link
+            placeholder: Descrizione completa dell'evento...
+            width: 1/1
+          buttonText:
+            label: Testo pulsante CTA
+            type: text
+            default: PARTECIPA
+            placeholder: PARTECIPA
+            width: 1/2
+          buttonUrl:
+            label: Link esterno pulsante (opzionale)
+            type: url
+            placeholder: Lascia vuoto per aprire il box email "PARTECIPA"
+            width: 1/2
           image:
             label: Immagine di sfondo
             type: filepicker
