@@ -1,9 +1,19 @@
 <?php
 
-use Kirby\Cms\Structure;
+use Kirby\Cms\Pages;
 
-return function ($site): Structure {
-  $events = $site->rismaEvents()->toStructure();
+return function ($site): Pages {
+  $eventsParent = $site->find('risma/eventi');
+
+  if (!$eventsParent) {
+    return new Pages();
+  }
+
+  $events = $eventsParent
+    ->children()
+    ->listed()
+    ->filterBy('intendedTemplate', 'risma-event');
+
   $todayStart = strtotime('today 00:00:00');
 
   return $events->sortBy(function ($event) use ($todayStart) {

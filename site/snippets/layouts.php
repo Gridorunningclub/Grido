@@ -41,8 +41,8 @@ $renderSection = function ($layout, array $extraClasses = []) use (&$lastNegozio
   $hasRismaCardBlock = false;
   $hasRismaDetailsBlock = false;
   $rismaShowPast = false;
-  $rismaCardLinkedEvent = '';
-  $rismaDetailsLinkedEvent = '';
+  $rismaCardLinkedPage = null;
+  $rismaDetailsLinkedPage = null;
 
   foreach ($columns as $column) {
     foreach ($column->blocks() as $block) {
@@ -57,18 +57,18 @@ $renderSection = function ($layout, array $extraClasses = []) use (&$lastNegozio
         if ($block->showPast()->toBool()) {
           $rismaShowPast = true;
         }
-        $key = trim($block->linkedEvent()->value() ?? '');
-        if ($key !== '') {
-          $rismaCardLinkedEvent = $key;
+        $linked = $block->linkedEvent()->toPage();
+        if ($linked) {
+          $rismaCardLinkedPage = $linked;
         }
       } elseif ($block->type() === 'custom-risma-details') {
         $hasRismaDetailsBlock = true;
         if ($block->showPast()->toBool()) {
           $rismaShowPast = true;
         }
-        $key = trim($block->linkedEvent()->value() ?? '');
-        if ($key !== '') {
-          $rismaDetailsLinkedEvent = $key;
+        $linked = $block->linkedEvent()->toPage();
+        if ($linked) {
+          $rismaDetailsLinkedPage = $linked;
         }
       }
     }
@@ -83,10 +83,10 @@ $renderSection = function ($layout, array $extraClasses = []) use (&$lastNegozio
         if ($rismaShowPast) {
           $params['forceShowPast'] = true;
         }
-        if ($block->type() === 'custom-risma-events' && $rismaCardLinkedEvent === '' && $rismaDetailsLinkedEvent !== '') {
-          $params['forceLinkedEvent'] = $rismaDetailsLinkedEvent;
-        } elseif ($block->type() === 'custom-risma-details' && $rismaDetailsLinkedEvent === '' && $rismaCardLinkedEvent !== '') {
-          $params['forceLinkedEvent'] = $rismaCardLinkedEvent;
+        if ($block->type() === 'custom-risma-events' && !$rismaCardLinkedPage && $rismaDetailsLinkedPage) {
+          $params['forceLinkedEventPage'] = $rismaDetailsLinkedPage;
+        } elseif ($block->type() === 'custom-risma-details' && !$rismaDetailsLinkedPage && $rismaCardLinkedPage) {
+          $params['forceLinkedEventPage'] = $rismaCardLinkedPage;
         }
         $colHtml .= snippet('blocks/' . $block->type(), $params, true);
       } elseif ($block->type() === 'custom-double-text' && $lastNegozioProduct) {

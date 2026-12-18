@@ -11,9 +11,12 @@ $rismaSource = null;
 $isRismaSubpage = false;
 if ($page->intendedTemplate()->name() === 'risma') {
   $rismaSource = $page;
-} elseif ($page->parent() && $page->parent()->intendedTemplate()->name() === 'risma') {
-  $rismaSource = $page->parent();
-  $isRismaSubpage = true;
+} else {
+  $rismaParent = $page->parents()->filterBy('intendedTemplate', 'risma')->first();
+  if ($rismaParent) {
+    $rismaSource = $rismaParent;
+    $isRismaSubpage = true;
+  }
 }
 
 if ($rismaSource) {
@@ -27,7 +30,7 @@ if ($rismaSource) {
       : ($linkedPage ? $linkedPage->title()->value() : "Pulsante {$i}");
     $arrowField = $rismaSource->content()->get("button{$i}arrow");
     $showArrow = $arrowField->isEmpty() ? true : $arrowField->toBool();
-    $isActive = $linkedPage && $linkedPage->id() === $page->id();
+    $isActive = $linkedPage && ($linkedPage->id() === $page->id() || $page->parents()->has($linkedPage));
     $sideButtons[] = [
       'label' => $label,
       'url' => $url,

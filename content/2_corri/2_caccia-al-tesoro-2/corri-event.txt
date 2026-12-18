@@ -1,0 +1,45 @@
+Title: Caccia al tesoro
+
+----
+
+Layout: 
+
+----
+
+Date: 2027-02-11
+
+----
+
+Time: 18:30:00
+
+----
+
+Difficulty: t
+
+----
+
+Location: RISMA
+
+----
+
+Groupsize: Forma gruppi da 3
+
+----
+
+Description: <p>Descrizione del secondo evento modificabile da Site → Corri.</p>
+
+----
+
+Buttontext: PARTECIPA
+
+----
+
+Buttonurl: 
+
+----
+
+Cardimage: - 'file://11rtxa6qrhrvf6tn'
+
+----
+
+Uuid: corri-event-2

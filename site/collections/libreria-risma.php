@@ -1,7 +1,16 @@
 <?php
 
-use Kirby\Cms\Structure;
+use Kirby\Cms\Pages;
 
-return function ($site): Structure {
-  return $site->libreriaRisma()->toStructure();
+return function ($site): Pages {
+  $libreriaParent = $site->find('risma/libreria');
+
+  if (!$libreriaParent) {
+    return new Pages();
+  }
+
+  return $libreriaParent
+    ->children()
+    ->listed()
+    ->filterBy('intendedTemplate', 'risma-book');
 };

@@ -1,17 +1,15 @@
 <?php
 $events = collection('risma-eventi');
-$linkedEventKey = trim($block->linkedEvent()->value() ?? '');
-if ($linkedEventKey === '' && !empty($forceLinkedEvent)) {
-  $linkedEventKey = trim((string) $forceLinkedEvent);
-}
+$linkedEventPage = $block->linkedEvent()->toPage() ?? ($forceLinkedEventPage ?? null);
+$hasLinkedFilter = $block->linkedEvent()->isNotEmpty() || !empty($forceLinkedEventPage);
 $showPast = $block->showPast()->toBool() || !empty($forceShowPast);
 $todayStart = strtotime('today 00:00:00');
 
-if ($linkedEventKey !== '') {
-  $events = $events->filter(function ($event) use ($linkedEventKey) {
-    $key = trim($event->title()->value() ?? '') . '|' . trim($event->date()->value() ?? '');
-    return $key === $linkedEventKey;
-  });
+if ($hasLinkedFilter) {
+  if (!$linkedEventPage) {
+    return;
+  }
+  $events = $events->filter(fn ($event) => $event->id() === $linkedEventPage->id());
 }
 
 if (!$showPast) {
@@ -25,14 +23,14 @@ if (!$showPast) {
   });
 }
 
-if ($linkedEventKey === '') {
+if (!$hasLinkedFilter) {
   $limit = $block->limit()->isNotEmpty() ? (int) $block->limit()->value() : 0;
   if ($limit > 0) {
     $events = $events->limit($limit);
   }
 }
 
-if ($linkedEventKey !== '' && $events->isEmpty()) {
+if ($hasLinkedFilter && $events->isEmpty()) {
   return;
 }
 ?>
@@ -41,12 +39,17 @@ if ($linkedEventKey !== '' && $events->isEmpty()) {
     <?php $isSingle = $events->count() === 1; ?>
     <div class="corri-events-grid<?= $isSingle ? ' corri-events-grid--single' : '' ?>">
       <?php foreach ($events as $event): ?>
-        <?php $bgImage = $event->image()->toFile(); ?>
-        <article class="corri-event-card col-span-2" aria-label="<?= $event->title()->html() ?>">
+        <?php
+        $bgImage = $event->cardImage()->toFile() ?? $event->images()->first();
+        $hasEventPage = $event->layout()->toLayouts()->isNotEmpty();
+        $cardTag = $hasEventPage ? 'a' : 'article';
+        $cardHrefAttr = $hasEventPage ? ' href="' . esc($event->url(), 'attr') . '"' : '';
+        ?>
+        <<?= $cardTag ?><?= $cardHrefAttr ?> class="corri-event-card col-span-2" aria-label="<?= $event->title()->html() ?>">
           <?php if ($bgImage): ?>
             <img class="corri-event-card-bg" src="<?= $bgImage->url() ?>" alt="<?= $event->title()->html() ?>">
           <?php endif ?>
-        </article>
+        </<?= $cardTag ?>>
       <?php endforeach ?>
     </div>
   <?php else: ?>

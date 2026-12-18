@@ -1,0 +1,21 @@
+Title: Prodotto Risma 2
+
+----
+
+Layout: 
+
+----
+
+Price: 30,00 €
+
+----
+
+Externalurl: 
+
+----
+
+Cardimage: 
+
+----
+
+Uuid: risma-product-2

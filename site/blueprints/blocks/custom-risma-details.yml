@@ -3,13 +3,10 @@ icon: calendar
 fields:
   linkedEvent:
     label: Evento collegato (collection "Eventi Risma")
-    type: select
-    options:
-      type: query
-      query: site.rismaEvents.toStructure
-      text: "{{ structureItem.title }} ({{ structureItem.date }})"
-      value: "{{ structureItem.title }}|{{ structureItem.date }}"
-    placeholder: Nessun collegamento (sempre visibile)
+    type: pagepicker
+    query: site.find('risma/eventi').children.filterBy('intendedTemplate', 'risma-event')
+    multiple: false
+    max: 1
     width: 1/1
     help: Collega questa scheda a un evento di "Eventi Risma". Quando la data dell'evento è superata (o l'evento viene rimosso), la scheda non comparirà più sul sito. Se lasci vuoti titolo, data o orario qui sotto, verranno presi automaticamente dall'evento collegato.
   showPast:

@@ -1,0 +1,48 @@
+title: Evento Risma
+
+tabs:
+  content:
+    label: Contenuto pagina
+    icon: layout
+    fields:
+      layout: fields/layout
+
+  details:
+    label: Dettagli evento
+    icon: calendar
+    fields:
+      date:
+        label: Data
+        type: date
+        display: DD/MM/YYYY
+        required: true
+        width: 1/3
+      time:
+        label: Orario
+        type: time
+        notation: 24
+        display: HH:mm
+        required: true
+        width: 1/3
+      location:
+        label: Luogo
+        type: text
+        required: true
+        placeholder: es. RISMA, San Marino
+        width: 1/3
+      cardImage:
+        label: Immagine di sfondo
+        type: filepicker
+        query: page.images.add(page.parent.images).add(site.images)
+        multiple: false
+        max: 1
+        layout: cards
+        help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
+
+  media:
+    label: File
+    icon: image
+    fields:
+      files:
+        label: Immagini e file dell'evento
+        type: filelist

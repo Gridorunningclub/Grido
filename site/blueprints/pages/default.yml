@@ -24,3 +24,7 @@ tabs:
             templates:
               - default
               - product
+              - corri-event
+              - risma-event
+              - risma-book
+              - risma-product

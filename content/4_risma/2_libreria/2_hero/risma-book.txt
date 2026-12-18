@@ -1,0 +1,21 @@
+Title: Hero
+
+----
+
+Layout: 
+
+----
+
+Price: 15.00 EUR
+
+----
+
+Externalurl: 
+
+----
+
+Cardimage: - 'file://l5pysohsvghdkgvv'
+
+----
+
+Uuid: risma-book-2

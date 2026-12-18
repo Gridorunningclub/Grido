@@ -1,0 +1,21 @@
+Title: calzini risma
+
+----
+
+Layout: 
+
+----
+
+Price: 25,00 €
+
+----
+
+Externalurl: 
+
+----
+
+Cardimage: - 'file://52i3kdofc3toylm1'
+
+----
+
+Uuid: risma-product-1

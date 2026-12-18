@@ -52,14 +52,17 @@ $priceClassAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $priceClass
     <div class="libreria-risma-grid">
       <?php foreach ($books as $book): ?>
         <?php
-        $cover = $book->image()->toFile();
+        $cover = $book->cardImage()->toFile() ?? $book->images()->first();
         $bookTitle = $book->title();
         $bookPrice = $book->price();
-        $bookUrl = $book->url()->value();
+        $bookExternalUrl = trim($book->externalUrl()->value() ?? '');
+        $bookHasPage = $book->layout()->toLayouts()->isNotEmpty();
+        $bookUrl = $bookExternalUrl !== '' ? $bookExternalUrl : ($bookHasPage ? $book->url() : '');
+        $isExternal = $bookExternalUrl !== '';
         ?>
         <article class="libreria-book-card">
-          <?php if (!empty($bookUrl)): ?>
-            <a class="libreria-book-link" href="<?= esc($bookUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer">
+          <?php if ($bookUrl !== ''): ?>
+            <a class="libreria-book-link" href="<?= esc($bookUrl, 'attr') ?>"<?= $isExternal ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
           <?php endif ?>
           <div class="libreria-book-cover">
             <?php if ($cover): ?>

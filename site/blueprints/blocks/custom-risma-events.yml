@@ -3,15 +3,12 @@ icon: calendar
 fields:
   linkedEvent:
     label: Evento collegato (collection "Eventi Risma")
-    type: select
-    options:
-      type: query
-      query: site.rismaEvents.toStructure
-      text: "{{ structureItem.title }} ({{ structureItem.date }})"
-      value: "{{ structureItem.title }}|{{ structureItem.date }}"
-    placeholder: Automatico (tutti i prossimi eventi)
+    type: pagepicker
+    query: site.find('risma/eventi').children.filterBy('intendedTemplate', 'risma-event')
+    multiple: false
+    max: 1
     width: 1/1
-    help: Se selezioni un evento specifico, verrà mostrata solo la sua card e sparirà automaticamente a data superata.
+    help: Se selezioni un evento specifico, verrà mostrata solo la sua card e sparirà automaticamente a data superata. Lascia vuoto per mostrare automaticamente tutti i prossimi eventi.
   limit:
     label: Numero massimo di eventi
     type: number

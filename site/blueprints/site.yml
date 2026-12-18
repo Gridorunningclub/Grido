@@ -50,92 +50,12 @@ tabs:
     fields:
       corriEvents:
         label: Eventi Corri
-        type: structure
-        help: Aggiungi o modifica gli eventi della collection "corri". Nel frontend verranno ordinati automaticamente dal più vicino alla data di oggi.
-        columns:
-          title:
-            label: Titolo
-          date:
-            label: Data
-          time:
-            label: Orario
-          difficulty:
-            label: Livello
-          location:
-            label: Luogo
-        fields:
-          title:
-            label: Titolo
-            type: text
-            required: true
-          date:
-            label: Data
-            type: date
-            display: DD/MM/YYYY
-            required: true
-            width: 1/3
-          time:
-            label: Orario
-            type: time
-            notation: 24
-            display: HH:mm
-            required: true
-            width: 1/3
-          difficulty:
-            label: Livello di difficoltà
-            type: toggles
-            default: s
-            required: true
-            width: 1/3
-            options:
-              - value: s
-                text: S
-              - value: n
-                text: N
-              - value: t
-                text: T
-          location:
-            label: Luogo
-            type: text
-            required: true
-            placeholder: es. Piazza della Libertà, San Marino
-            width: 1/2
-          groupSize:
-            label: Dimensione gruppi (opzionale)
-            type: text
-            placeholder: es. Forma gruppi da 3
-            width: 1/2
-          description:
-            label: Descrizione evento
-            type: writer
-            nodes:
-              - paragraph
-              - bulletList
-            marks:
-              - bold
-              - italic
-              - link
-            placeholder: Descrizione completa dell'evento...
-            width: 1/1
-          buttonText:
-            label: Testo pulsante CTA
-            type: text
-            default: PARTECIPA
-            placeholder: PARTECIPA
-            width: 1/2
-          buttonUrl:
-            label: Link esterno pulsante (opzionale)
-            type: url
-            placeholder: Lascia vuoto per aprire il box email "PARTECIPA"
-            width: 1/2
-          image:
-            label: Immagine di sfondo
-            type: filepicker
-            query: site.images
-            multiple: false
-            max: 1
-            layout: cards
-            help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
+        type: pagelist
+        parent: site.find("corri")
+        templates: corri-event
+        create: corri-event
+        info: "{{ page.date }} · {{ page.location }}"
+        help: Aggiungi o modifica gli eventi della collection "corri". Ogni evento ha una propria pagina progettatile manualmente con layout e dettagli evento. Nel frontend verranno ordinati automaticamente dal più vicino alla data di oggi.
 
   rismaEventi:
     label: Eventi Risma
@@ -143,49 +63,12 @@ tabs:
     fields:
       rismaEvents:
         label: Eventi Risma
-        type: structure
-        help: Aggiungi o modifica gli eventi della collection "Eventi Risma". Nel frontend verranno ordinati automaticamente dal più vicino alla data di oggi.
-        columns:
-          title:
-            label: Titolo
-          date:
-            label: Data
-          time:
-            label: Orario
-          location:
-            label: Luogo
-        fields:
-          title:
-            label: Titolo
-            type: text
-            required: true
-          date:
-            label: Data
-            type: date
-            display: DD/MM/YYYY
-            required: true
-            width: 1/3
-          time:
-            label: Orario
-            type: time
-            notation: 24
-            display: HH:mm
-            required: true
-            width: 1/3
-          location:
-            label: Luogo
-            type: text
-            required: true
-            placeholder: es. RISMA, San Marino
-            width: 1/3
-          image:
-            label: Immagine di sfondo
-            type: filepicker
-            query: site.images
-            multiple: false
-            max: 1
-            layout: cards
-            help: Opzionale. Se vuota, la card mostra uno sfondo grigio temporaneo.
+        type: pagelist
+        parent: site.find("risma/eventi")
+        templates: risma-event
+        create: risma-event
+        info: "{{ page.date }} · {{ page.location }}"
+        help: Aggiungi o modifica gli eventi della collection "Eventi Risma". Ogni evento ha una propria pagina progettatile manualmente con layout e dettagli evento. Nel frontend verranno ordinati automaticamente dal più vicino alla data di oggi.
 
   libreriaRisma:
     label: Libreria Risma
@@ -193,40 +76,12 @@ tabs:
     fields:
       libreriaRisma:
         label: Archivio Libreria Risma
-        type: structure
-        help: Aggiungi o modifica i libri disponibili nell'archivio "Libreria Risma". Ogni libro ha una card larga 1 colonna e alta 317 px con titolo e prezzo modificabili.
-        columns:
-          title:
-            label: Titolo libro
-          price:
-            label: Prezzo
-          image:
-            label: Copertina
-        fields:
-          title:
-            label: Titolo del libro
-            type: text
-            required: true
-            placeholder: Inserisci il titolo del libro
-            width: 1/2
-          price:
-            label: Prezzo
-            type: text
-            placeholder: es. 18.00 EUR
-            width: 1/2
-          url:
-            label: Link esterno (opzionale)
-            type: url
-            placeholder: https://...
-            width: 1/1
-          image:
-            label: Immagine copertina (1 colonna × 317 px)
-            type: filepicker
-            query: site.index.images.add(site.images)
-            multiple: false
-            max: 1
-            layout: cards
-            help: Copertina mostrata nella card alta 317 px. Se vuota, viene mostrato uno sfondo grigio temporaneo.
+        type: pagelist
+        parent: site.find("risma/libreria")
+        templates: risma-book
+        create: risma-book
+        info: "{{ page.price }}"
+        help: Aggiungi o modifica i libri disponibili nell'archivio "Libreria Risma". Ogni libro ha una propria pagina progettatile manualmente con copertina, titolo e prezzo.
 
   prodottiRisma:
     label: Prodotti Risma
@@ -234,40 +89,12 @@ tabs:
     fields:
       prodottiRisma:
         label: Prodotti Risma
-        type: structure
-        help: Aggiungi o modifica i prodotti a marchio Risma. Ogni card occupa 2 colonne ed è alta 658 px, con casella prezzo e casella titolo prodotto modificabili manualmente.
-        columns:
-          title:
-            label: Titolo prodotto
-          price:
-            label: Prezzo
-          image:
-            label: Immagine
-        fields:
-          title:
-            label: Titolo del prodotto
-            type: text
-            required: true
-            placeholder: Inserisci il titolo del prodotto
-            width: 1/2
-          price:
-            label: Prezzo
-            type: text
-            placeholder: es. 25,00 €
-            width: 1/2
-          url:
-            label: Link esterno (opzionale)
-            type: url
-            placeholder: https://...
-            width: 1/1
-          image:
-            label: Immagine prodotto (2 colonne × 658 px)
-            type: filepicker
-            query: site.index.images.add(site.images)
-            multiple: false
-            max: 1
-            layout: cards
-            help: Immagine mostrata nella card alta 658 px. Se vuota, viene mostrato uno sfondo grigio temporaneo.
+        type: pagelist
+        parent: site.find("risma/prodotti")
+        templates: risma-product
+        create: risma-product
+        info: "{{ page.price }}"
+        help: Aggiungi o modifica i prodotti a marchio Risma. Ogni prodotto ha una propria pagina progettatile manualmente con immagine, titolo e prezzo.
 
   negozio:
     label: Negozio

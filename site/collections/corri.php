@@ -1,9 +1,19 @@
 <?php
 
-use Kirby\Cms\Structure;
+use Kirby\Cms\Pages;
 
-return function ($site): Structure {
-  $events = $site->corriEvents()->toStructure();
+return function ($site): Pages {
+  $corriPage = $site->find('corri');
+
+  if (!$corriPage) {
+    return new Pages();
+  }
+
+  $events = $corriPage
+    ->children()
+    ->listed()
+    ->filterBy('intendedTemplate', 'corri-event');
+
   $todayStart = strtotime('today 00:00:00');
 
   return $events->sortBy(function ($event) use ($todayStart) {

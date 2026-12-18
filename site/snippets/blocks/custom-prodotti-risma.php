@@ -40,14 +40,17 @@ $titleClassAttr = implode(' ', array_map(fn ($c) => esc($c, 'attr'), $titleClass
     <div class="prodotti-risma-grid">
       <?php foreach ($products as $product): ?>
         <?php
-        $image = $product->image()->toFile();
+        $image = $product->cardImage()->toFile() ?? $product->images()->first();
         $productPrice = $product->price();
         $productTitle = $product->title();
-        $productUrl = $product->url()->value();
+        $productExternalUrl = trim($product->externalUrl()->value() ?? '');
+        $productHasPage = $product->layout()->toLayouts()->isNotEmpty();
+        $productUrl = $productExternalUrl !== '' ? $productExternalUrl : ($productHasPage ? $product->url() : '');
+        $isExternal = $productExternalUrl !== '';
         ?>
         <article class="risma-product-card">
-          <?php if (!empty($productUrl)): ?>
-            <a class="risma-product-link" href="<?= esc($productUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer">
+          <?php if ($productUrl !== ''): ?>
+            <a class="risma-product-link" href="<?= esc($productUrl, 'attr') ?>"<?= $isExternal ? ' target="_blank" rel="noopener noreferrer"' : '' ?>>
           <?php endif ?>
           <div class="risma-product-media">
             <?php if ($image): ?>

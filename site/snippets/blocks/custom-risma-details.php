@@ -1,21 +1,11 @@
 <?php
-$linkedEventKey = trim($block->linkedEvent()->value() ?? '');
-if ($linkedEventKey === '' && !empty($forceLinkedEvent)) {
-  $linkedEventKey = trim((string) $forceLinkedEvent);
-}
-$linkedEvent = null;
+$hasLinkedEventField = $block->linkedEvent()->isNotEmpty() || !empty($forceLinkedEventPage);
+$linkedEvent = $block->linkedEvent()->toPage() ?? ($forceLinkedEventPage ?? null);
 
-if ($linkedEventKey !== '') {
+if ($hasLinkedEventField) {
   $todayStart = strtotime('today 00:00:00');
-  foreach ($site->rismaEvents()->toStructure() as $event) {
-    $key = trim($event->title()->value() ?? '') . '|' . trim($event->date()->value() ?? '');
-    if ($key === $linkedEventKey) {
-      $linkedEvent = $event;
-      break;
-    }
-  }
 
-  if (!$linkedEvent) {
+  if (!$linkedEvent || !$linkedEvent->isListed()) {
     return;
   }
 

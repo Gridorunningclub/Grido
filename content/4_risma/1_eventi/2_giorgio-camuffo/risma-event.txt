@@ -1,0 +1,25 @@
+Title: Giorgio Camuffo
+
+----
+
+Layout: 
+
+----
+
+Date: 2026-11-16
+
+----
+
+Time: 16:30:00
+
+----
+
+Location: RISMA
+
+----
+
+Cardimage: - 'file://sxdlyxtdxtnt2x3m'
+
+----
+
+Uuid: risma-event-giorgio-camuffo

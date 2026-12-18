@@ -1,0 +1,39 @@
+title: Libro Risma
+
+tabs:
+  content:
+    label: Contenuto pagina
+    icon: layout
+    fields:
+      layout: fields/layout
+
+  details:
+    label: Dettagli libro
+    icon: book
+    fields:
+      price:
+        label: Prezzo
+        type: text
+        placeholder: es. 18.00 EUR
+        width: 1/2
+      externalUrl:
+        label: Link esterno (opzionale)
+        type: url
+        placeholder: https://...
+        width: 1/2
+      cardImage:
+        label: Immagine copertina (1 colonna × 317 px)
+        type: filepicker
+        query: page.images.add(page.parent.images).add(site.index.images).add(site.images)
+        multiple: false
+        max: 1
+        layout: cards
+        help: Copertina mostrata nella card alta 317 px. Se vuota, viene mostrato uno sfondo grigio temporaneo.
+
+  media:
+    label: File
+    icon: image
+    fields:
+      files:
+        label: Immagini e file del libro
+        type: filelist

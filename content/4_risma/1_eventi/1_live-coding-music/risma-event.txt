@@ -1,0 +1,25 @@
+Title: Live coding music
+
+----
+
+Layout: 
+
+----
+
+Date: 2026-11-19
+
+----
+
+Time: 18:30:00
+
+----
+
+Location: RISMA
+
+----
+
+Cardimage: - 'file://7yewpokalnfs2kir'
+
+----
+
+Uuid: risma-event-live-coding-music

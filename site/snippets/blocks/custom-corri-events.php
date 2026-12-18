@@ -37,7 +37,10 @@ $difficultyLevels = [
       <div class="corri-events-full-list">
         <?php foreach ($events as $event): ?>
           <?php
-          $bgImage = $event->image()->toFile();
+          $bgImage = $event->cardImage()->toFile() ?? $event->images()->first();
+          $hasEventPage = $event->layout()->toLayouts()->isNotEmpty();
+          $rowCardTag = $hasEventPage ? 'a' : 'article';
+          $rowCardHrefAttr = $hasEventPage ? ' href="' . esc($event->url(), 'attr') . '"' : '';
           $rawDate = trim($event->date()->value() ?? '');
           $parsedDate = $rawDate !== '' ? strtotime($rawDate) : false;
           $formattedDate = $parsedDate ? date('d/m/Y', $parsedDate) : $rawDate;
@@ -49,11 +52,11 @@ $difficultyLevels = [
           ?>
           <div class="corri-events-full-row">
             <div class="corri-events-full-card col-span-2">
-              <article class="corri-event-card" aria-label="<?= $event->title()->html() ?>">
+              <<?= $rowCardTag ?><?= $rowCardHrefAttr ?> class="corri-event-card" aria-label="<?= $event->title()->html() ?>">
                 <?php if ($bgImage): ?>
                   <img class="corri-event-card-bg" src="<?= $bgImage->url() ?>" alt="<?= $event->title()->html() ?>">
                 <?php endif ?>
-              </article>
+              </<?= $rowCardTag ?>>
             </div>
 
             <div class="corri-events-full-details col-span-4">
@@ -157,7 +160,7 @@ $difficultyLevels = [
       <?php $isSingle = $events->count() === 1; ?>
       <div class="corri-events-grid<?= $isSingle ? ' corri-events-grid--single' : '' ?>">
         <?php foreach ($events as $event): ?>
-          <?php $bgImage = $event->image()->toFile(); ?>
+          <?php $bgImage = $event->cardImage()->toFile() ?? $event->images()->first(); ?>
           <<?= $cardTag ?><?= $cardHrefAttr ?> class="corri-event-card col-span-2" aria-label="<?= $event->title()->html() ?>">
             <?php if ($bgImage): ?>
               <img class="corri-event-card-bg" src="<?= $bgImage->url() ?>" alt="<?= $event->title()->html() ?>">
