@@ -11,10 +11,14 @@
     $styles[] = 'aspect-ratio: ' . esc($ratio, 'attr');
   }
   $cropPosition = $block->cropPosition()->or('center')->value();
-  if ($cropPosition === 'top') {
-    $styles[] = 'object-position: center top';
-  } elseif ($cropPosition === 'bottom') {
-    $styles[] = 'object-position: center bottom';
+  $cropPositions = [
+    'top'         => 'center top',
+    'center-high' => '50% 35%',
+    'center-low'  => '50% 65%',
+    'bottom'      => 'center bottom',
+  ];
+  if (isset($cropPositions[$cropPosition])) {
+    $styles[] = 'object-position: ' . $cropPositions[$cropPosition];
   }
   $imgStyle = !empty($styles) ? ' style="' . implode('; ', $styles) . ';"' : '';
   $bottomBar = $block->bottomBar()->or('none')->value();

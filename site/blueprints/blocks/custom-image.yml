@@ -45,8 +45,10 @@ fields:
     default: center
     width: 1/2
     options:
-      center: Centro
       top: Ancorata in alto (taglia dal basso)
+      center-high: Leggermente più in alto (35%)
+      center: Centro (50%)
+      center-low: Leggermente più in basso (65%)
       bottom: Ancorata in basso (taglia dall'alto)
   caption:
     label: Didascalia
