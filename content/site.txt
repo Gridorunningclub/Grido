@@ -32,7 +32,7 @@ Corrievents:
   difficulty: s
   location: RISMA
   groupsize: 'Forma gruppi da 3'
-  description: '<p>Dimentica le solite gare dove si guarda solo l''orologio e si corre a testa bassa. La caccia al tesoro di Grido è il format che ribalta le regole del gioco.<br>Vi dividerete in team e avrete una mappa, una serie di indizi e una missione: scovare tutti i checkpoint nascosti tra le strade e i sentieri. Non basta avere gamba; per sbloccare le tappe dovrete usare la testa, orientarvi al volo e superare piccole sfide lungo il percorso.</p>'
+  description: "<p>Dimentica le solite gare dove si guarda solo l'orologio e si corre a testa bassa. La caccia al tesoro di Grido è il format che ribalta le regole del gioco.<br>Vi dividerete in team e avrete una mappa, una serie di indizi e una missione: scovare tutti i checkpoint nascosti tra le strade e i sentieri. Non basta avere gamba; per sbloccare le tappe dovrete usare la testa, orientarvi al volo e superare piccole sfide lungo il percorso.</p>"
   buttontext: PARTECIPA
   buttonurl: ''
   image:
@@ -48,7 +48,7 @@ Corrievents:
   buttontext: PARTECIPA
   buttonurl: ''
   image:
-    - 'file://a5u00ioatfdudbph'
+    - 'file://11rtxa6qrhrvf6tn'
 
 ----
 
