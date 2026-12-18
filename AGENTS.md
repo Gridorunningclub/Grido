@@ -22,6 +22,9 @@
 - **Spaziatura verticale tra blocchi (default):** tra un blocco/sezione e l'altro deve esserci sempre una distanza di default di **`60px`** (`--block-gap: 60px`, salvo eccezioni esplicite come `flushTop`/`flushBottom` = `0px` o `gapBottom` = `12px`).
 
 ## Workflow Git obbligatorio
+- **Prima di iniziare qualsiasi nuova modifica (controllo obbligatorio):** verificare **SEMPRE** che la cartella locale sia allineata con `origin/main` (lavorano più colleghi sulla stessa repository):
+  1. Eseguire `git fetch origin` e controllare se `origin/main` è avanti rispetto al branch locale (`git status`).
+  2. Se la repo remota non è allineata alla cartella locale, eseguire sempre `git pull origin main` prima di iniziare a modificare qualsiasi file.
 - **Dopo ogni modifica al sito**, eseguire sempre:
   1. `git status` / `git diff` per verificare i file modificati.
   2. `git add` dei file interessati (rispettando il `.gitignore` di Kirby — non committare mai `/site/accounts/`, `/site/sessions/`, `/site/cache/`, `/site/config/.license` o `/media/*`).
