@@ -2,7 +2,7 @@ Title: calzini risma
 
 ----
 
-Layout: 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"image":["file://52i3kdofc3toylm1"],"alt":"calzini risma","ratio":"","height":658,"fit":"cover","cropposition":"center","caption":"","bottombar":"none","bottombartext":""},"id":"71016d0e-eda3-465d-bb8f-d684aeb4f228","isHidden":false,"type":"custom-image"}],"id":"cad9901a-50a7-4cfb-9028-06e891785e70","width":"1/3"},{"blocks":[{"content":{"linkedproduct":[],"text1":"<p>calzini risma</p>","weight1":"medium","size1":"24","color1":"black","bg1":"none","uppercase1":"false","text2":"<p>25,00 €</p>","weight2":"regular","size2":"16","color2":"black","bg2":"none","uppercase2":"false"},"id":"8e44ffcd-ac27-41af-b333-ff84e3e7fd35","isHidden":false,"type":"custom-double-text"}],"id":"7dffd7d1-3dfd-4c95-acd6-e112692fcfb6","width":"2/3"}],"id":"e8aaaaf7-5b15-4602-a55c-1b301be00ba0"}]
 
 ----
 

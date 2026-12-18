@@ -2,7 +2,7 @@ Title: Outpump
 
 ----
 
-Layout: 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"image":["file://onpkk2mqhtrbw9go"],"alt":"Outpump","ratio":"","height":317,"fit":"cover","cropposition":"center","caption":"","bottombar":"none","bottombartext":""},"id":"c0390637-cc66-49ab-a9a3-10ffde0dcd5f","isHidden":false,"type":"custom-image"}],"id":"47f4ae64-75ca-43f5-ac54-23bd9507dd00","width":"1/3"},{"blocks":[{"content":{"linkedproduct":[],"text1":"<p>Outpump</p>","weight1":"medium","size1":"24","color1":"black","bg1":"none","uppercase1":"false","text2":"<p>20.00 EUR</p>","weight2":"regular","size2":"16","color2":"black","bg2":"none","uppercase2":"true"},"id":"3c91e7da-0291-4ccc-8493-0f15e0cd186a","isHidden":false,"type":"custom-double-text"}],"id":"de778292-1d01-43ad-8138-4d6ae3c75b3b","width":"2/3"}],"id":"0d451a69-d0ca-4c02-b1b1-2ea4d457049f"}]
 
 ----
 

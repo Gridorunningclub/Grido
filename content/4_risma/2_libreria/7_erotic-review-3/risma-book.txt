@@ -2,7 +2,7 @@ Title: Erotic review
 
 ----
 
-Layout: 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"image":["file://mpriz6lkfbm4x56z"],"alt":"Erotic review","ratio":"","height":317,"fit":"cover","cropposition":"center","caption":"","bottombar":"none","bottombartext":""},"id":"1d942821-85db-4841-bb04-f53bbc3f2ade","isHidden":false,"type":"custom-image"}],"id":"66a625f3-ae25-4735-8e03-da56eb5eb96d","width":"1/3"},{"blocks":[{"content":{"linkedproduct":[],"text1":"<p>Erotic review</p>","weight1":"medium","size1":"24","color1":"black","bg1":"none","uppercase1":"false","text2":"<p>10.00 EUR</p>","weight2":"regular","size2":"16","color2":"black","bg2":"none","uppercase2":"true"},"id":"3324eb55-0eb3-40a9-bdb5-eecf4e797651","isHidden":false,"type":"custom-double-text"}],"id":"64872d35-60fc-4d8f-877e-1a21bf85b0b0","width":"2/3"}],"id":"be4803a2-4c98-4bec-8e7b-db9b748d1db7"}]
 
 ----
 

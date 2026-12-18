@@ -2,7 +2,7 @@ Title: Prodotto Risma 2
 
 ----
 
-Layout: 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"image":[],"alt":"Prodotto Risma 2","ratio":"","height":658,"fit":"cover","cropposition":"center","caption":"","bottombar":"none","bottombartext":""},"id":"dc11cd74-d010-4cb3-a17e-aacd0b2e49a5","isHidden":false,"type":"custom-image"}],"id":"c3dbbea0-de22-4406-b6ba-1e26e31e5e92","width":"1/3"},{"blocks":[{"content":{"linkedproduct":[],"text1":"<p>Prodotto Risma 2</p>","weight1":"medium","size1":"24","color1":"black","bg1":"none","uppercase1":"false","text2":"<p>30,00 €</p>","weight2":"regular","size2":"16","color2":"black","bg2":"none","uppercase2":"false"},"id":"3c6ca6e4-b97e-4697-8526-f88154cb14be","isHidden":false,"type":"custom-double-text"}],"id":"b0601756-2d67-4a82-aa23-730bc5cb8542","width":"2/3"}],"id":"ce597789-636e-4b9a-8902-dc64a3628391"}]
 
 ----
 

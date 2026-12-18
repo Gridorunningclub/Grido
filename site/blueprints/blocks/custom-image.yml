@@ -4,7 +4,7 @@ fields:
   image:
     label: File immagine
     type: filepicker
-    query: model.images
+    query: model.images.add(site.index.images).add(site.images)
     multiple: false
     max: 1
     layout: cards

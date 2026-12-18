@@ -2,7 +2,7 @@ Title: Hero
 
 ----
 
-Layout: 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"image":["file://l5pysohsvghdkgvv"],"alt":"Hero","ratio":"","height":317,"fit":"cover","cropposition":"center","caption":"","bottombar":"none","bottombartext":""},"id":"19b45c75-e426-43f4-a09a-73988d2d4af2","isHidden":false,"type":"custom-image"}],"id":"459bf2b8-5b0a-4467-9051-c43267a544b7","width":"1/3"},{"blocks":[{"content":{"linkedproduct":[],"text1":"<p>Hero</p>","weight1":"medium","size1":"24","color1":"black","bg1":"none","uppercase1":"false","text2":"<p>15.00 EUR</p>","weight2":"regular","size2":"16","color2":"black","bg2":"none","uppercase2":"true"},"id":"223a8f60-e338-4770-88d9-6e0b44358002","isHidden":false,"type":"custom-double-text"}],"id":"09849ba2-4e54-4f7c-bca8-27b91b6713c4","width":"2/3"}],"id":"e8630888-190c-422d-bf7b-a1237fd16769"}]
 
 ----
 

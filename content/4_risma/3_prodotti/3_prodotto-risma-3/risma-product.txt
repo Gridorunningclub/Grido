@@ -2,7 +2,7 @@ Title: Prodotto Risma 3
 
 ----
 
-Layout: 
+Layout: [{"attrs":{"background":"white","id":"","flushtop":"false","flushbottom":"false","gapbottom":"false","overlayprev":"false"},"columns":[{"blocks":[{"content":{"image":[],"alt":"Prodotto Risma 3","ratio":"","height":658,"fit":"cover","cropposition":"center","caption":"","bottombar":"none","bottombartext":""},"id":"90ed3339-2459-41b3-a607-38554ebb2a44","isHidden":false,"type":"custom-image"}],"id":"2a66396e-397e-49a0-be28-bbadd5ea6179","width":"1/3"},{"blocks":[{"content":{"linkedproduct":[],"text1":"<p>Prodotto Risma 3</p>","weight1":"medium","size1":"24","color1":"black","bg1":"none","uppercase1":"false","text2":"<p>35,00 €</p>","weight2":"regular","size2":"16","color2":"black","bg2":"none","uppercase2":"false"},"id":"e80f05aa-daaa-44fd-8b39-410f912ee614","isHidden":false,"type":"custom-double-text"}],"id":"eeb66f4b-1c5c-495d-8981-e5f8302ab6b2","width":"2/3"}],"id":"84660b60-e47c-4519-aaf5-6f4efbb7f0a1"}]
 
 ----
 
