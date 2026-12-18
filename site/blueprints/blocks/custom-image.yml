@@ -39,6 +39,15 @@ fields:
     options:
       cover: Riempi larghezza (ritaglia)
       contain: Mantieni proporzioni (adatta larghezza)
+  cropPosition:
+    label: Posizione ritaglio
+    type: select
+    default: center
+    width: 1/2
+    options:
+      center: Centro
+      top: Ancorata in alto (taglia dal basso)
+      bottom: Ancorata in basso (taglia dall'alto)
   caption:
     label: Didascalia
     type: text
