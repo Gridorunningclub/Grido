@@ -28,6 +28,8 @@
   }
 
   function firstPageTitle(arr) {
+    if (!arr) return "";
+    if (typeof arr === "string") return arr.replace("|", " · ");
     if (!Array.isArray(arr) || arr.length === 0) return "";
     const item = arr[0];
     if (!item) return "";
@@ -281,7 +283,7 @@
 
       "custom-risma-events": {
         computed: {
-          linked() { return this.content.linkedevent || ""; },
+          linked() { return firstPageTitle(this.content.linkedevent); },
           showPast() { return toBool(this.content.showpast, false); }
         },
         template: `
@@ -291,7 +293,7 @@
               <span v-if="showPast" class="gp-meta">+ passati</span>
             </div>
             <div class="gp-collection-desc">
-              {{ linked ? 'Collegato a: ' + linked.replace('|', ' · ') : 'Sincronizzato automaticamente con Scheda Evento Risma' }}
+              {{ linked ? 'Collegato a: ' + linked : 'Sincronizzato automaticamente con Scheda Evento Risma' }}
             </div>
           </div>
         `
@@ -299,8 +301,8 @@
 
       "custom-risma-details": {
         computed: {
-          linked() { return this.content.linkedevent || ""; },
-          title() { return this.content.titletext || (this.linked ? this.linked.split("|")[0] : "Scheda Evento Risma"); },
+          linked() { return firstPageTitle(this.content.linkedevent); },
+          title() { return this.content.titletext || this.linked || "Scheda Evento Risma"; },
           date() { return this.content.datetext || ""; },
           time() { return this.content.timetext || ""; },
           type() { return this.content.eventtypetext || this.content.locationtext || ""; },
@@ -311,7 +313,7 @@
           <div class="gp-block" @click="open">
             <div class="gp-head">
               <span class="gp-badge">SCHEDA EVENTO RISMA</span>
-              <span v-if="linked" class="gp-badge gp-badge--green">{{ linked.replace('|', ' · ') }}</span>
+              <span v-if="linked" class="gp-badge gp-badge--green">{{ linked }}</span>
             </div>
             <div class="gp-text-title">{{ title }}</div>
             <div class="gp-meta" style="margin-bottom:4px;">{{ [date, time, type].filter(Boolean).join(' · ') }}</div>
