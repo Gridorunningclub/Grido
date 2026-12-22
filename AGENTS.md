@@ -21,6 +21,13 @@
 - **Contenuto pagine:** ogni pagina gestisce i propri contenuti tramite campo `layout` e blocchi custom (`site/blueprints/fields/layout.yml` e `site/blueprints/blocks/`).
 - **Spaziatura verticale tra blocchi (default):** tra un blocco/sezione e l'altro deve esserci sempre una distanza di default di **`60px`** (`--block-gap: 60px`, salvo eccezioni esplicite come `flushTop`/`flushBottom` = `0px` o `gapBottom` = `12px`).
 
+## Ottimizzazione immagini per il web (regola obbligatoria)
+- **Hook automatico Kirby (`site/config/config.php`):** ogni volta che viene caricata o sostituita un'immagine (`.jpg`, `.jpeg`, `.png`, `.webp`) dal Panel di Kirby (`file.create:after` e `file.replace:after`), viene automaticamente ottimizzata sul posto:
+  - Ridimensionamento proporzionale a lato massimo **`1920px`** (se più grande), preservando l'orientamento EXIF.
+  - Compressione web (JPEG progressivo qualità `80`, WebP qualità `82`, PNG livello `9` con filtri e palette ottimizzata quando riduce il peso senza alterare trasparenze), mantenendo sempre lo stesso nome file e UUID Kirby.
+  - I file **`.svg`** e **`.gif` animate** non vengono alterati per preservare vettorialità e animazioni.
+- **Regola per l'agente:** ogni volta che vengono aggiunte o modificate nuove immagini nella cartella `/content`, verificare sempre che siano ottimizzate per il web prima di committare e pushare su GitHub.
+
 ## Workflow Git obbligatorio
 - **Prima di iniziare qualsiasi nuova modifica (controllo obbligatorio):** verificare **SEMPRE** che la cartella locale sia allineata con `origin/main` (lavorano più colleghi sulla stessa repository):
   1. Eseguire `git fetch origin` e controllare se `origin/main` è avanti rispetto al branch locale (`git status`).
