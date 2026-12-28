@@ -2937,24 +2937,24 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   /* On mobile, activate S/N/T level text only on click/tap (not hover) */
-  .circle-letter:hover,
-  .circle-letter:focus-visible {
+  .block-circle-letter:not(.is-touch-active) .circle-letter:hover,
+  .block-circle-letter:not(.is-touch-active) .circle-letter:focus-visible {
     background-color: transparent;
     border-color: var(--color-black);
   }
 
-  .circle-letter:hover .circle-letter-glyph,
-  .circle-letter:focus-visible .circle-letter-glyph {
+  .block-circle-letter:not(.is-touch-active) .circle-letter:hover .circle-letter-glyph,
+  .block-circle-letter:not(.is-touch-active) .circle-letter:focus-visible .circle-letter-glyph {
     color: var(--color-black);
   }
 
-  .circle-letter:hover + .circle-letter-panel,
-  .circle-letter:focus-visible + .circle-letter-panel {
+  .block-circle-letter:not(.is-touch-active) .circle-letter:hover + .circle-letter-panel,
+  .block-circle-letter:not(.is-touch-active) .circle-letter:focus-visible + .circle-letter-panel {
     opacity: 0;
   }
 
-  .page-layout:has(.circle-letter:hover) .layout-column:not(:has(> .block-circle-letter)),
-  .page-layout:has(.circle-letter:focus-visible) .layout-column:not(:has(> .block-circle-letter)) {
+  .page-layout:not(.has-touch-circle):has(.circle-letter:hover) .layout-column:not(:has(> .block-circle-letter)),
+  .page-layout:not(.has-touch-circle):has(.circle-letter:focus-visible) .layout-column:not(:has(> .block-circle-letter)) {
     opacity: 1;
   }
 
@@ -2972,7 +2972,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .page-layout.has-touch-circle .layout-column:not(:has(> .block-circle-letter)) {
-    opacity: 0;
+    opacity: 0 !important;
   }
 
   /* --- Corri Event Card & Overlay Group --- */
