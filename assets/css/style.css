@@ -3010,9 +3010,17 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     height: 420px;
   }
 
+  .page-layout.page-layout--overlay {
+    row-gap: 0;
+    align-content: center;
+    padding-block: 0;
+  }
+
   .page-layout.page-layout--overlay .corri-event-card {
-    width: min(260px, 72vw);
-    height: 360px;
+    height: calc(clamp(320px, 52vh, 440px) - (var(--grid-margin) * 4));
+    width: auto;
+    aspect-ratio: 460 / 660;
+    max-width: calc(100vw - (var(--grid-margin) * 4));
     margin-inline: auto;
   }
 
