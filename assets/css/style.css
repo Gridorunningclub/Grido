@@ -2829,6 +2829,15 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
 
   .hero-media-bar {
     grid-column: 1 / -1;
+    justify-self: start;
+    width: calc(100vw / 3);
+    height: var(--header-height);
+    margin-left: calc(var(--grid-margin) * -1);
+  }
+
+  .hero-media-bar::before,
+  .hero-media-bar::after {
+    display: none;
   }
 
   .page-layout-hero + .page-layout {
