@@ -2642,7 +2642,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     justify-content: center;
     align-items: flex-start;
     gap: 16px;
-    padding: calc(var(--header-height) + 32px) var(--grid-margin) calc(42vw + 24px) 0;
+    padding: calc(var(--header-height) + 80px) var(--grid-margin) 48px 0;
     background-color: var(--color-green);
     border-top: 0;
     overflow-y: auto;
@@ -2702,15 +2702,15 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     opacity: 0;
   }
 
-  /* --- GRIDO Logo (fixed bottom, full viewport width edge-to-edge, no scroll animation) --- */
+  /* --- GRIDO Logo (fixed top-left, half viewport width, no scroll animation) --- */
   .site-logo-docked,
   .hero-logo {
     position: fixed;
-    top: auto;
-    bottom: 0;
+    top: 0;
+    bottom: auto;
     left: 0;
-    right: 0;
-    width: 100vw;
+    right: auto;
+    width: 50vw;
     transform: none !important;
     transition: none;
   }
