@@ -2589,7 +2589,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     justify-self: end;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     width: calc(100vw / 3);
     margin-inline: 0;
     margin-right: calc(var(--grid-margin) * -1);
@@ -2604,7 +2604,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   .site-menu-toggle {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     width: 100%;
     height: var(--header-height);
     padding: 0;
