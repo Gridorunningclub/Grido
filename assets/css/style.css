@@ -3161,6 +3161,10 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   /* --- Negozio Showcase --- */
+  .negozio-showcase-card-layer {
+    display: none;
+  }
+
   .negozio-products-stage {
     min-height: 440px !important;
     height: 440px !important;
