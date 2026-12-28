@@ -41,9 +41,31 @@
   // 2. Touch support for S/N/T circle-letter blocks on mobile/touch devices
   const circleBlocks = document.querySelectorAll('.block-circle-letter');
   if (circleBlocks.length > 0) {
+    const getTextColumn = (row) => {
+      if (!row) return null;
+      return Array.from(row.children).find(
+        (col) => col.classList.contains('layout-column') && !col.querySelector('.block-circle-letter')
+      ) || null;
+    };
+
+    const syncActiveCircleHeight = () => {
+      document.querySelectorAll('.page-layout.has-touch-circle').forEach((row) => {
+        const textCol = getTextColumn(row);
+        if (!textCol) return;
+        if (window.innerWidth > 768) {
+          textCol.style.height = '';
+          return;
+        }
+        const activePanel = row.querySelector('.block-circle-letter.is-touch-active .circle-letter-panel');
+        textCol.style.height = activePanel ? `${activePanel.offsetHeight}px` : '';
+      });
+    };
+
     const closeAllCircles = () => {
       circleBlocks.forEach((b) => b.classList.remove('is-touch-active'));
       document.querySelectorAll('.page-layout.has-touch-circle').forEach((row) => {
+        const textCol = getTextColumn(row);
+        if (textCol) textCol.style.height = '';
         row.classList.remove('has-touch-circle');
       });
     };
@@ -62,10 +84,15 @@
         if (!wasActive) {
           block.classList.add('is-touch-active');
           const row = block.closest('.page-layout');
-          if (row) row.classList.add('has-touch-circle');
+          if (row) {
+            row.classList.add('has-touch-circle');
+            syncActiveCircleHeight();
+          }
         }
       });
     });
+
+    window.addEventListener('resize', syncActiveCircleHeight, { passive: true });
 
     document.addEventListener('click', (event) => {
       if (!event.target.closest('.block-circle-letter')) {

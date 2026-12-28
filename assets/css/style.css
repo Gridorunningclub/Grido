@@ -2903,7 +2903,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .page-layout:has(.block-circle-letter):has(+ .page-layout-overlay-group) {
-    padding-bottom: 40px;
+    padding-bottom: calc(24px + var(--header-height));
   }
 
   .layout-column:has(> .block-circle-letter) {
