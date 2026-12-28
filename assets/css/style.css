@@ -2583,6 +2583,10 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
 }
 
 @media (max-width: 768px) {
+  :root {
+    --header-height: 24px;
+  }
+
   /* --- Header & Mobile Menu --- */
   .site-menu {
     grid-column: 1 / -1;
@@ -2614,7 +2618,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     background: transparent;
     color: var(--color-black);
     font-family: var(--font-sans);
-    font-size: 20px;
+    font-size: 15px;
     font-weight: var(--font-weight-bold);
     font-variation-settings: 'wght' 700, 'slnt' 0;
     line-height: 1;
@@ -2657,10 +2661,10 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   .site-menu a,
   .site-menu li:last-child a {
     width: calc(200vw / 3);
-    height: auto;
+    height: var(--header-height);
     margin-left: 0;
-    padding: 6px var(--grid-margin);
-    font-size: 20px;
+    padding: 0 var(--grid-margin);
+    font-size: 15px;
     font-weight: var(--font-weight-bold);
     font-variation-settings: 'wght' 700, 'slnt' 0;
     line-height: 1;
@@ -2673,7 +2677,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   .site-menu a:focus-visible {
     background-color: var(--color-black);
     color: var(--color-green);
-    padding: 6px var(--grid-margin);
+    padding: 0 var(--grid-margin);
     margin-left: 0;
   }
 
@@ -2816,9 +2820,10 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   .page-layout:not(.page-layout--overlay) .layout-column:last-child:not(:first-child) > .block-text--box,
   .layout-column:first-child:last-child > .block-text--box {
     width: calc(100% + (var(--grid-margin) * 2));
+    height: var(--header-height);
     margin-left: calc(var(--grid-margin) * -1);
     margin-right: calc(var(--grid-margin) * -1);
-    font-size: 18px !important;
+    font-size: 15px !important;
   }
 
   /* --- Hero & Full-Width Images --- */
@@ -2857,13 +2862,17 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     height: clamp(320px, 52vh, 440px) !important;
   }
 
+  .image-bar {
+    height: var(--header-height);
+  }
+
   .image-bar--bottom-left,
   .image-bar--bottom-right {
     grid-column: 1 / -1;
   }
 
   .image-bar-text {
-    font-size: 20px;
+    font-size: 15px;
   }
 
   /* --- S / N / T Circles (Home & Corri) --- */
