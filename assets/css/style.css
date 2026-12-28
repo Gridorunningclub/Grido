@@ -2602,6 +2602,8 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .site-menu-toggle {
+    position: relative;
+    z-index: 260;
     display: inline-flex;
     align-items: center;
     justify-content: flex-start;
@@ -2620,16 +2622,26 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     cursor: pointer;
   }
 
+  body.is-mobile-menu-open {
+    overflow: hidden;
+  }
+
   .site-menu ul {
     display: none;
     position: fixed;
-    top: var(--header-height);
-    left: 0;
-    right: 0;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
     z-index: 250;
     flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    padding: calc(var(--header-height) + 80px) var(--grid-margin) 48px;
     background-color: var(--color-green);
-    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    border-top: 0;
+    overflow-y: auto;
   }
 
   .site-menu.is-open ul {
@@ -2637,17 +2649,50 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .site-menu li {
-    width: 100%;
+    width: auto;
     height: auto;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 0;
   }
 
   .site-menu a {
-    width: 100%;
-    height: 44px;
+    width: auto;
+    height: auto;
     margin-left: 0;
-    padding-inline: var(--grid-margin);
-    font-size: 20px;
+    padding: 4px 0;
+    font-size: 40px;
+    line-height: 1.05;
+    color: var(--color-black);
+    background-color: transparent;
+  }
+
+  .site-menu a[aria-current="page"],
+  .site-menu a:hover,
+  .site-menu a:focus-visible {
+    background-color: var(--color-black);
+    color: var(--color-green);
+    padding: 4px 10px;
+    margin-left: -10px;
+  }
+
+  /* Keep GRIDO logo visible in solid black over the fullscreen green menu */
+  body.is-mobile-menu-open .site-logo-docked,
+  body.is-mobile-menu-open .hero-logo {
+    z-index: 260;
+  }
+
+  body.is-mobile-menu-open .site-logo-docked--diff,
+  body.is-mobile-menu-open .hero-logo--diff {
+    mix-blend-mode: normal;
+  }
+
+  body.is-mobile-menu-open .site-logo-docked--diff img,
+  body.is-mobile-menu-open .hero-logo--diff img {
+    filter: brightness(0);
+  }
+
+  body.is-mobile-menu-open .site-logo-docked--tint,
+  body.is-mobile-menu-open .hero-logo--tint {
+    opacity: 0;
   }
 
   /* --- GRIDO Logo (fixed top-left, half viewport width, no scroll animation) --- */
