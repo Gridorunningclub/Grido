@@ -27,7 +27,7 @@ Footercol3top: <p>GRIDO <br>collettivogrido@gmail.com<br>TEL. <a href="tel:+3904
 
 ----
 
-Footercol3bottom: <p>Contrada Omerelli 20<br>47890 San Marino Città<br>Repubblica di San Marino</p>
+Footercol3bottom: <p>Via Eugippo 6<br>47890 Città di San Marino <br>Repubblica di San Marino</p>
 
 ----
 
@@ -35,7 +35,7 @@ Footercol4bottom: <p>Instagram<br>Tik Tok</p>
 
 ----
 
-Footernewslettertext:
+Footernewslettertext: 
 
 ----
 

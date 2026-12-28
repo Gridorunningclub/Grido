@@ -3301,15 +3301,22 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   /* --- Footer & Newsletter --- */
-  .site-footer {
-    row-gap: 24px;
+  .site-footer-section {
     padding-top: 24px;
-    padding-bottom: 84px;
+    padding-bottom: 0;
+  }
+
+  .block-footer {
+    row-gap: 24px;
+  }
+
+  .footer-col-empty {
+    display: none;
   }
 
   .footer-col-3,
   .footer-col-4,
-  .footer-col-5 {
+  .footer-col-56 {
     grid-column: 1 / -1;
     padding-bottom: 0;
   }
@@ -3318,14 +3325,17 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     gap: 16px;
   }
 
-  .footer-col-5 {
-    gap: 16px;
+  .footer-newsletter-bar {
+    width: calc(200vw / 3);
+    height: var(--header-height);
+    margin-left: calc(var(--grid-margin) * -1);
+    margin-right: auto;
+    padding-inline: var(--grid-margin);
+    font-size: 15px;
   }
 
-  .footer-newsletter-btn {
-    width: calc(100% + (var(--grid-margin) * 2));
-    margin-left: calc(var(--grid-margin) * -1);
-    margin-right: calc(var(--grid-margin) * -1);
+  .footer-newsletter-bar .cta-arrow {
+    display: none;
   }
 
   .newsletter-bar {
