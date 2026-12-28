@@ -2585,11 +2585,12 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
 @media (max-width: 768px) {
   /* --- Header & Mobile Menu --- */
   .site-menu {
-    grid-column: 5 / 7;
+    grid-column: 1 / -1;
+    justify-self: end;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: calc(100% + var(--grid-margin));
+    width: calc(100vw / 3);
     margin-inline: 0;
     margin-right: calc(var(--grid-margin) * -1);
     padding-inline: var(--grid-margin);
@@ -2880,16 +2881,24 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     margin-inline: calc(var(--grid-margin) * -1);
   }
 
-  /* --- Home Mobile CTA Buttons (2/3 viewport width, no arrow) --- */
+  /* --- Home Mobile CTA Buttons (2/3 viewport width, left-aligned, no arrow) --- */
   body.has-hero .block-text--box,
   body.has-hero .layout-column:first-child > .block-text--box,
   body.has-hero .layout-column:last-child > .block-text--box,
   body.has-hero .page-layout:not(.page-layout--overlay) .layout-column:last-child:not(:first-child) > .block-text--box,
-  body.has-hero .layout-column:first-child:last-child > .block-text--box,
-  body.has-hero .page-layout.page-layout--overlay .layout-column > .block-text--box {
+  body.has-hero .layout-column:first-child:last-child > .block-text--box {
     width: calc(200vw / 3);
     margin-left: calc(var(--grid-margin) * -1);
     margin-right: auto;
+  }
+
+  body.has-hero .page-layout.page-layout--overlay .layout-column > .block-text--box,
+  body.has-hero .page-layout.page-layout--overlay .layout-column:last-child > .block-text--box {
+    left: 0;
+    right: auto;
+    width: calc(200vw / 3);
+    margin: 0;
+    padding-inline: var(--grid-margin);
   }
 
   body.has-hero .block-text--box .cta-arrow {
