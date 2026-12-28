@@ -2637,7 +2637,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    gap: 12px;
+    gap: 16px;
     padding: calc(var(--header-height) + 80px) var(--grid-margin) 48px;
     background-color: var(--color-green);
     border-top: 0;
@@ -2659,8 +2659,10 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     height: auto;
     margin-left: 0;
     padding: 4px 0;
-    font-size: 40px;
-    line-height: 1.05;
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    font-variation-settings: 'wght' 700, 'slnt' 0;
+    line-height: 1;
     color: var(--color-black);
     background-color: transparent;
   }
