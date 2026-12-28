@@ -3010,9 +3010,14 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     height: 420px;
   }
 
+  .page-layout-overlay-group > .page-layout:not(.page-layout--overlay) {
+    padding-bottom: 0;
+  }
+
   .page-layout.page-layout--overlay {
     row-gap: 0;
     align-content: center;
+    justify-items: center;
     padding-block: 0;
   }
 
@@ -3021,6 +3026,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     width: auto;
     aspect-ratio: 460 / 660;
     max-width: calc(100vw - (var(--grid-margin) * 4));
+    justify-self: center;
     margin-inline: auto;
   }
 
