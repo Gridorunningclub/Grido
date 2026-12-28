@@ -2638,7 +2638,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     justify-content: center;
     align-items: flex-start;
     gap: 16px;
-    padding: calc(var(--header-height) + 32px) var(--grid-margin) 120px;
+    padding: calc(var(--header-height) + 32px) var(--grid-margin) 120px 0;
     background-color: var(--color-green);
     border-top: 0;
     overflow-y: auto;
@@ -2658,7 +2658,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     width: auto;
     height: auto;
     margin-left: 0;
-    padding: 4px 0;
+    padding: 6px var(--grid-margin);
     font-size: 20px;
     font-weight: var(--font-weight-bold);
     font-variation-settings: 'wght' 700, 'slnt' 0;
@@ -2672,8 +2672,8 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   .site-menu a:focus-visible {
     background-color: var(--color-black);
     color: var(--color-green);
-    padding: 4px 10px;
-    margin-left: -10px;
+    padding: 6px var(--grid-margin);
+    margin-left: 0;
   }
 
   /* Keep GRIDO logo visible in solid black over the fullscreen green menu */
