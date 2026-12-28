@@ -26,6 +26,16 @@
   }
 
   function measure() {
+    const isMobile = window.innerWidth <= 768;
+    if (isMobile) {
+      logos.forEach((el) => {
+        el.style.width = '';
+        el.style.transform = '';
+      });
+      metrics = { isMobile: true };
+      return;
+    }
+
     const margin = getMargin();
     const innerWidth = Math.max(0, stage.clientWidth - margin * 2);
     const vh = window.innerHeight;
@@ -37,13 +47,10 @@
     const startHeight = innerWidth * ratio;
     const mediaHeight = media.getBoundingClientRect().height || (stage.clientWidth * 655 / 1416);
 
-    // Fit cleanly into docked logo dimensions (smaller on mobile so it doesn't obscure content)
-    const isMobile = window.innerWidth <= 768;
-    const targetWidth = isMobile ? 136 : TARGET_LOGO_WIDTH;
-    const targetHeight = isMobile ? 56 : TARGET_LOGO_HEIGHT;
-    const endWidth = Math.min(targetWidth, innerWidth);
+    // Fit cleanly into docked logo dimensions
+    const endWidth = Math.min(TARGET_LOGO_WIDTH, innerWidth);
     const scaleX = innerWidth > 0 ? endWidth / innerWidth : 1;
-    const scaleY = startHeight > 0 ? Math.min(targetHeight, startHeight) / startHeight : 1;
+    const scaleY = startHeight > 0 ? Math.min(TARGET_LOGO_HEIGHT, startHeight) / startHeight : 1;
     const endScale = Math.min(scaleX, scaleY);
     const endHeight = startHeight * endScale;
 
@@ -62,6 +69,7 @@
     });
 
     metrics = {
+      isMobile: false,
       logoStartTranslateY,
       logoEndTranslateY,
       endScale,
@@ -82,6 +90,11 @@
   function render() {
     rafId = null;
     if (!metrics) measure();
+
+    if (metrics.isMobile) {
+      document.body.classList.add('is-hero-complete');
+      return;
+    }
 
     const rawProgress = window.scrollY / metrics.scrollRange;
     const p = Math.min(1, Math.max(0, rawProgress));

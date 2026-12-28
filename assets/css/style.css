@@ -2649,9 +2649,27 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     font-size: 20px;
   }
 
-  /* --- Docked GRIDO Logo --- */
-  .site-logo-docked {
-    width: 136px;
+  /* --- GRIDO Logo (fixed top-left, half viewport width, no scroll animation) --- */
+  .site-logo-docked,
+  .hero-logo {
+    position: fixed;
+    top: 0;
+    bottom: auto;
+    left: 0;
+    width: 50vw;
+    transform: none !important;
+    transition: none;
+  }
+
+  .site-logo-docked img,
+  .hero-logo img {
+    width: 100%;
+    max-height: none;
+    height: auto;
+  }
+
+  .hero-logo--diff {
+    pointer-events: auto;
   }
 
   /* --- Risma 3 Side Buttons (horizontal 3-column bar under header) --- */
