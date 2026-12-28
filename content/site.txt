@@ -35,7 +35,7 @@ Footercol4bottom: <p>Instagram<br>Tik Tok</p>
 
 ----
 
-Footernewslettertext: <p>RIMANI AGGIORNATO PER I PROSSIMI EVENTI</p>
+Footernewslettertext:
 
 ----
 
