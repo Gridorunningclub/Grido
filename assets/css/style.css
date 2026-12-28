@@ -2828,7 +2828,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
 
   /* --- Hero & Full-Width Images --- */
   .hero-media {
-    height: clamp(360px, 62vh, 480px) !important;
+    height: clamp(320px, 52vh, 440px) !important;
     aspect-ratio: auto !important;
   }
 
