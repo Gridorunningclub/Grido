@@ -2851,6 +2851,15 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     padding-bottom: 24px;
   }
 
+  body.has-hero .page-layout-overlay-group + .page-layout {
+    padding-bottom: 24px;
+  }
+
+  body.has-hero .page-layout-overlay-group + .page-layout .block-text:not(.block-text--box) > :only-child {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
+
   .block-image,
   .layout-column:first-child > .block-image,
   .layout-column:last-child > .block-image {
