@@ -3161,8 +3161,35 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   /* --- Negozio Showcase --- */
+  .negozio-showcase {
+    height: clamp(320px, 52vh, 440px) !important;
+  }
+
   .negozio-showcase-card-layer {
     display: none;
+  }
+
+  .negozio-showcase-stack--pos-bottom-left,
+  .negozio-showcase-stack--pos-top-left {
+    grid-column: 1 / -1;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .negozio-showcase-title[style*="font-size: 84px"],
+  .negozio-showcase-title[style*="font-size: 80px"] {
+    font-size: clamp(32px, 9vw, 44px) !important;
+    line-height: 1;
+  }
+
+  .negozio-showcase-title[style*="font-size: 40px"] {
+    font-size: clamp(22px, 6vw, 28px) !important;
+    line-height: 1.05;
+  }
+
+  .negozio-showcase-title[style*="font-size: 24px"] {
+    font-size: 15px !important;
+    line-height: 1;
   }
 
   .negozio-products-stage {
