@@ -2926,12 +2926,53 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     position: absolute;
     left: var(--grid-margin);
     right: var(--grid-margin);
-    top: calc(84px + 20px);
+    top: calc(84px + 24px);
+    transform: none;
+    justify-content: flex-start;
     width: auto;
     font-size: 20px;
     line-height: 1.15;
-    background-color: var(--color-white);
+    background-color: transparent;
     z-index: 20;
+  }
+
+  /* On mobile, activate S/N/T level text only on click/tap (not hover) */
+  .circle-letter:hover,
+  .circle-letter:focus-visible {
+    background-color: transparent;
+    border-color: var(--color-black);
+  }
+
+  .circle-letter:hover .circle-letter-glyph,
+  .circle-letter:focus-visible .circle-letter-glyph {
+    color: var(--color-black);
+  }
+
+  .circle-letter:hover + .circle-letter-panel,
+  .circle-letter:focus-visible + .circle-letter-panel {
+    opacity: 0;
+  }
+
+  .page-layout:has(.circle-letter:hover) .layout-column:not(:has(> .block-circle-letter)),
+  .page-layout:has(.circle-letter:focus-visible) .layout-column:not(:has(> .block-circle-letter)) {
+    opacity: 1;
+  }
+
+  .block-circle-letter.is-touch-active .circle-letter {
+    background-color: var(--color-black);
+    border-color: var(--color-black);
+  }
+
+  .block-circle-letter.is-touch-active .circle-letter-glyph {
+    color: var(--color-green);
+  }
+
+  .block-circle-letter.is-touch-active .circle-letter-panel {
+    opacity: 1;
+  }
+
+  .page-layout.has-touch-circle .layout-column:not(:has(> .block-circle-letter)) {
+    opacity: 0;
   }
 
   /* --- Corri Event Card & Overlay Group --- */
