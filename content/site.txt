@@ -23,7 +23,7 @@ Menu:
 
 ----
 
-Footercol3top: <p>GRIDO <br>collettivogrido@gmail.com<br>TEL. <a href="tel:+390423910076" target="_blank">+39 0423 91 00 76</a></p>
+Footercol3top: <p>collettivogrido@gmail.com<br>TEL. <a href="tel:+390423910076" target="_blank">+39 0423 91 00 76</a></p>
 
 ----
 
@@ -31,7 +31,7 @@ Footercol3bottom: <p>Via Eugippo 6<br>47890 Città di San Marino <br>Repubblica 
 
 ----
 
-Footercol4bottom: <p>Instagram<br>Tik Tok</p>
+Footercol4bottom: <p>Instagram</p>
 
 ----
 
