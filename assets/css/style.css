@@ -2585,12 +2585,13 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
 @media (max-width: 768px) {
   /* --- Header & Mobile Menu --- */
   .site-menu {
-    grid-column: 1 / -1;
+    grid-column: 5 / 7;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    width: calc(100% + (var(--grid-margin) * 2));
-    margin-inline: calc(var(--grid-margin) * -1);
+    width: calc(100% + var(--grid-margin));
+    margin-inline: 0;
+    margin-right: calc(var(--grid-margin) * -1);
     padding-inline: var(--grid-margin);
   }
 
