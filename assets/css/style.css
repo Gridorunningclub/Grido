@@ -2880,6 +2880,22 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     margin-inline: calc(var(--grid-margin) * -1);
   }
 
+  /* --- Home Mobile CTA Buttons (2/3 viewport width, no arrow) --- */
+  body.has-hero .block-text--box,
+  body.has-hero .layout-column:first-child > .block-text--box,
+  body.has-hero .layout-column:last-child > .block-text--box,
+  body.has-hero .page-layout:not(.page-layout--overlay) .layout-column:last-child:not(:first-child) > .block-text--box,
+  body.has-hero .layout-column:first-child:last-child > .block-text--box,
+  body.has-hero .page-layout.page-layout--overlay .layout-column > .block-text--box {
+    width: calc(200vw / 3);
+    margin-left: calc(var(--grid-margin) * -1);
+    margin-right: auto;
+  }
+
+  body.has-hero .block-text--box .cta-arrow {
+    display: none;
+  }
+
   /* --- Corri & Eventi Risma Details --- */
   .block-corri-details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
