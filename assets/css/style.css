@@ -2649,13 +2649,14 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .site-menu li {
-    width: auto;
+    width: calc(200vw / 3);
     height: auto;
     border-bottom: 0;
   }
 
-  .site-menu a {
-    width: auto;
+  .site-menu a,
+  .site-menu li:last-child a {
+    width: calc(200vw / 3);
     height: auto;
     margin-left: 0;
     padding: 6px var(--grid-margin);
