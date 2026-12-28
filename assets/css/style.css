@@ -2907,7 +2907,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .layout-column:has(> .block-circle-letter) {
-    justify-content: flex-start;
+    justify-content: center;
     gap: 12px;
     flex-wrap: nowrap;
   }
