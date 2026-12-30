@@ -3376,7 +3376,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   body.is-newsletter-open .newsletter-drawer {
-    max-height: 32px;
+    max-height: var(--header-height);
     opacity: 1;
     transform: none;
     pointer-events: auto;
@@ -3385,7 +3385,17 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   .newsletter-bar {
     grid-column: 1 / -1;
     width: 100%;
+    height: var(--header-height);
     margin-left: 0;
     margin-right: 0;
+  }
+
+  .newsletter-bar-input,
+  .newsletter-bar-submit {
+    font-size: 15px;
+  }
+
+  .newsletter-bar-close {
+    font-size: 18px;
   }
 }
