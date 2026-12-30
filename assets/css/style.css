@@ -3301,6 +3301,10 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   /* --- Footer & Newsletter --- */
+  body.is-newsletter-open {
+    --ui-shift: 0px;
+  }
+
   .site-main > .page-layout.site-footer-section {
     padding-top: 24px;
     padding-bottom: var(--grid-margin);
@@ -3323,6 +3327,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
 
   .footer-col-56 {
     order: 1;
+    gap: 0;
   }
 
   .footer-col-3 {
@@ -3332,6 +3337,14 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
 
   .footer-col-4 {
     order: 3;
+  }
+
+  .footer-newsletter-bar,
+  .footer-newsletter-bar--link:hover,
+  .footer-newsletter-bar--link:focus-visible,
+  .footer-newsletter-bar--link:active {
+    background-color: var(--color-green);
+    color: var(--color-black);
   }
 
   .footer-newsletter-bar {
@@ -3347,10 +3360,32 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     display: none;
   }
 
-  .newsletter-bar {
-    grid-column: 1 / -1;
+  .newsletter-drawer {
+    position: static;
+    display: block;
     width: calc(100% + (var(--grid-margin) * 2));
+    max-height: 0;
     margin-left: calc(var(--grid-margin) * -1);
     margin-right: calc(var(--grid-margin) * -1);
+    padding-inline: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: none;
+    pointer-events: none;
+    transition: max-height 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  }
+
+  body.is-newsletter-open .newsletter-drawer {
+    max-height: 32px;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .newsletter-bar {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
   }
 }

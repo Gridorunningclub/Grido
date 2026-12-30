@@ -39,6 +39,23 @@ $newsletterLabel = $site->footerNewsletterLabel()->or('iscriviti alla newsletter
           <span><?= $newsletterLabel ?></span>
           <span class="cta-arrow" aria-hidden="true"></span>
         </button>
+
+        <div class="newsletter-drawer grid" data-newsletter-drawer aria-hidden="true">
+          <form class="newsletter-bar col-span-2" data-newsletter-form novalidate>
+            <input
+              type="email"
+              name="email"
+              class="newsletter-bar-input"
+              placeholder="inserisci la tua email"
+              aria-label="Indirizzo email per la newsletter"
+              required
+              autocomplete="email"
+              data-newsletter-input
+            >
+            <button type="submit" class="newsletter-bar-submit" aria-label="Invia iscrizione">invia</button>
+            <button type="button" class="newsletter-bar-close" data-newsletter-close aria-label="Chiudi">&times;</button>
+          </form>
+        </div>
       </div>
     </footer>
   </div>
