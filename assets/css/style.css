@@ -3311,14 +3311,13 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .block-footer {
-    row-gap: 24px;
+    row-gap: 16px;
   }
 
   .footer-col-empty {
     display: none;
   }
 
-  .footer-col-3,
   .footer-col-4,
   .footer-col-56 {
     grid-column: 1 / -1;
@@ -3328,15 +3327,28 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   .footer-col-56 {
     order: 1;
     gap: 0;
+    margin-bottom: 8px;
   }
 
   .footer-col-3 {
+    display: contents;
+  }
+
+  .footer-col-3 .footer-text--top,
+  .footer-col-3 .footer-text--bottom {
+    grid-column: 1 / -1;
+  }
+
+  .footer-col-3 .footer-text--top {
     order: 2;
-    gap: 16px;
   }
 
   .footer-col-4 {
     order: 3;
+  }
+
+  .footer-col-3 .footer-text--bottom {
+    order: 4;
   }
 
   .footer-newsletter-bar,
