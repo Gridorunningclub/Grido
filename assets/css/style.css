@@ -3138,12 +3138,23 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
 
   /* --- Collective Members (Chi siamo) --- */
   .block-collective-members {
+    min-height: auto;
     font-size: clamp(32px, 9.5vw, 48px) !important;
     line-height: 1.05;
   }
 
   .collective-members-wrap {
+    display: flex;
+    align-items: center;
     min-height: 280px;
+  }
+
+  .collective-member {
+    display: block;
+  }
+
+  .collective-member-sep {
+    display: none;
   }
 
   .collective-members-label {
