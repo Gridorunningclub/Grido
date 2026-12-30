@@ -3144,9 +3144,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .collective-members-wrap {
-    display: flex;
-    align-items: center;
-    min-height: 280px;
+    min-height: 0;
   }
 
   .collective-member {
