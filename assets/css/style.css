@@ -3301,9 +3301,9 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   /* --- Footer & Newsletter --- */
-  .site-footer-section {
+  .site-main > .page-layout.site-footer-section {
     padding-top: 24px;
-    padding-bottom: 0;
+    padding-bottom: var(--grid-margin);
   }
 
   .block-footer {
@@ -3321,8 +3321,17 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
     padding-bottom: 0;
   }
 
+  .footer-col-56 {
+    order: 1;
+  }
+
   .footer-col-3 {
+    order: 2;
     gap: 16px;
+  }
+
+  .footer-col-4 {
+    order: 3;
   }
 
   .footer-newsletter-bar {
