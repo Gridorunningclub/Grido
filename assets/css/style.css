@@ -3169,7 +3169,7 @@ body.is-product-page .page-layout:has(.product-detail-block) + .page-layout .blo
   }
 
   .page-layout:has(.block-collective-members) {
-    padding-bottom: 40px;
+    padding-bottom: 45px;
   }
 
   /* --- Negozio Showcase --- */
